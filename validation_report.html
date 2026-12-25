@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>nihan_mass_lab_cd — CD Notebook Preview</title>
+<style>
+  :root {
+    --app-background: #ffffff;
+    --app-foreground: #202124;
+    --app-card: #ffffff;
+    --app-border: #e8eaed;
+    --app-muted-foreground: #5f6368;
+    --app-input-gutter: #aab0b8;
+    --app-output-bg: #f8f9fa;
+  }
+  body {
+    font-family: 'Google Sans', 'Roboto', system-ui, -apple-system, sans-serif;
+    background: var(--app-background);
+    color: var(--app-foreground);
+    margin: 0;
+  }
+  pre, code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  /* Smooth scrolling for the whole page */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+<div style="max-width:900px;margin:0 auto;padding:32px 16px">
+
+  <!-- Header -->
+  <div style="margin-bottom:24px">
+    <h1 style="font-size:24px;font-weight:700;margin-bottom:4px;color:var(--app-foreground)">
+      nihan_mass_lab_cd
+    </h1>
+    <p style="font-size:14px;color:var(--app-muted-foreground)">
+      9 cells &middot; 4 code &middot; 5 markdown
+    </p>
+  </div>
+
+  <!-- Legend -->
+  <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px;font-size:12px;color:var(--app-muted-foreground)">
+    <span style="font-weight:600">Sections:</span>
+    <span style='display:inline-flex;align-items:center;gap:4px'><span style='width:10px;height:10px;border-radius:2px;background:#1a73e8'></span>Setup (frozen)</span><span style='display:inline-flex;align-items:center;gap:4px'><span style='width:10px;height:10px;border-radius:2px;background:#e37400'></span>Mutable code</span><span style='display:inline-flex;align-items:center;gap:4px'><span style='width:10px;height:10px;border-radius:2px;background:#0d652d'></span>Scoring (frozen)</span>
+  </div>
+
+  <!-- Cells -->
+  <div style='border-bottom:1px solid var(--app-border);padding:8px 0'><div style='display:flex;gap:12px'><div style='width:70px'></div><div style='flex:1;min-width:0;padding-top:4px'><h1 style='font-size:24px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Nihan-Mass-Lab: Dormant Black Hole &amp; Neutron Star Discovery Solver</h1>
+<h2 style='font-size:20px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Scientific Task &amp; Domain Context</h2>
+<p style='font-size:14px;margin:4px 0;color:var(--app-foreground)'>You are building the core inference and falsification engine for identifying dormant stellar-mass black holes ($M_2 &gt; 3.0\,M_\odot$) and neutron stars ($M_2 &gt; 1.2\,M_\odot$) in wide binary orbits using <strong>ESA Gaia DR4 CCD-level 1D along-scan (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>AL</code>) epoch astrometry</strong> fused with <strong>NASA IRSA SPHEREx DR1 + 2MASS + AllWISE spectrophotometry</strong> ($0.5\text{--}4.6\,\mu\text{m}$).</p>
+<p style='font-size:14px;margin:4px 0;color:var(--app-foreground)'>Two primary astrophysical/instrumental impostor classes mimic dormant compact objects:</p>
+<ol style='list-style-type:decimal;list-style-position:inside;margin:4px 0;padding:0'>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><strong>Gaia scan-angle harmonic &amp; calibration aliases</strong> (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>cl=3</code> refuted BH candidates): systematic centroid oscillations locked to harmonics of the spacecraft scan angle $\psi$ ($\cos 2\psi, \sin 2\psi, \cos 3\psi, \sin 3\psi$), spurious multi-peak/blended transits, or poorly constrained long-period drifts. <strong>Critical data quirk:</strong> do <em>not</em> apply a harsh hard-cut on <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>astro_scanangle_sig35 &lt; 6.0</code>, because real high-significance confirmed black holes can exhibit <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>astro_scanangle_sig35</code> up to <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>~9.7</code>—keep it as a continuous competition feature alongside explicit scan-angle harmonic null-model testing ($\Delta\chi^2_{\text{scan}}$).</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><strong>Luminous stellar companions &amp; unresolved inner binaries</strong> (e.g. F/G/K/M main-sequence secondaries or hierarchical triple inner binaries like <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>EclipsingBinary</code> / <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>SB2</code>): an unresolved luminous star of dynamical mass $M_2$ (or twin $M_2/2 + M_2/2$) produces detectable near-to-mid-IR excess across SPHEREx D1–D6 + 2MASS + AllWISE relative to a single-star photosphere.</li>
+</ol>
+<h2 style='font-size:20px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Dataset &amp; Schema (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>DATA_DIR</code>)</h2>
+<p style='font-size:14px;margin:4px 0;color:var(--app-foreground)'>The optimization dataset (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>N = 97</code> stars: <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>43</code> dormant compact-object positives combining confirmed Gaia DR4 BHs and eccentric long-period injections on real Gaia single stars, plus <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>54</code> real refuted/eclipsing/SB2 impostors) is mounted read-only under <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>DATA_DIR</code>:</p>
+<ul style='list-style-type:disc;list-style-position:inside;margin:4px 0;padding:0'>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>cd_opt_meta.parquet</code> (97 rows): <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>bench_id</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>source_id</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>ra</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>dec</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>parallax</code> [mas], <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>phot_g_mean_mag</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>phot_bp_mean_mag</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>phot_rp_mean_mag</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>bp_rp</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>m1_msun</code> [assumed primary mass], <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>astro_scanangle_sig35</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>n_transits</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>n_ccd_valid</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>n_spherex</code>.</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>cd_opt_epochs.npz</code> (CSR-packed arrays indexed by <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>bench_ids</code>):</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>ccd_offsets</code> (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>len = N+1</code>): slice <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>[ccd_offsets[i] : ccd_offsets[i+1]]</code> gives CCD-level arrays <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>t_days</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>scan_angle_rad</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>parallax_factor_al</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>centroid_al_mas</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>centroid_err_al_mas</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>multipeak</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>blended</code>.</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>tr_offsets</code> (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>len = N+1</code>): slice <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>[tr_offsets[i] : tr_offsets[i+1]]</code> gives transit-averaged arrays <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>transit_t_days</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>transit_scan_rad</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>transit_pif_al</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>transit_al_mas</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>transit_err_mas</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>transit_multipeak</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>transit_blended</code>.</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>cd_opt_seds.parquet</code> (~1,700 rows): <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>bench_id</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>source</code> (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>SPHEREx</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>Gaia</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>2MASS</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>AllWISE</code>), <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>band</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>lambda_um</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>dlambda_um</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>flux_mjy</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>flux_err_mjy</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>edge_excess_ratio</code>.</li>
+</ul>
+<h2 style='font-size:20px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Interface &amp; Scoring Contract</h2>
+<p style='font-size:14px;margin:4px 0;color:var(--app-foreground)'>Implement a subclass of <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>Solution</code> in the mutable region implementing:</p>
+<pre style='border-radius:8px;padding:16px;margin:8px 0;font-size:14px;overflow-x:auto;background:#f8f9fa;color:var(--app-foreground)'><code>def predict_all(self, meta_df: pd.DataFrame, epochs_npz: Any, seds_df: pd.DataFrame) -&gt; pd.DataFrame</code></pre>
+<p style='font-size:14px;margin:4px 0;color:var(--app-foreground)'>returning a DataFrame with exact columns <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>[&#x27;bench_id&#x27;, &#x27;score&#x27;, &#x27;period_pred&#x27;, &#x27;m2_pred&#x27;]</code> for every <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>bench_id</code> in <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>meta_df</code>, where:</p>
+<ul style='list-style-type:disc;list-style-position:inside;margin:4px 0;padding:0'>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>score</code> is finite in <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>[0.0, 1.0]</code> (probability/confidence that the system hosts a true dormant compact object; threshold <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>0.5</code> is used for classification metrics).</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>period_pred</code> is the inferred orbital period in days (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>&gt; 0</code>, finite).</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>m2_pred</code> is the inferred companion mass in $M_\odot$ (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>&gt;= 0</code>, finite).</li>
+</ul>
+<p style='font-size:14px;margin:4px 0;color:var(--app-foreground)'>The evaluation maximizes:</p>
+<p style='font-size:14px;margin:4px 0;color:var(--app-foreground)'>$$\mathcal{S} = 0.50\,\text{PR-AUC} + 0.35\,F_{0.5} + 0.15\,\text{Recovery}_{|\hat{P}-P|/P &lt; 0.15,\ |\hat{M}_2 - M_2|/M_2 &lt; 0.25} - 0.50\,\text{FPR}_{\text{impostor}}$$</p>
+<p style='font-size:14px;margin:4px 0;color:var(--app-foreground)'>A trivial constant score yields $\mathcal{S} \approx 0.22$ (or negative if predicting all positives due to the $-0.50\,\text{FPR}$ penalty).</p>
+<h2 style='font-size:20px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Sandbox Environment &amp; Algorithmic Directions</h2>
+<ul style='list-style-type:disc;list-style-position:inside;margin:4px 0;padding:0'>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'>Execution runs on CPU-only Linux (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>x86_64</code>, 8 vCPUs, 32 GB RAM) with no internet access.</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'>Promising directions to explore:</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'>Fast vectorized / Numba-accelerated 2D $(P, e)$ Thiele-Innes QR periodograms across wide eccentric regimes ($P \in [40, 4500]\text{ d}$, $e \in [0.02, 0.95]$) with multi-start nonlinear refinement (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>scipy.optimize.least_squares</code>) and jitter estimation $\sigma_{\text{jit}}$.</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'>Outlier-robust transit/CCD weighting (down-weighting <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>multipeak</code>/<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>blended</code> transits or Huber/Student-t IRLS) and explicit model selection against single-star + scan-angle harmonics ($\cos 2\psi, \sin 2\psi, \cos 3\psi, \sin 3\psi$, plus $\cos\psi, \sin\psi$ aliasing).</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'>Leave-one-transit-out / jackknife orbital period stability checks (to reject poorly constrained single-glitch drifts).</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'>Improved composite SED $\Delta\text{BIC}_{\text{IR}}$ vetoing: empirical main-sequence / giant stellar templates or piecewise color-effective-temperature priors, twin-binary ($M_2/2 + M_2/2$) vs single-MS ($M_2$) luminosity competition, SPHEREx <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>edge_excess_ratio</code> blending penalties, and calibration-floor uncertainty propagation.</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'>Physically grounded likelihood/log-odds calibration combining astrometric significance over scan-angle null, orbital goodness-of-fit, mass-function / $M_2$ posterior above compact-object thresholds, and $\Delta\text{BIC}_{\text{IR}}$.</li>
+</ul></div></div></div>
+<div style='border-bottom:1px solid var(--app-border);padding:8px 0'><div style='display:flex;gap:12px'><div style='width:70px'></div><div style='flex:1;min-width:0;padding-top:4px'><h2 style='font-size:20px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Setup</h2></div></div></div>
+<div style='border-bottom:1px solid var(--app-border);padding:8px 0'><div style='display:flex;gap:12px'><div style='width:70px;text-align:right;padding-top:8px;font-size:12px;font-family:monospace;color:var(--app-input-gutter)'>[2]:</div><div style='flex:1;min-width:0'><div style='display:flex;align-items:center;gap:8px;margin-bottom:4px'><span style='font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid #1a73e8;color:#1a73e8'>Setup (frozen)</span></div><pre style='background:#f8f9fa;padding:12px;border-radius:4px;margin:0;font-size:13px;line-height:1.5;overflow-x:auto;font-family:"Source Code Pro",ui-monospace,monospace;color:var(--app-foreground)'><code>%pip install -q numba pyarrow scikit-learn scipy
+<span style="color:#c678dd">import</span> math
+<span style="color:#c678dd">import</span> os
+<span style="color:#c678dd">import</span> pathlib
+<span style="color:#c678dd">import</span> time
+<span style="color:#c678dd">from</span> abc <span style="color:#c678dd">import</span> ABC, abstractmethod
+<span style="color:#c678dd">from</span> typing <span style="color:#c678dd">import</span> Any, Dict, List, Tuple
+
+<span style="color:#c678dd">import</span> numpy <span style="color:#c678dd">as</span> np
+<span style="color:#c678dd">import</span> pandas <span style="color:#c678dd">as</span> pd
+<span style="color:#c678dd">from</span> scipy.optimize <span style="color:#c678dd">import</span> least_squares, minimize
+
+DATA_DIR = pathlib.Path(os.environ.get(&quot;CD_DATA_DIR&quot;, &quot;/data/input&quot;))
+OUTPUT_DIR = pathlib.Path(os.environ.get(&quot;CD_OUTPUT_DIR&quot;, &quot;/tmp/cd_output&quot;))
+OUTPUT_DIR.mkdir(parents=<span style="color:#c678dd">True</span>, exist_ok=<span style="color:#c678dd">True</span>)
+</code></pre></div></div></div>
+<div style='border-bottom:1px solid var(--app-border);padding:8px 0'><div style='display:flex;gap:12px'><div style='width:70px;text-align:right;padding-top:8px;font-size:12px;font-family:monospace;color:var(--app-input-gutter)'>[3]:</div><div style='flex:1;min-width:0'><div style='display:flex;align-items:center;gap:8px;margin-bottom:4px'><span style='font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid #1a73e8;color:#1a73e8'>Setup (frozen)</span></div><pre style='background:#f8f9fa;padding:12px;border-radius:4px;margin:0;font-size:13px;line-height:1.5;overflow-x:auto;font-family:"Source Code Pro",ui-monospace,monospace;color:var(--app-foreground)'><code>meta_df = pd.read_parquet(DATA_DIR / &quot;cd_opt_meta.parquet&quot;)
+epochs_npz = np.load(DATA_DIR / &quot;cd_opt_epochs.npz&quot;)
+seds_df = pd.read_parquet(DATA_DIR / &quot;cd_opt_seds.parquet&quot;)
+
+<span style="color:#e06c75">print</span>(f&quot;Loaded optimization inputs: N_stars={<span style="color:#e06c75">len</span>(meta_df)}, N_sed_pts={<span style="color:#e06c75">len</span>(seds_df)}&quot;)
+
+
+<span style="color:#c678dd">class</span> <span style="color:#e5c07b">Solution</span>(ABC):
+    <span style="color:#e5c07b">@abstractmethod</span>
+    <span style="color:#c678dd">def</span> <span style="color:#61afef">predict_all</span>(
+        self, meta_df: pd.DataFrame, epochs_npz: Any, seds_df: pd.DataFrame
+    ) -&gt; pd.DataFrame:
+        &quot;&quot;&quot;Return DataFrame <span style="color:#c678dd">with</span> columns [&<span style="color:#7f848e;font-style:italic">#x27;bench_id&#x27;, &#x27;score&#x27;, &#x27;period_pred&#x27;, &#x27;m2_pred&#x27;].&quot;&quot;&quot;</span>
+</code></pre></div></div><div style='display:flex;gap:12px;padding:4px 0'><div style='width:70px;text-align:right;padding-top:8px;font-size:12px;font-family:monospace;color:var(--app-input-gutter)'>[3]:</div><div style='flex:1;min-width:0'><pre style='background:var(--app-output-bg);padding:12px;border-radius:4px;margin:0;font-size:13px;line-height:1.5;font-family:"Source Code Pro",ui-monospace,monospace;color:var(--app-foreground);opacity:0.9'>Loaded optimization inputs: N_stars=97, N_sed_pts=1698</pre></div></div></div>
+<div style='display:flex;align-items:center;gap:12px;margin:16px 0;padding:8px 0'><div style='flex:1;height:1px;background:#f59e0b'></div><span style='font-size:12px;font-weight:600;color:#f59e0b;white-space:nowrap'>Begin Mutable Section</span><div style='flex:1;height:1px;background:#f59e0b'></div></div>
+<div style='border-bottom:1px solid var(--app-border);padding:8px 0'><div style='display:flex;gap:12px'><div style='width:70px;text-align:right;padding-top:8px;font-size:12px;font-family:monospace;color:var(--app-input-gutter)'>[5]:</div><div style='flex:1;min-width:0'><div style='display:flex;align-items:center;gap:8px;margin-bottom:4px'><span style='font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid #e37400;color:#e37400'>Mutable code</span></div><pre style='background:#f8f9fa;padding:12px;border-radius:4px;margin:0;font-size:13px;line-height:1.5;overflow-x:auto;font-family:"Source Code Pro",ui-monospace,monospace;color:var(--app-foreground)'><code>DAYS_PER_YEAR = <span style="color:#d19a66">365.25</span>
+H_CGS = <span style="color:#d19a66">6.62607015e-27</span>
+C_CGS = <span style="color:#d19a66">2.99792458e10</span>
+K_CGS = <span style="color:#d19a66">1.380649e-16</span>
+R_SUN_PC = <span style="color:#d19a66">6.957e10</span> / <span style="color:#d19a66">3.085677581e18</span>
+
+
+<span style="color:#c678dd">def</span> <span style="color:#61afef">solve_kepler_e</span>(mean_anom: np.ndarray, ecc: <span style="color:#e06c75">float</span>, n_iter: <span style="color:#e06c75">int</span> = <span style="color:#d19a66">7</span>) -&gt; np.ndarray:
+    m = np.mod(mean_anom, <span style="color:#d19a66">2.0</span> * np.pi)
+    e_anom = m + ecc * np.sin(m) + <span style="color:#d19a66">0.5</span> * (ecc * ecc) * np.sin(<span style="color:#d19a66">2.0</span> * m)
+    <span style="color:#c678dd">for</span> _ <span style="color:#c678dd">in</span> <span style="color:#e06c75">range</span>(n_iter):
+        f = e_anom - ecc * np.sin(e_anom) - m
+        fp = <span style="color:#d19a66">1.0</span> - ecc * np.cos(e_anom)
+        e_anom = e_anom - f / np.maximum(fp, <span style="color:#d19a66">1e-8</span>)
+    <span style="color:#c678dd">return</span> e_anom
+
+
+<span style="color:#c678dd">def</span> <span style="color:#61afef">thiele_innes_to_campbell</span>(A: <span style="color:#e06c75">float</span>, B: <span style="color:#e06c75">float</span>, F: <span style="color:#e06c75">float</span>, G: <span style="color:#e06c75">float</span>) -&gt; Tuple[<span style="color:#e06c75">float</span>, <span style="color:#e06c75">float</span>, <span style="color:#e06c75">float</span>, <span style="color:#e06c75">float</span>]:
+    u = <span style="color:#d19a66">0.5</span> * (A * A + B * B + F * F + G * G)
+    v = A * G - B * F
+    disc = math.sqrt(<span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.0</span>, u * u - v * v))
+    a0 = math.sqrt(<span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.0</span>, u + disc))
+    <span style="color:#c678dd">if</span> a0 &lt;= <span style="color:#d19a66">1e-12</span>:
+        <span style="color:#c678dd">return</span> <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">0.5</span> * math.pi, <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">0.0</span>
+    cos_i = <span style="color:#e06c75">float</span>(np.clip(v / (a0 * a0), -<span style="color:#d19a66">1.0</span>, <span style="color:#d19a66">1.0</span>))
+    inc = math.acos(cos_i)
+    wpO = math.atan2(B - F, A + G)
+    wmO = math.atan2(-B - F, A - G)
+    <span style="color:#c678dd">return</span> <span style="color:#e06c75">float</span>(a0), <span style="color:#e06c75">float</span>(inc), <span style="color:#e06c75">float</span>(<span style="color:#d19a66">0.5</span> * (wpO + wmO)), <span style="color:#e06c75">float</span>(<span style="color:#d19a66">0.5</span> * (wpO - wmO))
+
+
+<span style="color:#c678dd">def</span> <span style="color:#61afef">solve_m2_from_mass_function</span>(f_m: <span style="color:#e06c75">float</span>, m1: <span style="color:#e06c75">float</span>) -&gt; <span style="color:#e06c75">float</span>:
+    <span style="color:#c678dd">if</span> <span style="color:#c678dd">not</span> np.isfinite(f_m) <span style="color:#c678dd">or</span> f_m &lt;= <span style="color:#d19a66">0</span> <span style="color:#c678dd">or</span> <span style="color:#c678dd">not</span> np.isfinite(m1) <span style="color:#c678dd">or</span> m1 &lt;= <span style="color:#d19a66">0</span>:
+        <span style="color:#c678dd">return</span> <span style="color:#d19a66">0.0</span>
+    m2 = <span style="color:#e06c75">max</span>(f_m, <span style="color:#d19a66">0.5</span>)
+    <span style="color:#c678dd">for</span> _ <span style="color:#c678dd">in</span> <span style="color:#e06c75">range</span>(<span style="color:#d19a66">40</span>):
+        denom = m1 + m2
+        g = (m2**<span style="color:#d19a66">3</span>) / (denom * denom) - f_m
+        gp = (<span style="color:#d19a66">3.0</span> * m2 * m2 * denom - <span style="color:#d19a66">2.0</span> * (m2**<span style="color:#d19a66">3</span>)) / (denom**<span style="color:#d19a66">3</span>)
+        step = g / <span style="color:#e06c75">max</span>(gp, <span style="color:#d19a66">1e-12</span>)
+        m2 = <span style="color:#e06c75">max</span>(<span style="color:#d19a66">1e-4</span>, m2 - <span style="color:#d19a66">0.8</span> * step)
+        <span style="color:#c678dd">if</span> <span style="color:#e06c75">abs</span>(step) &lt; <span style="color:#d19a66">1e-7</span>:
+            <span style="color:#c678dd">break</span>
+    <span style="color:#c678dd">return</span> <span style="color:#e06c75">float</span>(m2)
+
+
+<span style="color:#c678dd">def</span> <span style="color:#61afef">planck_mjy</span>(lam_um: np.ndarray, teff_k: <span style="color:#e06c75">float</span>, radius_rsun: <span style="color:#e06c75">float</span>, dist_pc: <span style="color:#e06c75">float</span>, av_mag: <span style="color:#e06c75">float</span> = <span style="color:#d19a66">0.0</span>) -&gt; np.ndarray:
+    lam_cm = np.asarray(lam_um, dtype=np.float64) * <span style="color:#d19a66">1e-4</span>
+    x = np.clip((H_CGS * C_CGS) / (lam_cm * K_CGS * <span style="color:#e06c75">max</span>(<span style="color:#d19a66">1200.0</span>, teff_k)), <span style="color:#d19a66">1e-3</span>, <span style="color:#d19a66">100.0</span>)
+    b_nu = (<span style="color:#d19a66">2.0</span> * H_CGS * C_CGS) / (lam_cm**<span style="color:#d19a66">3</span>) / np.expm1(x)
+    theta_rad = (radius_rsun * R_SUN_PC) / <span style="color:#e06c75">max</span>(<span style="color:#d19a66">1.0</span>, dist_pc)
+    flux_mjy = np.pi * (theta_rad**<span style="color:#d19a66">2</span>) * b_nu * <span style="color:#d19a66">1e26</span>
+    <span style="color:#c678dd">if</span> av_mag &gt; <span style="color:#d19a66">0</span>:
+        a_lam = av_mag * np.minimum(<span style="color:#d19a66">1.5</span>, (<span style="color:#d19a66">0.55</span> / np.maximum(lam_um, <span style="color:#d19a66">0.3</span>)) ** <span style="color:#d19a66">1.55</span>)
+        flux_mjy = flux_mjy * (<span style="color:#d19a66">10.0</span> ** (-<span style="color:#d19a66">0.4</span> * a_lam))
+    <span style="color:#c678dd">return</span> flux_mjy
+
+
+<span style="color:#c678dd">def</span> <span style="color:#61afef">ms_mass_to_teff_radius</span>(mass_msun: <span style="color:#e06c75">float</span>) -&gt; Tuple[<span style="color:#e06c75">float</span>, <span style="color:#e06c75">float</span>]:
+    m = <span style="color:#e06c75">float</span>(np.clip(mass_msun, <span style="color:#d19a66">0.08</span>, <span style="color:#d19a66">5.0</span>))
+    <span style="color:#c678dd">if</span> m &lt; <span style="color:#d19a66">0.43</span>:
+        lum, rad = <span style="color:#d19a66">0.23</span> * (m**<span style="color:#d19a66">2.3</span>), m**<span style="color:#d19a66">0.80</span>
+    <span style="color:#c678dd">elif</span> m &lt; <span style="color:#d19a66">2.0</span>:
+        lum, rad = m**<span style="color:#d19a66">4.0</span>, m**<span style="color:#d19a66">0.80</span>
+    <span style="color:#c678dd">else</span>:
+        lum, rad = <span style="color:#d19a66">1.4</span> * (m**<span style="color:#d19a66">3.5</span>), <span style="color:#d19a66">1.15</span> * (m**<span style="color:#d19a66">0.60</span>)
+    teff = <span style="color:#d19a66">5772.0</span> * ((lum / <span style="color:#e06c75">max</span>(<span style="color:#d19a66">1e-6</span>, rad * rad)) ** <span style="color:#d19a66">0.25</span>)
+    <span style="color:#c678dd">return</span> <span style="color:#e06c75">float</span>(np.clip(teff, <span style="color:#d19a66">2400.0</span>, <span style="color:#d19a66">14000.0</span>)), <span style="color:#e06c75">float</span>(rad)
+
+
+<span style="color:#c678dd">def</span> <span style="color:#61afef">compute_ir_veto</span>(lam_um: np.ndarray, flux_mjy: np.ndarray, flux_err_mjy: np.ndarray, m2_msun: <span style="color:#e06c75">float</span>, parallax_mas: <span style="color:#e06c75">float</span>, bp_rp: <span style="color:#e06c75">float</span>) -&gt; <span style="color:#e06c75">float</span>:
+    valid = np.isfinite(lam_um) &amp; np.isfinite(flux_mjy) &amp; np.isfinite(flux_err_mjy) &amp; (flux_mjy &gt; <span style="color:#d19a66">0</span>) &amp; (flux_err_mjy &gt; <span style="color:#d19a66">0</span>)
+    <span style="color:#c678dd">if</span> np.<span style="color:#e06c75">sum</span>(valid) &lt; <span style="color:#d19a66">5</span>:
+        <span style="color:#c678dd">return</span> <span style="color:#d19a66">0.0</span>
+    lam = lam_um[valid]
+    f_obs = flux_mjy[valid]
+    f_err = np.sqrt(flux_err_mjy[valid] ** <span style="color:#d19a66">2</span> + (<span style="color:#d19a66">0.04</span> * f_obs) ** <span style="color:#d19a66">2</span>)
+    n_obs = <span style="color:#e06c75">len</span>(lam)
+    dist_pc = <span style="color:#d19a66">1000.0</span> / <span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.05</span>, <span style="color:#e06c75">float</span>(parallax_mas))
+    teff_init = <span style="color:#e06c75">float</span>(np.clip(<span style="color:#d19a66">8500.0</span> - <span style="color:#d19a66">2800.0</span> * np.clip(bp_rp, <span style="color:#d19a66">0.2</span>, <span style="color:#d19a66">2.5</span>), <span style="color:#d19a66">3200.0</span>, <span style="color:#d19a66">9000.0</span>))
+
+    <span style="color:#c678dd">def</span> <span style="color:#61afef">_loss0</span>(th):
+        f_m = planck_mjy(lam, th[<span style="color:#d19a66">0</span>], <span style="color:#d19a66">10.0</span> ** th[<span style="color:#d19a66">1</span>], dist_pc, av_mag=<span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.0</span>, th[<span style="color:#d19a66">2</span>]))
+        <span style="color:#c678dd">return</span> <span style="color:#e06c75">float</span>(np.<span style="color:#e06c75">sum</span>(((f_obs - f_m) / f_err) ** <span style="color:#d19a66">2</span>))
+
+    res0 = minimize(_loss0, x0=np.array([teff_init, <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">0.2</span>]), bounds=[(<span style="color:#d19a66">2800.0</span>, <span style="color:#d19a66">11000.0</span>), (-<span style="color:#d19a66">0.8</span>, <span style="color:#d19a66">1.8</span>), (<span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">3.5</span>)], method=&quot;L-BFGS-B&quot;)
+    bic0 = <span style="color:#e06c75">float</span>(res0.fun) + <span style="color:#d19a66">3.0</span> * math.log(n_obs)
+
+    t_s, r_s = ms_mass_to_teff_radius(<span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.2</span>, m2_msun))
+    t_t, r_t = ms_mass_to_teff_radius(<span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.15</span>, <span style="color:#d19a66">0.5</span> * m2_msun))
+
+    <span style="color:#c678dd">def</span> <span style="color:#61afef">_fit_h1</span>(t2: <span style="color:#e06c75">float</span>, r2: <span style="color:#e06c75">float</span>, mult: <span style="color:#e06c75">float</span>) -&gt; <span style="color:#e06c75">float</span>:
+        f2_0 = mult * planck_mjy(lam, t2, r2, dist_pc, av_mag=<span style="color:#d19a66">0.0</span>)
+        <span style="color:#c678dd">def</span> <span style="color:#61afef">_loss1</span>(th):
+            atten = <span style="color:#d19a66">10.0</span> ** (-<span style="color:#d19a66">0.4</span> * <span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.0</span>, th[<span style="color:#d19a66">2</span>]) * np.minimum(<span style="color:#d19a66">1.5</span>, (<span style="color:#d19a66">0.55</span> / np.maximum(lam, <span style="color:#d19a66">0.3</span>)) ** <span style="color:#d19a66">1.55</span>))
+            f_m = planck_mjy(lam, th[<span style="color:#d19a66">0</span>], <span style="color:#d19a66">10.0</span> ** th[<span style="color:#d19a66">1</span>], dist_pc, av_mag=<span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.0</span>, th[<span style="color:#d19a66">2</span>])) + f2_0 * atten
+            <span style="color:#c678dd">return</span> <span style="color:#e06c75">float</span>(np.<span style="color:#e06c75">sum</span>(((f_obs - f_m) / f_err) ** <span style="color:#d19a66">2</span>))
+        r1 = minimize(_loss1, x0=res0.x, bounds=[(<span style="color:#d19a66">2800.0</span>, <span style="color:#d19a66">11000.0</span>), (-<span style="color:#d19a66">0.8</span>, <span style="color:#d19a66">1.8</span>), (<span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">3.5</span>)], method=&quot;L-BFGS-B&quot;)
+        <span style="color:#c678dd">return</span> <span style="color:#e06c75">float</span>(r1.fun) + <span style="color:#d19a66">3.0</span> * math.log(n_obs)
+
+    <span style="color:#c678dd">return</span> <span style="color:#e06c75">float</span>(<span style="color:#e06c75">min</span>(_fit_h1(t_s, r_s, <span style="color:#d19a66">1.0</span>), _fit_h1(t_t, r_t, <span style="color:#d19a66">2.0</span>)) - bic0)
+
+
+<span style="color:#c678dd">class</span> <span style="color:#e5c07b">DarkCompanionSolver</span>(Solution):
+    &quot;&quot;&quot;Baseline Thiele-Innes QR periodogram + scan-angle null + SPHEREx Delta BIC_IR solver.&quot;&quot;&quot;
+
+    <span style="color:#c678dd">def</span> <span style="color:#61afef">_solve_star</span>(
+        self,
+        t_days: np.ndarray,
+        psi_rad: np.ndarray,
+        pif_al: np.ndarray,
+        al_mas: np.ndarray,
+        err_mas: np.ndarray,
+        m1_msun: <span style="color:#e06c75">float</span>,
+        sig35: <span style="color:#e06c75">float</span>,
+        sed_sub: pd.DataFrame,
+        parallax_cat: <span style="color:#e06c75">float</span>,
+        bp_rp: <span style="color:#e06c75">float</span>,
+    ) -&gt; Tuple[<span style="color:#e06c75">float</span>, <span style="color:#e06c75">float</span>, <span style="color:#e06c75">float</span>]:
+        sigma_jit = <span style="color:#d19a66">0.05</span>
+        w = <span style="color:#d19a66">1.0</span> / np.sqrt(err_mas**<span style="color:#d19a66">2</span> + sigma_jit**<span style="color:#d19a66">2</span>)
+        t_yr = t_days / DAYS_PER_YEAR
+        s_psi = np.sin(psi_rad)
+        c_psi = np.cos(psi_rad)
+        yw = al_mas * w
+
+        <span style="color:#7f848e;font-style:italic"># 5-param single-star and 9-param scan-angle harmonic null</span>
+        X5 = np.column_stack([s_psi, c_psi, pif_al, t_yr * s_psi, t_yr * c_psi])
+        Xw5 = X5 * w[:, <span style="color:#c678dd">None</span>]
+        b5, *_ = np.linalg.lstsq(Xw5, yw, rcond=<span style="color:#c678dd">None</span>)
+        chi2_5 = <span style="color:#e06c75">float</span>(np.<span style="color:#e06c75">sum</span>((yw - Xw5 @ b5) ** <span style="color:#d19a66">2</span>))
+
+        X9_scan = np.column_stack([X5, np.cos(<span style="color:#d19a66">2.0</span> * psi_rad), np.sin(<span style="color:#d19a66">2.0</span> * psi_rad), np.cos(<span style="color:#d19a66">3.0</span> * psi_rad), np.sin(<span style="color:#d19a66">3.0</span> * psi_rad)])
+        Xw9 = X9_scan * w[:, <span style="color:#c678dd">None</span>]
+        b9, *_ = np.linalg.lstsq(Xw9, yw, rcond=<span style="color:#c678dd">None</span>)
+        chi2_scan = <span style="color:#e06c75">float</span>(np.<span style="color:#e06c75">sum</span>((yw - Xw9 @ b9) ** <span style="color:#d19a66">2</span>))
+
+        <span style="color:#7f848e;font-style:italic"># Vectorized grid over (P, e, tp) on transit-averaged data for speed</span>
+        span = <span style="color:#e06c75">max</span>(<span style="color:#d19a66">200.0</span>, <span style="color:#e06c75">float</span>(t_days.<span style="color:#e06c75">max</span>() - t_days.<span style="color:#e06c75">min</span>()))
+        p_grid = np.geomspace(<span style="color:#d19a66">45.0</span>, <span style="color:#e06c75">min</span>(<span style="color:#d19a66">4200.0</span>, <span style="color:#d19a66">2.2</span> * span), <span style="color:#d19a66">32</span>)
+        e_grid = np.array([<span style="color:#d19a66">0.08</span>, <span style="color:#d19a66">0.30</span>, <span style="color:#d19a66">0.52</span>, <span style="color:#d19a66">0.72</span>, <span style="color:#d19a66">0.88</span>])
+
+        best_chi2 = np.inf
+        best_P, best_e, best_tp = <span style="color:#d19a66">600.0</span>, <span style="color:#d19a66">0.3</span>, <span style="color:#d19a66">0.0</span>
+        best_beta = np.zeros(<span style="color:#d19a66">9</span>)
+
+        <span style="color:#c678dd">for</span> P <span style="color:#c678dd">in</span> p_grid:
+            tp_grid = np.linspace(-<span style="color:#d19a66">0.5</span> * P, <span style="color:#d19a66">0.5</span> * P, <span style="color:#d19a66">5</span>, endpoint=<span style="color:#c678dd">False</span>)
+            <span style="color:#c678dd">for</span> e <span style="color:#c678dd">in</span> e_grid:
+                sq1e2 = math.sqrt(<span style="color:#e06c75">max</span>(<span style="color:#d19a66">1e-8</span>, <span style="color:#d19a66">1.0</span> - e * e))
+                <span style="color:#c678dd">for</span> tp <span style="color:#c678dd">in</span> tp_grid:
+                    e_anom = solve_kepler_e(<span style="color:#d19a66">2.0</span> * np.pi * (t_days - tp) / P, e, n_iter=<span style="color:#d19a66">6</span>)
+                    x = np.cos(e_anom) - e
+                    y = sq1e2 * np.sin(e_anom)
+                    X = np.column_stack([X5, x * c_psi, x * s_psi, y * c_psi, y * s_psi])
+                    Xw = X * w[:, <span style="color:#c678dd">None</span>]
+                    Q, R = np.linalg.qr(Xw, mode=&quot;reduced&quot;)
+                    beta = np.linalg.lstsq(R, Q.T @ yw, rcond=<span style="color:#c678dd">None</span>)[<span style="color:#d19a66">0</span>]
+                    c2 = <span style="color:#e06c75">float</span>(np.<span style="color:#e06c75">sum</span>((yw - Xw @ beta) ** <span style="color:#d19a66">2</span>))
+                    <span style="color:#c678dd">if</span> c2 &lt; best_chi2:
+                        best_chi2 = c2
+                        best_P, best_e, best_tp = <span style="color:#e06c75">float</span>(P), <span style="color:#e06c75">float</span>(e), <span style="color:#e06c75">float</span>(tp)
+                        best_beta = beta
+
+        <span style="color:#7f848e;font-style:italic"># Quick local refinement</span>
+        e_c = np.clip(best_e / <span style="color:#d19a66">0.95</span>, <span style="color:#d19a66">1e-3</span>, <span style="color:#d19a66">1.0</span> - <span style="color:#d19a66">1e-3</span>)
+        th0 = np.array([math.log(best_P), math.log(e_c / (<span style="color:#d19a66">1.0</span> - e_c)), best_tp])
+
+        <span style="color:#c678dd">def</span> <span style="color:#61afef">_resid</span>(th):
+            P_t = <span style="color:#e06c75">float</span>(np.exp(np.clip(th[<span style="color:#d19a66">0</span>], math.log(<span style="color:#d19a66">25.0</span>), math.log(<span style="color:#d19a66">5500.0</span>))))
+            e_t = <span style="color:#e06c75">float</span>(<span style="color:#d19a66">0.95</span> / (<span style="color:#d19a66">1.0</span> + math.exp(-np.clip(th[<span style="color:#d19a66">1</span>], -<span style="color:#d19a66">5.0</span>, <span style="color:#d19a66">3.0</span>))))
+            tp_t = <span style="color:#e06c75">float</span>(th[<span style="color:#d19a66">2</span>])
+            e_an = solve_kepler_e(<span style="color:#d19a66">2.0</span> * np.pi * (t_days - tp_t) / P_t, e_t, n_iter=<span style="color:#d19a66">7</span>)
+            x = np.cos(e_an) - e_t
+            y = math.sqrt(<span style="color:#e06c75">max</span>(<span style="color:#d19a66">1e-8</span>, <span style="color:#d19a66">1.0</span> - e_t * e_t)) * np.sin(e_an)
+            X = np.column_stack([X5, x * c_psi, x * s_psi, y * c_psi, y * s_psi])
+            Xw = X * w[:, <span style="color:#c678dd">None</span>]
+            b_t, *_ = np.linalg.lstsq(Xw, yw, rcond=<span style="color:#c678dd">None</span>)
+            <span style="color:#c678dd">return</span> yw - Xw @ b_t
+
+        <span style="color:#c678dd">try</span>:
+            res = least_squares(_resid, th0, max_nfev=<span style="color:#d19a66">25</span>, xtol=<span style="color:#d19a66">1e-3</span>, ftol=<span style="color:#d19a66">1e-3</span>)
+            P_h = <span style="color:#e06c75">float</span>(np.exp(np.clip(res.x[<span style="color:#d19a66">0</span>], math.log(<span style="color:#d19a66">25.0</span>), math.log(<span style="color:#d19a66">5500.0</span>))))
+            e_h = <span style="color:#e06c75">float</span>(<span style="color:#d19a66">0.95</span> / (<span style="color:#d19a66">1.0</span> + math.exp(-np.clip(res.x[<span style="color:#d19a66">1</span>], -<span style="color:#d19a66">5.0</span>, <span style="color:#d19a66">3.0</span>))))
+            tp_h = <span style="color:#e06c75">float</span>(res.x[<span style="color:#d19a66">2</span>])
+            e_an = solve_kepler_e(<span style="color:#d19a66">2.0</span> * np.pi * (t_days - tp_h) / P_h, e_h, n_iter=<span style="color:#d19a66">7</span>)
+            x = np.cos(e_an) - e_h
+            y = math.sqrt(<span style="color:#e06c75">max</span>(<span style="color:#d19a66">1e-8</span>, <span style="color:#d19a66">1.0</span> - e_h * e_h)) * np.sin(e_an)
+            X = np.column_stack([X5, x * c_psi, x * s_psi, y * c_psi, y * s_psi])
+            Xw = X * w[:, <span style="color:#c678dd">None</span>]
+            b_h, *_ = np.linalg.lstsq(Xw, yw, rcond=<span style="color:#c678dd">None</span>)
+            c2_h = <span style="color:#e06c75">float</span>(np.<span style="color:#e06c75">sum</span>((yw - Xw @ b_h) ** <span style="color:#d19a66">2</span>))
+            <span style="color:#c678dd">if</span> c2_h &lt; best_chi2:
+                best_chi2, best_P, best_e, best_tp, best_beta = c2_h, P_h, e_h, tp_h, b_h
+        <span style="color:#c678dd">except</span> Exception:
+            <span style="color:#c678dd">pass</span>
+
+        plx_hat = <span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.05</span>, <span style="color:#e06c75">float</span>(best_beta[<span style="color:#d19a66">2</span>]) <span style="color:#c678dd">if</span> np.isfinite(best_beta[<span style="color:#d19a66">2</span>]) <span style="color:#c678dd">and</span> best_beta[<span style="color:#d19a66">2</span>] &gt; <span style="color:#d19a66">0.05</span> <span style="color:#c678dd">else</span> parallax_cat)
+        a0_mas, _, _, _ = thiele_innes_to_campbell(best_beta[<span style="color:#d19a66">5</span>], best_beta[<span style="color:#d19a66">6</span>], best_beta[<span style="color:#d19a66">7</span>], best_beta[<span style="color:#d19a66">8</span>])
+        p_yr = best_P / DAYS_PER_YEAR
+        f_m = ((a0_mas / plx_hat) ** <span style="color:#d19a66">3</span>) / <span style="color:#e06c75">max</span>(<span style="color:#d19a66">1e-6</span>, p_yr * p_yr)
+        m2_hat = solve_m2_from_mass_function(f_m, <span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.3</span>, m1_msun))
+
+        dchi2_scan = <span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.0</span>, chi2_scan - best_chi2)
+        dof_12 = <span style="color:#e06c75">max</span>(<span style="color:#d19a66">1</span>, <span style="color:#e06c75">len</span>(al_mas) - <span style="color:#d19a66">12</span>)
+        red_chi2_orb = best_chi2 / dof_12
+
+        dbic_ir = compute_ir_veto(
+            sed_sub[&quot;lambda_um&quot;].to_numpy() <span style="color:#c678dd">if</span> <span style="color:#c678dd">not</span> sed_sub.empty <span style="color:#c678dd">else</span> np.array([]),
+            sed_sub[&quot;flux_mjy&quot;].to_numpy() <span style="color:#c678dd">if</span> <span style="color:#c678dd">not</span> sed_sub.empty <span style="color:#c678dd">else</span> np.array([]),
+            sed_sub[&quot;flux_err_mjy&quot;].to_numpy() <span style="color:#c678dd">if</span> <span style="color:#c678dd">not</span> sed_sub.empty <span style="color:#c678dd">else</span> np.array([]),
+            m2_msun=m2_hat,
+            parallax_mas=plx_hat,
+            bp_rp=bp_rp,
+        )
+
+        <span style="color:#7f848e;font-style:italic"># Physically calibrated log-odds score (keeps sig35 continuous, soft penalty &gt;10)</span>
+        z_orb = math.log1p(dchi2_scan) - <span style="color:#d19a66">3.2</span>
+        z_mass = <span style="color:#d19a66">2.0</span> * (m2_hat - <span style="color:#d19a66">1.2</span>) <span style="color:#c678dd">if</span> m2_hat &lt; <span style="color:#d19a66">3.0</span> <span style="color:#c678dd">else</span> <span style="color:#d19a66">3.6</span> + <span style="color:#d19a66">0.5</span> * <span style="color:#e06c75">min</span>(<span style="color:#d19a66">6.0</span>, m2_hat - <span style="color:#d19a66">3.0</span>)
+        z_gof = -<span style="color:#d19a66">1.2</span> * <span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.0</span>, math.log10(<span style="color:#e06c75">max</span>(<span style="color:#d19a66">1.0</span>, red_chi2_orb)) - <span style="color:#d19a66">0.8</span>)
+        z_scan = -<span style="color:#d19a66">0.35</span> * <span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.0</span>, sig35 - <span style="color:#d19a66">10.0</span>)
+        z_ir = <span style="color:#d19a66">0.20</span> * np.clip(dbic_ir, -<span style="color:#d19a66">15.0</span>, <span style="color:#d19a66">20.0</span>)
+        logit = <span style="color:#d19a66">0.55</span> * z_orb + <span style="color:#d19a66">0.45</span> * z_mass + z_gof + z_scan + z_ir - <span style="color:#d19a66">1.5</span>
+        score = <span style="color:#e06c75">float</span>(<span style="color:#d19a66">1.0</span> / (<span style="color:#d19a66">1.0</span> + math.exp(-np.clip(logit, -<span style="color:#d19a66">20.0</span>, <span style="color:#d19a66">20.0</span>))))
+        <span style="color:#c678dd">return</span> score, <span style="color:#e06c75">float</span>(best_P), <span style="color:#e06c75">float</span>(m2_hat)
+
+    <span style="color:#c678dd">def</span> <span style="color:#61afef">predict_all</span>(self, meta_df: pd.DataFrame, epochs_npz: Any, seds_df: pd.DataFrame) -&gt; pd.DataFrame:
+        bids = [<span style="color:#e06c75">str</span>(b) <span style="color:#c678dd">for</span> b <span style="color:#c678dd">in</span> epochs_npz[&quot;bench_ids&quot;]]
+        bidx = {b: i <span style="color:#c678dd">for</span> i, b <span style="color:#c678dd">in</span> <span style="color:#e06c75">enumerate</span>(bids)}
+        sed_groups = {k: g <span style="color:#c678dd">for</span> k, g <span style="color:#c678dd">in</span> seds_df.groupby(&quot;bench_id&quot;)}
+
+        rows = []
+        <span style="color:#c678dd">for</span> _, r <span style="color:#c678dd">in</span> meta_df.iterrows():
+            bid = <span style="color:#e06c75">str</span>(r[&quot;bench_id&quot;])
+            i = bidx[bid]
+            <span style="color:#7f848e;font-style:italic"># Use transit-level averages in baseline for fast execution</span>
+            s, e = <span style="color:#e06c75">int</span>(epochs_npz[&quot;tr_offsets&quot;][i]), <span style="color:#e06c75">int</span>(epochs_npz[&quot;tr_offsets&quot;][i + <span style="color:#d19a66">1</span>])
+            t_d = epochs_npz[&quot;transit_t_days&quot;][s:e]
+            psi = epochs_npz[&quot;transit_scan_rad&quot;][s:e]
+            pif = epochs_npz[&quot;transit_pif_al&quot;][s:e]
+            al = epochs_npz[&quot;transit_al_mas&quot;][s:e]
+            err = epochs_npz[&quot;transit_err_mas&quot;][s:e]
+
+            <span style="color:#c678dd">if</span> <span style="color:#e06c75">len</span>(al) &lt; <span style="color:#d19a66">15</span>:
+                <span style="color:#7f848e;font-style:italic"># Fallback to CCD level if transit count &lt; 15</span>
+                sc, ec = <span style="color:#e06c75">int</span>(epochs_npz[&quot;ccd_offsets&quot;][i]), <span style="color:#e06c75">int</span>(epochs_npz[&quot;ccd_offsets&quot;][i + <span style="color:#d19a66">1</span>])
+                t_d = epochs_npz[&quot;t_days&quot;][sc:ec]
+                psi = epochs_npz[&quot;scan_angle_rad&quot;][sc:ec]
+                pif = epochs_npz[&quot;parallax_factor_al&quot;][sc:ec]
+                al = epochs_npz[&quot;centroid_al_mas&quot;][sc:ec]
+                err = epochs_npz[&quot;centroid_err_al_mas&quot;][sc:ec]
+
+            sed_sub = sed_groups.get(bid, pd.DataFrame(columns=[&quot;lambda_um&quot;, &quot;flux_mjy&quot;, &quot;flux_err_mjy&quot;]))
+            sc_val, p_val, m2_val = self._solve_star(
+                t_d, psi, pif, al, err,
+                m1_msun=<span style="color:#e06c75">float</span>(r[&quot;m1_msun&quot;]),
+                sig35=<span style="color:#e06c75">float</span>(r[&quot;astro_scanangle_sig35&quot;]),
+                sed_sub=sed_sub,
+                parallax_cat=<span style="color:#e06c75">float</span>(r[&quot;parallax&quot;]),
+                bp_rp=<span style="color:#e06c75">float</span>(r[&quot;bp_rp&quot;]),
+            )
+            rows.append({&quot;bench_id&quot;: bid, &quot;score&quot;: sc_val, &quot;period_pred&quot;: p_val, &quot;m2_pred&quot;: m2_val})
+        <span style="color:#c678dd">return</span> pd.DataFrame(rows)
+</code></pre></div></div></div>
+<div style='display:flex;align-items:center;gap:12px;margin:16px 0;padding:8px 0'><div style='flex:1;height:1px;background:#f59e0b'></div><span style='font-size:12px;font-weight:600;color:#f59e0b;white-space:nowrap'>End Mutable Section</span><div style='flex:1;height:1px;background:#f59e0b'></div></div>
+<div style='border-bottom:1px solid var(--app-border);padding:8px 0'><div style='display:flex;gap:12px'><div style='width:70px'></div><div style='flex:1;min-width:0;padding-top:4px'><h2 style='font-size:20px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Evaluation and Scoring</h2></div></div></div>
+<div style='border-bottom:1px solid var(--app-border);padding:8px 0'><div style='display:flex;gap:12px'><div style='width:70px;text-align:right;padding-top:8px;font-size:12px;font-family:monospace;color:var(--app-input-gutter)'>[8]:</div><div style='flex:1;min-width:0'><div style='display:flex;align-items:center;gap:8px;margin-bottom:4px'><span style='font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid #0d652d;color:#0d652d'>Scoring (frozen)</span></div><pre style='background:#f8f9fa;padding:12px;border-radius:4px;margin:0;font-size:13px;line-height:1.5;overflow-x:auto;font-family:"Source Code Pro",ui-monospace,monospace;color:var(--app-foreground)'><code><span style="color:#7f848e;font-style:italic"># [exclude_from_prompt]</span>
+<span style="color:#c678dd">import</span> json
+<span style="color:#c678dd">from</span> sklearn.metrics <span style="color:#c678dd">import</span> average_precision_score, precision_score, recall_score, roc_auc_score
+
+t0_eval = time.time()
+solver = DarkCompanionSolver()
+pred_df = solver.predict_all(meta_df, epochs_npz, seds_df)
+runtime_sec = time.time() - t0_eval
+
+<span style="color:#7f848e;font-style:italic"># Load labels ONLY after predictions are computed</span>
+LABEL_PATH = DATA_DIR / &quot;cd_opt_labels.parquet&quot;
+labels_df = pd.read_parquet(LABEL_PATH)
+
+<span style="color:#c678dd">if</span> <span style="color:#c678dd">not</span> <span style="color:#e06c75">isinstance</span>(pred_df, pd.DataFrame) <span style="color:#c678dd">or</span> <span style="color:#e06c75">set</span>([&quot;bench_id&quot;, &quot;score&quot;, &quot;period_pred&quot;, &quot;m2_pred&quot;]) - <span style="color:#e06c75">set</span>(pred_df.columns):
+    <span style="color:#c678dd">raise</span> ValueError(&quot;predict_all must <span style="color:#c678dd">return</span> DataFrame <span style="color:#c678dd">with</span> [&<span style="color:#7f848e;font-style:italic">#x27;bench_id&#x27;, &#x27;score&#x27;, &#x27;period_pred&#x27;, &#x27;m2_pred&#x27;].&quot;)</span>
+
+merged = labels_df.merge(pred_df, on=&quot;bench_id&quot;, how=&quot;inner&quot;)
+<span style="color:#c678dd">if</span> <span style="color:#e06c75">len</span>(merged) != <span style="color:#e06c75">len</span>(labels_df):
+    <span style="color:#c678dd">raise</span> ValueError(f&quot;Missing <span style="color:#c678dd">or</span> duplicate bench_ids: got {<span style="color:#e06c75">len</span>(merged)} vs {<span style="color:#e06c75">len</span>(labels_df)}&quot;)
+
+y = merged[&quot;label&quot;].to_numpy(dtype=np.int32)
+s = merged[&quot;score&quot;].to_numpy(dtype=np.float64)
+p_t = merged[&quot;period_true&quot;].to_numpy(dtype=np.float64)
+p_p = merged[&quot;period_pred&quot;].to_numpy(dtype=np.float64)
+m_t = merged[&quot;m2_true&quot;].to_numpy(dtype=np.float64)
+m_p = merged[&quot;m2_pred&quot;].to_numpy(dtype=np.float64)
+sub = merged[&quot;subclass&quot;].to_numpy()
+
+<span style="color:#c678dd">if</span> <span style="color:#c678dd">not</span> np.<span style="color:#e06c75">all</span>(np.isfinite(s)) <span style="color:#c678dd">or</span> np.<span style="color:#e06c75">any</span>(s &lt; <span style="color:#d19a66">0.0</span>) <span style="color:#c678dd">or</span> np.<span style="color:#e06c75">any</span>(s &gt; <span style="color:#d19a66">1.0</span>):
+    <span style="color:#c678dd">raise</span> ValueError(&quot;All scores must be finite <span style="color:#c678dd">and</span> within [<span style="color:#d19a66">0</span>, <span style="color:#d19a66">1</span>].&quot;)
+<span style="color:#c678dd">if</span> <span style="color:#c678dd">not</span> np.<span style="color:#e06c75">all</span>(np.isfinite(p_p)) <span style="color:#c678dd">or</span> np.<span style="color:#e06c75">any</span>(p_p &lt;= <span style="color:#d19a66">0.0</span>):
+    <span style="color:#c678dd">raise</span> ValueError(&quot;All period_pred values must be finite <span style="color:#c678dd">and</span> &gt; <span style="color:#d19a66">0</span>.&quot;)
+<span style="color:#c678dd">if</span> <span style="color:#c678dd">not</span> np.<span style="color:#e06c75">all</span>(np.isfinite(m_p)) <span style="color:#c678dd">or</span> np.<span style="color:#e06c75">any</span>(m_p &lt; <span style="color:#d19a66">0.0</span>):
+    <span style="color:#c678dd">raise</span> ValueError(&quot;All m2_pred values must be finite <span style="color:#c678dd">and</span> &gt;= <span style="color:#d19a66">0</span>.&quot;)
+<span style="color:#c678dd">if</span> <span style="color:#e06c75">float</span>(np.std(s)) &lt; <span style="color:#d19a66">1e-4</span>:
+    <span style="color:#c678dd">raise</span> ValueError(&quot;Degenerate constant score detected.&quot;)
+
+pr_auc = <span style="color:#e06c75">float</span>(average_precision_score(y, s))
+roc_auc = <span style="color:#e06c75">float</span>(roc_auc_score(y, s))
+y_hat = (s &gt;= <span style="color:#d19a66">0.5</span>).astype(np.int32)
+prec = <span style="color:#e06c75">float</span>(precision_score(y, y_hat, zero_division=<span style="color:#d19a66">0</span>))
+rec = <span style="color:#e06c75">float</span>(recall_score(y, y_hat, zero_division=<span style="color:#d19a66">0</span>))
+f05 = (<span style="color:#d19a66">1.25</span> * prec * rec / (<span style="color:#d19a66">0.25</span> * prec + rec)) <span style="color:#c678dd">if</span> (prec + rec) &gt; <span style="color:#d19a66">0</span> <span style="color:#c678dd">else</span> <span style="color:#d19a66">0.0</span>
+
+valid_pm = (y == <span style="color:#d19a66">1</span>) &amp; np.isfinite(p_t) &amp; (p_t &gt; <span style="color:#d19a66">0</span>) &amp; np.isfinite(m_t) &amp; (m_t &gt; <span style="color:#d19a66">0</span>)
+ok_p = np.<span style="color:#e06c75">abs</span>(p_p[valid_pm] - p_t[valid_pm]) / p_t[valid_pm] &lt; <span style="color:#d19a66">0.15</span>
+ok_m = np.<span style="color:#e06c75">abs</span>(m_p[valid_pm] - m_t[valid_pm]) / m_t[valid_pm] &lt; <span style="color:#d19a66">0.25</span>
+recovery = <span style="color:#e06c75">float</span>(np.mean(ok_p &amp; ok_m &amp; (y_hat[valid_pm] == <span style="color:#d19a66">1</span>))) <span style="color:#c678dd">if</span> np.<span style="color:#e06c75">any</span>(valid_pm) <span style="color:#c678dd">else</span> <span style="color:#d19a66">0.0</span>
+fpr = <span style="color:#e06c75">float</span>(np.mean(y_hat[y == <span style="color:#d19a66">0</span>] == <span style="color:#d19a66">1</span>))
+
+primary_score = <span style="color:#d19a66">0.50</span> * pr_auc + <span style="color:#d19a66">0.35</span> * f05 + <span style="color:#d19a66">0.15</span> * recovery - <span style="color:#d19a66">0.50</span> * fpr
+
+sub_metrics = {}
+<span style="color:#c678dd">for</span> cname <span style="color:#c678dd">in</span> np.unique(sub):
+    m = sub == cname
+    <span style="color:#c678dd">if</span> np.<span style="color:#e06c75">all</span>(y[m] == <span style="color:#d19a66">1</span>):
+        vp = m &amp; np.isfinite(p_t) &amp; (p_t &gt; <span style="color:#d19a66">0</span>) &amp; np.isfinite(m_t) &amp; (m_t &gt; <span style="color:#d19a66">0</span>)
+        rec_c = <span style="color:#e06c75">float</span>(np.mean((np.<span style="color:#e06c75">abs</span>(p_p[vp]-p_t[vp])/p_t[vp] &lt; <span style="color:#d19a66">0.15</span>) &amp; (np.<span style="color:#e06c75">abs</span>(m_p[vp]-m_t[vp])/m_t[vp] &lt; <span style="color:#d19a66">0.25</span>) &amp; (y_hat[vp]==<span style="color:#d19a66">1</span>))) <span style="color:#c678dd">if</span> np.<span style="color:#e06c75">any</span>(vp) <span style="color:#c678dd">else</span> <span style="color:#d19a66">0.0</span>
+        sub_metrics[<span style="color:#e06c75">str</span>(cname)] = {&quot;n&quot;: <span style="color:#e06c75">int</span>(np.<span style="color:#e06c75">sum</span>(m)), &quot;tpr_at_0.<span style="color:#d19a66">5</span>&quot;: <span style="color:#e06c75">float</span>(np.mean(y_hat[m] == <span style="color:#d19a66">1</span>)), &quot;param_recovery&quot;: rec_c}
+    <span style="color:#c678dd">else</span>:
+        sub_metrics[<span style="color:#e06c75">str</span>(cname)] = {&quot;n&quot;: <span style="color:#e06c75">int</span>(np.<span style="color:#e06c75">sum</span>(m)), &quot;fpr_at_0.<span style="color:#d19a66">5</span>&quot;: <span style="color:#e06c75">float</span>(np.mean(y_hat[m] == <span style="color:#d19a66">1</span>))}
+
+<span style="color:#7f848e;font-style:italic"># Save predictions to OUTPUT_DIR for local inspection</span>
+merged.to_parquet(OUTPUT_DIR / &quot;opt_predictions.parquet&quot;, index=<span style="color:#c678dd">False</span>)
+
+<span style="color:#e06c75">print</span>(f&quot;Candidate metric to be maximized: {primary_score:.6f}&quot;)
+<span style="color:#e06c75">print</span>(json.dumps({
+    &quot;primary_metric&quot;: <span style="color:#e06c75">round</span>(primary_score, <span style="color:#d19a66">6</span>),
+    &quot;pr_auc&quot;: <span style="color:#e06c75">round</span>(pr_auc, <span style="color:#d19a66">6</span>),
+    &quot;roc_auc&quot;: <span style="color:#e06c75">round</span>(roc_auc, <span style="color:#d19a66">6</span>),
+    &quot;precision&quot;: <span style="color:#e06c75">round</span>(prec, <span style="color:#d19a66">6</span>),
+    &quot;recall&quot;: <span style="color:#e06c75">round</span>(rec, <span style="color:#d19a66">6</span>),
+    &quot;f05&quot;: <span style="color:#e06c75">round</span>(f05, <span style="color:#d19a66">6</span>),
+    &quot;recovery&quot;: <span style="color:#e06c75">round</span>(recovery, <span style="color:#d19a66">6</span>),
+    &quot;fpr_impostor&quot;: <span style="color:#e06c75">round</span>(fpr, <span style="color:#d19a66">6</span>),
+    &quot;runtime_sec&quot;: <span style="color:#e06c75">round</span>(runtime_sec, <span style="color:#d19a66">2</span>),
+    &quot;subclasses&quot;: sub_metrics,
+}))
+</code></pre></div></div><div style='display:flex;gap:12px;padding:4px 0'><div style='width:70px;text-align:right;padding-top:8px;font-size:12px;font-family:monospace;color:var(--app-input-gutter)'>[8]:</div><div style='flex:1;min-width:0'><pre style='background:var(--app-output-bg);padding:12px;border-radius:4px;margin:0;font-size:13px;line-height:1.5;font-family:"Source Code Pro",ui-monospace,monospace;color:var(--app-foreground);opacity:0.9'>Candidate metric to be maximized: 0.688480
+{&quot;primary_metric&quot;: 0.68848, &quot;pr_auc&quot;: 0.948386, &quot;roc_auc&quot;: 0.943583, &quot;precision&quot;: 0.719298, &quot;recall&quot;: 0.953488, &quot;f05&quot;: 0.756458, &quot;recovery&quot;: 0.651163, &quot;fpr_impostor&quot;: 0.296296, &quot;runtime_sec&quot;: 26.53, &quot;subclasses&quot;: {&quot;cl1_bh&quot;: {&quot;n&quot;: 16, &quot;tpr_at_0.5&quot;: 0.9375, &quot;param_recovery&quot;: 0.4375}, &quot;real_impostor&quot;: {&quot;n&quot;: 54, &quot;fpr_at_0.5&quot;: 0.2962962962962963}, &quot;synthetic_injection&quot;: {&quot;n&quot;: 27, &quot;tpr_at_0.5&quot;: 0.9629629629629629, &quot;param_recovery&quot;: 0.7777777777777778}}}</pre></div></div></div>
+
+  <!-- Metrics -->
+  <div style='margin:24px 0'><h3 style='font-size:18px;font-weight:600;margin-bottom:12px;color:var(--app-foreground)'>Execution Metrics</h3><div style='display:flex;flex-wrap:wrap;gap:12px'><div style='text-align:center;padding:12px 20px'><div style='font-size:12px;color:var(--app-muted-foreground);margin-bottom:4px'>Primary Metric</div><div style='font-size:24px;font-weight:700;color:var(--app-foreground)'>0.69</div></div>
+<div style='text-align:center;padding:12px 20px'><div style='font-size:12px;color:var(--app-muted-foreground);margin-bottom:4px'>Direction</div><div style='font-size:24px;font-weight:700;color:var(--app-foreground)'>maximize</div></div>
+<div style='text-align:center;padding:12px 20px'><div style='font-size:12px;color:var(--app-muted-foreground);margin-bottom:4px'>Metric Count</div><div style='font-size:24px;font-weight:700;color:var(--app-foreground)'>1</div></div></div></div>
+
+  <!-- Plots -->
+  
+
+  <!-- Footer -->
+  <div style="margin-top:32px;padding-top:16px;border-top:1px solid var(--app-border)">
+    <p style="font-size:12px;color:var(--app-muted-foreground)">
+      Generated by <strong>CD Notebook Renderer</strong>.
+      Baseline performance metrics are shown above (if available).
+      The <em>Initial Code</em> section is the mutable region that CD will optimise.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

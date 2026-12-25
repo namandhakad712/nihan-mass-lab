@@ -48,7 +48,7 @@ def planck_mjy(lam_um: np.ndarray, teff_k: float, radius_rsun: float, dist_pc: f
     """Compute extincted blackbody flux density in mJy at distance dist_pc."""
     lam_cm = np.asarray(lam_um, dtype=np.float64) * 1e-4
     x = np.clip((H_CGS * C_CGS) / (lam_cm * K_CGS * max(1200.0, teff_k)), 1e-3, 100.0)
-    b_nu = (2.0 * H_CGS * C_CGS) / (lam_cm**3) / np.expm1(x) * (lam_cm**2 / C_CGS)
+    b_nu = (2.0 * H_CGS * C_CGS) / (lam_cm**3) / np.expm1(x)
     # 1 erg/s/cm^2/Hz = 1e26 mJy
     theta_rad = (radius_rsun * R_SUN_PC) / max(1.0, dist_pc)
     flux_mjy = np.pi * (theta_rad**2) * b_nu * 1e26
