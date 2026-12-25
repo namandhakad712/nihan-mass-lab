@@ -1,0 +1,17 @@
+# Local caches and large raw downloads (never commit bulk binaries or FITS)
+.scratch/
+scratch/
+sweep/raw_cache/
+*.fits
+*.fit
+*.fz
+*.xml
+*.tmp
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.DS_Store
+.env
