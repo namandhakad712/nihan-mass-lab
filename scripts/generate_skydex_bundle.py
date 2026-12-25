@@ -222,7 +222,7 @@ reported_to: "not yet"
 Combining ESA Gaia DR4 along-scan epoch astrometry with NASA SPHEREx DR1 infrared spectrophotometry reveals {len(survivors)} wide-binary dark-companion candidate(s) led by Gaia DR4 {lead['source_id']} ($M_2 = {m2_med:.2f}\\,M_\\odot$). Their astrometric wobbles resist scan-angle harmonic fits while showing no infrared excess from a main-sequence star or twin inner binary.
 
 ## Introduction
-Wide astrometric binaries in Gaia DR4 can harbor dormant neutron stars and stellar-mass black holes, yet scan-angle calibration harmonics and unresolved hierarchical inner triples frequently mimic dark companions. Fusing Gaia DR4 CCD/transit astrometry with SPHEREx DR1 $0.75\\text{--}5.0\\,\\mu\\text{m}$ spectrophotometry directly separates genuine non-luminous companions from luminous stellar impostors.
+Wide astrometric binaries in Gaia DR4 can harbor dormant neutron stars and stellar-mass black holes, yet scan-angle calibration harmonics and unresolved hierarchical inner triples frequently mimic dark companions. Fusing Gaia DR4 CCD/transit astrometry with SPHEREx DR1 $0.75\\text{{--}}5.0\\,\\mu\\text{{m}}$ spectrophotometry directly separates genuine non-luminous companions from luminous stellar impostors.
 
 ## Methods
 We screened 568 targets across Gaia DR4 `confidence_level=2` candidates (Channel 0), high-RUWE/accelerating sources absent from `nss_two_body_orbit` (Channel A), and filtered `nss_masses` systems (Channel B) using an evolved Thiele-Innes QR periodogram and multi-component SED veto. Surviving candidates underwent collapsed block-Gibbs Campbell MCMC, leave-one-transit-out (LOTO) jackknife testing, 15 nearby Gaia neighbor controls, 15-arcsec optical blend checks, and archive cross-matching.
