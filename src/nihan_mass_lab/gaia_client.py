@@ -210,3 +210,120 @@ def fetch_epoch_astrometry(
             last_err = exc
             time.sleep(min(20.0, 2.0 * (2**attempt)))
     raise RuntimeError(f"DataLink EPOCH_ASTROMETRY failed for {source_id}: {last_err}")
+
+
+def parse_epoch_photometry_votable(xml_bytes: bytes) -> Dict[str, Any]:
+    """Parse Gaia DR4 DataLink EPOCH_PHOTOMETRY VOTable into clean G, BP, RP light-curve arrays."""
+    from astropy.io.votable import parse_single_table
+
+    try:
+        tbl = parse_single_table(io.BytesIO(xml_bytes)).to_table()
+    except Exception:
+        return {"status": "parse_error", "n_epochs_g": 0}
+
+    if len(tbl) == 0:
+        return {"status": "ok", "n_epochs_g": 0}
+
+    def _col_float(name: str) -> np.ndarray:
+        if name not in tbl.colnames:
+            return np.full(len(tbl), np.nan, dtype=np.float64)
+        arr = np.ma.asarray(tbl[name])
+        if np.ma.isMaskedArray(arr):
+            return arr.astype(np.float64).filled(np.nan)
+        return np.asarray(arr, dtype=np.float64)
+
+    g_t = _col_float("g_obs_time")
+    g_mag = _col_float("g_mag")
+    g_flux = _col_float("g_flux")
+    g_ferr = _col_float("g_flux_error")
+    bp_t = _col_float("bp_obs_time")
+    bp_mag = _col_float("bp_mag")
+    rp_t = _col_float("rp_obs_time")
+    rp_mag = _col_float("rp_mag")
+
+    # Convert flux error to magnitude error: sigma_m = (2.5 / ln(10)) * (sigma_F / F)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        g_merr = 1.0857362 * np.abs(g_ferr / np.where(g_flux > 0, g_flux, np.nan))
+    g_merr = np.where(np.isfinite(g_merr) & (g_merr > 0), np.clip(g_merr, 0.001, 0.5), 0.01)
+
+    good_g = np.isfinite(g_t) & np.isfinite(g_mag) & (g_mag > 2.0) & (g_mag < 23.0)
+    good_bp = np.isfinite(bp_t) & np.isfinite(bp_mag) & (bp_mag > 2.0) & (bp_mag < 24.0)
+    good_rp = np.isfinite(rp_t) & np.isfinite(rp_mag) & (rp_mag > 2.0) & (rp_mag < 24.0)
+
+    return {
+        "status": "ok",
+        "n_epochs_g": int(np.sum(good_g)),
+        "n_epochs_bp": int(np.sum(good_bp)),
+        "n_epochs_rp": int(np.sum(good_rp)),
+        "g_time_d": g_t[good_g],
+        "g_mag": g_mag[good_g],
+        "g_mag_err": g_merr[good_g],
+        "bp_time_d": bp_t[good_bp],
+        "bp_mag": bp_mag[good_bp],
+        "rp_time_d": rp_t[good_rp],
+        "rp_mag": rp_mag[good_rp],
+    }
+
+
+def fetch_epoch_photometry(
+    source_id: int, timeout: int = 60, max_retries: int = 3
+) -> Dict[str, Any]:
+    """Fetch and parse Gaia DR4 EPOCH_PHOTOMETRY for one source_id via DataLink."""
+    url = (
+        f"{ESA_DATALINK_URL}?ID=Gaia+DR4+{int(source_id)}"
+        f"&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&FORMAT=votable"
+    )
+    last_err: Optional[Exception] = None
+    for attempt in range(max_retries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url), timeout=timeout) as resp:
+                xml_bytes = resp.read()
+            parsed = parse_epoch_photometry_votable(xml_bytes)
+            parsed["source_id"] = int(source_id)
+            return parsed
+        except Exception as exc:
+            last_err = exc
+            time.sleep(min(15.0, 1.5 * (2**attempt)))
+    return {
+        "status": "unavailable",
+        "source_id": int(source_id),
+        "n_epochs_g": 0,
+        "error": str(last_err),
+    }
+
+
+def query_gaia_dr4_catalog_batch(
+    table_name: str,
+    source_ids: List[int],
+    columns: str = "*",
+    chunk_size: int = 120,
+    timeout: int = 45,
+) -> Dict[str, Any]:
+    """Query a Gaia DR4 TAP table in batches by source_id, reporting exact availability."""
+    if not source_ids:
+        return {"status": "ok", "table": table_name, "df": pd.DataFrame()}
+    dfs: List[pd.DataFrame] = []
+    errors: List[str] = []
+    for i in range(0, len(source_ids), chunk_size):
+        chunk = [str(int(s)) for s in source_ids[i : i + chunk_size]]
+        adql = f"SELECT {columns} FROM {table_name} WHERE source_id IN ({','.join(chunk)})"
+        try:
+            sub = tap_query(adql, timeout=timeout, max_retries=3)
+            if not sub.empty:
+                dfs.append(sub)
+        except ValueError as exc:
+            # Table or column does not exist (HTTP 400)
+            return {"status": "schema_error", "table": table_name, "error": str(exc), "df": pd.DataFrame()}
+        except Exception as exc:
+            errors.append(str(exc))
+    if errors and not dfs:
+        return {"status": "unavailable", "table": table_name, "error": "; ".join(errors[:2]), "df": pd.DataFrame()}
+    out_df = pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
+    return {
+        "status": "partial" if errors else "ok",
+        "table": table_name,
+        "n_rows": int(len(out_df)),
+        "df": out_df,
+        **({"errors": errors} if errors else {}),
+    }
+

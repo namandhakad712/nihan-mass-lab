@@ -313,3 +313,150 @@ def crossmatch_all_archives(
         "simbad": query_simbad_cone(ra_deg, dec_deg, radius_arcsec=radius_arcsec),
         "arxiv_sid": query_arxiv_literature(f'all:"{int(source_id)}"', max_results=5),
     }
+
+
+_EXTRAGALACTIC_NED_TYPES = {
+    "G", "QSO", "AGN", "SY1", "SY2", "GCLSTR", "GPAIR", "GTRPL",
+    "GGROUP", "BCLG", "QGROUP", "BLLAC", "LINER", "SEYFERT", "GALAXY",
+}
+_IMPOSTOR_VSX_PREFIXES = ("EA", "EB", "EW", "EC", "ED", "ESD", "ELL", "CEP", "DCEP", "RR", "M", "SR", "LPV", "UG", "CV", "AM", "NL", "ZAND")
+
+
+def _is_ned_extragalactic(matches: List[Dict[str, Any]]) -> bool:
+    for m in matches or []:
+        ptype = str(m.get("prefphytype", "") or "").strip().upper()
+        try:
+            z = float(m.get("z", 0.0) or 0.0)
+        except Exception:
+            z = 0.0
+        if (ptype in _EXTRAGALACTIC_NED_TYPES) or (z > 0.002):
+            return True
+    return False
+
+
+def _classify_vsx_matches(matches: List[Dict[str, Any]]) -> str:
+    """Return 'impostor', 'benign_rot', or 'none' for VSX cone matches."""
+    if not matches:
+        return "none"
+    for m in matches:
+        vtype = str(m.get("Type", "") or "").strip().upper()
+        tokens = [tok.strip() for tok in vtype.replace("+", "/").replace("|", "/").split("/") if tok.strip()]
+        if any(any(tok.startswith(p) for p in _IMPOSTOR_VSX_PREFIXES) for tok in tokens):
+            return "impostor"
+    return "benign_rot"
+
+
+def evaluate_novelty_gate(
+    channel: str,
+    archives: Dict[str, Any],
+    skydex_check: Optional[Dict[str, Any]] = None,
+    cat_solution_type: str = "",
+    bh_catalog_entry: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Classify Gate 7 novelty status honestly without overclaiming Channel 0 or hiding archive outages."""
+    hits: List[str] = []
+    notes: List[str] = []
+    pending_archives: List[str] = []
+
+    if isinstance(archives, dict) and archives.get("status") not in ("skipped", "not_run"):
+        # HEASARC
+        h_sub = archives.get("heasarc", {})
+        if isinstance(h_sub, dict):
+            if h_sub.get("status") != "ok":
+                pending_archives.append("HEASARC")
+            elif h_sub.get("heasarc_hit") is True:
+                hits.append("HEASARC")
+
+        # NED: only flag genuine extragalactic/AGN objects (not z=0 Galactic WISEA/2MASS stars!)
+        n_sub = archives.get("ned", {})
+        if isinstance(n_sub, dict):
+            if n_sub.get("status") != "ok":
+                pending_archives.append("NED")
+            elif n_sub.get("ned_hit") is True:
+                if _is_ned_extragalactic(n_sub.get("matches", [])):
+                    hits.append("NED_EXTRAGALACTIC")
+                else:
+                    notes.append("NED_GALACTIC_STAR_ONLY")
+
+        # VSX: distinguish eclipsing/pulsating impostors from benign low-amplitude rotational modulation
+        v_sub = archives.get("vsx", {})
+        if isinstance(v_sub, dict):
+            if v_sub.get("status") != "ok":
+                pending_archives.append("VSX")
+            elif v_sub.get("vsx_hit") is True:
+                v_cls = _classify_vsx_matches(v_sub.get("matches", []))
+                if v_cls == "impostor":
+                    hits.append("VSX_IMPOSTOR")
+                else:
+                    notes.append("VSX_ROT_OR_NON_ECLIPSING")
+
+        # SIMBAD
+        s_sub = archives.get("simbad", {})
+        if isinstance(s_sub, dict):
+            if s_sub.get("status") != "ok":
+                pending_archives.append("SIMBAD")
+            elif s_sub.get("simbad_hit") is True:
+                hits.append("SIMBAD")
+
+        # arXiv
+        arx = archives.get("arxiv_sid", {})
+        if isinstance(arx, dict):
+            if arx.get("status") != "ok":
+                pending_archives.append("ARXIV")
+            elif (arx.get("n_hits") or 0) > 0:
+                hits.append("ARXIV")
+    else:
+        pending_archives.append("ALL_EXTERNAL_ARCHIVES_SKIPPED")
+
+    if isinstance(skydex_check, dict):
+        if skydex_check.get("status") not in ("ok",):
+            if skydex_check.get("status") != "not_run":
+                pending_archives.append("SKYDEX")
+        elif skydex_check.get("matches"):
+            hits.append("SKYDEX")
+
+    is_channel_0 = str(channel) == "channel_0"
+    is_catalog_nss = bool(cat_solution_type) and ("Orbital" in str(cat_solution_type))
+
+    if is_channel_0:
+        status = "CHANNEL_0_CL2_INDEPENDENT_AUDIT"
+        claim_note = (
+            "Published Gaia DR4 bh_two_body_orbit CL2 candidate; framed strictly as "
+            "independent confirmation or refutation, never as a new uncatalogued discovery."
+        )
+    elif bh_catalog_entry is not None:
+        status = "KNOWN_GAIA_DR4_BH_CATALOG"
+        claim_note = "Present in Gaia DR4 bh_two_body_orbit catalog."
+    elif "NED_EXTRAGALACTIC" in hits:
+        status = "KNOWN_EXTRAGALACTIC_OR_AGN"
+        claim_note = "Matched to a genuine extragalactic/AGN source (z>0.002 or galaxy/QSO type) in NASA/IPAC NED."
+    elif "VSX_IMPOSTOR" in hits:
+        status = "KNOWN_VARIABLE_OR_ECLIPSING"
+        claim_note = "Matched to an eclipsing/pulsating/CV variable in AAVSO VSX."
+    elif "HEASARC" in hits:
+        status = "KNOWN_XRAY_OR_PULSAR_COUNTERPART"
+        claim_note = "Matched in NASA HEASARC X-ray/pulsar catalog (possible accreting/active counterpart)."
+    elif "ARXIV" in hits or "SKYDEX" in hits:
+        status = "KNOWN_IN_LITERATURE_OR_SKYDEX"
+        claim_note = f"Already cited in {', '.join(hits)}."
+    elif pending_archives:
+        status = "NOVELTY_EXTERNAL_CHECK_PENDING"
+        claim_note = (
+            f"Clear in all reachable archives; external check pending for: {', '.join(pending_archives)}."
+            + (" Also present in Gaia DR4 nss_two_body_orbit." if is_catalog_nss else "")
+        )
+    else:
+        status = "NOVEL_GAIA_NSS_COMPACT_CANDIDATE" if is_catalog_nss else "NOVEL_UNCATALOGUED_CANDIDATE"
+        claim_note = "Clear across all checked archives (HEASARC, NED, VSX, SIMBAD, arXiv, Skydex)."
+
+    return {
+        "novelty_status": status,
+        "archive_hits": hits,
+        "archive_notes": notes,
+        "pending_archives": pending_archives,
+        "is_channel_0_cl2": is_channel_0,
+        "is_catalog_nss": is_catalog_nss,
+        "claim_note": claim_note,
+        "gate7_clean_of_impostors": not any(h in ("NED_EXTRAGALACTIC", "VSX_IMPOSTOR") for h in hits),
+    }
+

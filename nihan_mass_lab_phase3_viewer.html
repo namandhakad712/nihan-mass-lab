@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>nihan-mass-lab — Phase 3 Discovery &amp; 7-Gate Audit Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <script>
+    function __renderVizError(err) {
+      var target = document.getElementById('holdout-chart') || document.body;
+      if (target && !target.dataset.hasError) {
+        target.dataset.hasError = 'true';
+        var msg = (err && (err.message || err.reason || err)) || 'Script error';
+        var safeMsg = String(msg).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        target.innerHTML = '<div style="color:#dc2626;background:#fee2e2;border:1px solid #f87171;padding:16px;margin:16px;border-radius:8px;font-family:sans-serif;">' +
+          '<strong style="display:block;margin-bottom:4px;">Visualization Error</strong>' + safeMsg + '</div>';
+      }
+    }
+    window.addEventListener('error', function(e) { __renderVizError(e.error || e.message); });
+    window.addEventListener('unhandledrejection', function(e) { __renderVizError(e.reason); });
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --color-bg: light-dark(#ffffff, #171721);
+      --color-surface: light-dark(#ffffff, #1e1d27);
+      --color-surface-subtle: light-dark(#f9fafb, #1f1d2a);
+      --color-surface-hover: light-dark(#f3f4f6, #262432);
+      --font-family: "Google Sans", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Google Sans Mono", "Roboto Mono", monospace;
+      --color-text-primary: light-dark(#1f1f1f, #e8eaed);
+      --color-text-secondary: light-dark(#444746, #bdc1c6);
+      --color-text-muted: light-dark(#5f6368, #8f8f8f);
+      --color-primary: light-dark(#4f44e1, #7e75ff);
+      --color-primary-hover: light-dark(#4338ca, #948dff);
+      --color-primary-text: light-dark(#ffffff, #111111);
+      --color-primary-container: light-dark(#e8e5ff, #34306b);
+      --color-secondary: light-dark(#f3f4f6, #262432);
+      --color-secondary-hover: light-dark(#e5e7eb, #302e3e);
+      --color-outline: light-dark(#c4c7c5, #3a3b47);
+      --color-border: light-dark(#e1e3e1, #272832);
+      --color-border-subtle: light-dark(#f1f3f1, #272832);
+      --radius-button: 100px;
+      --radius-chip: 8px;
+      --radius-card: 12px;
+      --space-table-cell: 8px 16px;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      font-family: var(--font-family);
+      background-color: var(--color-bg);
+      color: var(--color-text-primary);
+    }
+
+    .dashboard-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .dashboard-title {
+      font-size: 22px;
+      font-weight: 500;
+      margin: 0 0 4px 0;
+    }
+    .dashboard-subtitle {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+
+    .kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: var(--color-surface);
+    }
+    .kpi-item {
+      flex: 1 1 180px;
+      padding: 16px 20px;
+      border-right: 1px solid var(--color-border);
+    }
+    .kpi-item:last-child { border-right: none; }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+    }
+    .card-header {
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0 0 8px 0;
+      color: var(--color-text-primary);
+    }
+    .card-note {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      margin: 8px 0 0 0;
+    }
+    .chart-box {
+      width: 100%;
+      height: 350px;
+      position: relative;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-chip);
+      font-family: var(--font-family);
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--color-outline);
+      background: transparent;
+      color: var(--color-text-primary);
+      cursor: pointer;
+    }
+    .chip:hover { background: var(--color-surface-hover); }
+    .chip.selected {
+      background: var(--color-primary-container);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.csw-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-family);
+      font-size: 13px;
+    }
+    table.csw-table thead th {
+      position: sticky;
+      top: 0;
+      background: var(--color-surface-subtle);
+      color: var(--color-text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: var(--space-table-cell);
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.csw-table tbody tr {
+      border-bottom: 1px solid var(--color-border-subtle);
+      cursor: pointer;
+    }
+    table.csw-table tbody tr:hover {
+      background: var(--color-surface-hover);
+    }
+    table.csw-table td {
+      padding: var(--space-table-cell);
+      color: var(--color-text-primary);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .mono { font-family: var(--font-mono); font-size: 12px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid var(--color-border);
+    }
+    .badge-new { background: var(--color-primary-container); color: var(--color-primary); border-color: var(--color-primary); }
+    .badge-bh { background: light-dark(#e0f2fe, #0c4a6e); color: light-dark(#0369a1, #7dd3fc); border-color: transparent; }
+    .badge-rec { background: light-dark(#dcfce7, #14532d); color: light-dark(#15803d, #86efac); border-color: transparent; }
+    .badge-cav { background: light-dark(#fef3c7, #78350f); color: light-dark(#b45309, #fcd34d); border-color: transparent; }
+  </style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"sid_6012744383779376640","label":"NEW Gaia DR4 6012744383779376640 (M2\u003d1.225 Msun, P\u003d344.9 d)","kind":"candidate","data_ref":{"path":"nihan_mass_lab/data/critic_audit_summary.csv","match":{"source_id":"6012744383779376640"}}},{"id":"sid_5923703183421288064","label":"NEW Gaia DR4 5923703183421288064 (M2\u003d1.225 Msun, P\u003d1441.5 d)","kind":"candidate","data_ref":{"path":"nihan_mass_lab/data/critic_audit_summary.csv","match":{"source_id":"5923703183421288064"}}},{"id":"sid_2232326539342829056","label":"Blind Recovery Gaia-BHOI-059 (M2\u003d8.56 Msun, P\u003d141.5 d)","kind":"candidate","data_ref":{"path":"nihan_mass_lab/data/critic_audit_summary.csv","match":{"source_id":"2232326539342829056"}}},{"id":"sid_1801110822095134848","label":"Blind Recovery J2145+2837 (M2\u003d1.373 Msun, P\u003d890.0 d)","kind":"candidate","data_ref":{"path":"nihan_mass_lab/data/critic_audit_summary.csv","match":{"source_id":"1801110822095134848"}}},{"id":"sid_1581117310088807552","label":"Independent Recovery Gaia DR4 1581117310088807552 (M2\u003d1.278 Msun)","kind":"candidate","data_ref":{"path":"nihan_mass_lab/data/critic_audit_summary.csv","match":{"source_id":"1581117310088807552"}}},{"id":"sid_5446310318525312768","label":"RV-Tension Caveat Gaia DR4 5446310318525312768 (M2\u003d1.406 Msun)","kind":"candidate","data_ref":{"path":"nihan_mass_lab/data/critic_audit_summary.csv","match":{"source_id":"5446310318525312768"}}},{"id":"tier_undefeated_ns","label":"Undefeated 7-Gate Dark NS Cohort (N\u003d4)","kind":"cohort","data_ref":{"path":"nihan_mass_lab/data/critic_audit_summary.csv","match":{"final_tier":"UNDEFEATED_7GATE_DARK_NS"}}},{"id":"tier_cl2_confirmed_bh","label":"Channel 0 CL2 Confirmed Dark BH Cohort (N\u003d1)","kind":"cohort","data_ref":{"path":"nihan_mass_lab/data/critic_audit_summary.csv","match":{"final_tier":"CL2_INDEPENDENTLY_CONFIRMED_DARK_BH"}}},{"id":"tier_rv_tension","label":"Dark Survivor RV-Tension Caveat Cohort (N\u003d1)","kind":"cohort","data_ref":{"path":"nihan_mass_lab/data/critic_audit_summary.csv","match":{"final_tier":"DARK_SURVIVOR_RV_TENSION_CAVEAT"}}},{"id":"tier_sed_unconstrained","label":"Astrometric Survivors SED Unconstrained (N\u003d169)","kind":"cohort","data_ref":{"path":"nihan_mass_lab/data/critic_audit_summary.csv","match":{"final_tier":"ASTROMETRIC_SURVIVOR_SED_UNCONSTRAINED"}}},{"id":"tier_refuted","label":"Refuted by 7-Gate Critic Cohort (N\u003d87)","kind":"cohort","data_ref":{"path":"nihan_mass_lab/data/critic_audit_summary.csv","match":{"final_tier":"REFUTED"}}},{"id":"holdout_v2_summary","label":"v2_physics_clean Sealed Holdout Summary (N\u003d65)","kind":"summary","data":{"S":0.9851,"pr_auc":0.9860,"roc_auc":0.9826,"f05":0.9926,"recovery":0.9643,"fpr_impostor":0.0000,"n_total":65}}]}</script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <header>
+      <h1 class="dashboard-title">nihan-mass-lab — Phase 3 Discovery &amp; 7-Gate Adversarial Audit</h1>
+      <p class="dashboard-subtitle">ESA Gaia DR4 Epoch Astrometry &times; NASA IRSA SPHEREx DR1 (0.75&ndash;5.0 &mu;m) Forced Spectrophotometry | Zero-Leakage Sealed Holdout (N = 65) &amp; 262-Target Critic Swarm</p>
+    </header>
+
+    <section class="kpi-strip">
+      <div class="kpi-item" data-asw-segment="holdout_v2_summary">
+        <div class="kpi-value">0.9851</div>
+        <div class="kpi-label">Sealed Holdout S (v2_physics_clean, 0.0% FPR)</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">568</div>
+        <div class="kpi-label">Gaia DR4 &times; SPHEREx Targets Scored</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">262</div>
+        <div class="kpi-label">Targets Audited Through 7-Gate Critic</div>
+      </div>
+      <div class="kpi-item" data-asw-segment="tier_undefeated_ns">
+        <div class="kpi-value">5</div>
+        <div class="kpi-label">Overall 7-Gate Dark Survivors (4 NS + 1 BH)</div>
+      </div>
+      <div class="kpi-item" data-asw-segment="sid_6012744383779376640">
+        <div class="kpi-value">2</div>
+        <div class="kpi-label">New Gaia DR4-Only Dark Compact Binaries</div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2 class="card-header">Sealed 40% Holdout Benchmark (N = 65; Zero Leakage)</h2>
+        <div id="holdout-chart" class="chart-box"></div>
+        <p class="card-note">Cryptographically verified via harness_lock.sha256 (5/5 OK). v2_physics_clean achieves 100% precision (0/37 impostor FPR) and 96.4% parameter recovery across held-out CL1 BHs and synthetic injections.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-header">262-Target 7-Gate Critic Audit by Discovery Channel</h2>
+        <div id="audit-chart" class="chart-box"></div>
+        <p class="card-note">26/29 Channel 0 CL2 candidates and 16/16 Channel A candidates were refuted by LOTO/bootstrap instability, luminous IR excess, eclipsing triples, or optical blends. Click any bar to ground the cohort in chat.</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 class="card-header">19-Band Optical + NIR + SPHEREx DR1 Spectrophotometric SEDs (0.51&ndash;4.93 &mu;m)</h2>
+      <div class="chip-row">
+        <button class="chip selected" id="btn-both" onclick="setSedMode('both')">Show Both Finalists</button>
+        <button class="chip" id="btn-lead" onclick="setSedMode('lead')">NEW: Gaia DR4 6012744383779376640 (&Delta;BIC = +193.98)</button>
+        <button class="chip" id="btn-bhoi" onclick="setSedMode('bhoi')">Blind Recovery: Gaia-BHOI-059 (&Delta;BIC = +302.38)</button>
+      </div>
+      <div id="sed-chart" class="chart-box"></div>
+      <p class="card-note">Single-star Gaia (BP, G, RP) + 2MASS (J, H, Ks) + AllWISE (W1, W2) + SPHEREx DR1 (D1&ndash;D6) flux distributions decisively rule out luminous main-sequence or twin-inner-binary companions (&Delta;BIC<sub>IR</sub> &gt; +60).</p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-header">Top 6 Dark-Companion Finalists (5 Undefeated/Confirmed 7-Gate Survivors + 1 RV-Tension Caveat)</h2>
+      <div class="table-wrap">
+        <table class="csw-table">
+          <thead>
+            <tr>
+              <th>Gaia DR4 Source ID</th>
+              <th>Status / Provenance</th>
+              <th>Channel</th>
+              <th>G (mag)</th>
+              <th>M<sub>1</sub> (M<sub>&odot;</sub>)</th>
+              <th>P<sub>orb</sub> (d)</th>
+              <th>e</th>
+              <th>i (deg)</th>
+              <th>M<sub>2</sub> med / 5% (M<sub>&odot;</sub>)</th>
+              <th>R&#770;<sub>max</sub></th>
+              <th>RV Gate</th>
+              <th>&Delta;BIC<sub>IR</sub></th>
+              <th>Controls (15/15)</th>
+            </tr>
+          </thead>
+          <tbody id="finalists-body"></tbody>
+        </table>
+      </div>
+      <p class="card-note">Click any table row to attach that candidate's verified audit record to chat context. SIMBAD automated API returned HTTP 404 during audit; novel Gaia DR4-only candidates remain flagged for manual SIMBAD verification and ground-based RV/UV follow-up.</p>
+    </section>
+  </div>
+
+  <script>
+    const FINALISTS = [
+      {
+        sid: "6012744383779376640", seg: "sid_6012744383779376640",
+        status: "NEW Gaia DR4-only (7-Gate Survivor)", badge: "badge-new",
+        ch: "channel_b_ns", g: 13.037, m1: 0.634, p: 344.92, e: 0.407, inc: 49.60,
+        m2: 1.225, m2p05: 1.208, rhat: 1.034, rv: "GOLD_JOINT_ASTRO_RV", bic: 193.98, ctrl: "16.92"
+      },
+      {
+        sid: "5923703183421288064", seg: "sid_5923703183421288064",
+        status: "NEW Gaia DR4-only (7-Gate Survivor)", badge: "badge-new",
+        ch: "channel_b_ns", g: 13.839, m1: 0.807, p: 1441.48, e: 0.017, inc: 163.70,
+        m2: 1.225, m2p05: 1.206, rhat: 1.032, rv: "RV_CONSISTENT", bic: 61.09, ctrl: "11.53"
+      },
+      {
+        sid: "2232326539342829056", seg: "sid_2232326539342829056",
+        status: "Blind Recovery: Gaia-BHOI-059 (arXiv:2612.21116)", badge: "badge-bh",
+        ch: "channel_0", g: 11.575, m1: 3.922, p: 141.50, e: 0.327, inc: 27.52,
+        m2: 8.564, m2p05: 7.867, rhat: 1.124, rv: "RV_UNAVAILABLE", bic: 302.38, ctrl: "34.50"
+      },
+      {
+        sid: "1801110822095134848", seg: "sid_1801110822095134848",
+        status: "Blind Recovery: J2145+2837 (arXiv:2405.00089)", badge: "badge-rec",
+        ch: "channel_b_ns", g: 12.205, m1: 0.865, p: 890.01, e: 0.592, inc: 125.61,
+        m2: 1.373, m2p05: 1.351, rhat: 1.039, rv: "GOLD_JOINT_ASTRO_RV", bic: 96.25, ctrl: "6.53"
+      },
+      {
+        sid: "1581117310088807552", seg: "sid_1581117310088807552",
+        status: "Independent Recovery (arXiv:2608.06453)", badge: "badge-rec",
+        ch: "channel_b_ns", g: 14.531, m1: 0.536, p: 933.06, e: 0.510, inc: 160.31,
+        m2: 1.278, m2p05: 1.262, rhat: 1.029, rv: "RV_CONSISTENT", bic: 3557.21, ctrl: "10.26"
+      },
+      {
+        sid: "5446310318525312768", seg: "sid_5446310318525312768",
+        status: "RV-Tension Caveat (arXiv:2608.06453)", badge: "badge-cav",
+        ch: "channel_b_ns", g: 10.385, m1: 1.101, p: 886.58, e: 0.250, inc: 68.59,
+        m2: 1.406, m2p05: 1.398, rhat: 1.033, rv: "RV_TENSION_WEAK_SIGNAL", bic: 10.67, ctrl: "8.62"
+      }
+    ];
+
+    const LEAD_SED = [
+      {lam:0.511,f:13.207,e:0.243,b:"BP"},{lam:0.6218,f:19.684,e:0.363,b:"G"},
+      {lam:0.7769,f:29.776,e:0.548,b:"RP"},{lam:0.8405,f:23.961,e:0.172,b:"SPHEREx D1"},
+      {lam:0.9993,f:31.193,e:0.200,b:"SPHEREx D1"},{lam:1.235,f:43.420,e:0.760,b:"2MASS J"},
+      {lam:1.2721,f:36.735,e:0.209,b:"SPHEREx D2"},{lam:1.4847,f:38.230,e:0.204,b:"SPHEREx D2"},
+      {lam:1.6391,f:39.234,e:0.218,b:"SPHEREx D3"},{lam:1.662,f:43.561,e:0.883,b:"2MASS H"},
+      {lam:2.159,f:32.087,e:0.502,b:"2MASS Ks"},{lam:2.2046,f:29.351,e:0.182,b:"SPHEREx D3"},
+      {lam:2.7753,f:19.380,e:0.165,b:"SPHEREx D4"},{lam:3.353,f:15.932,e:0.337,b:"WISE W1"},
+      {lam:4.0289,f:10.547,e:0.212,b:"SPHEREx D5"},{lam:4.264,f:8.664,e:0.196,b:"SPHEREx D5"},
+      {lam:4.4252,f:8.442,e:0.227,b:"SPHEREx D6"},{lam:4.603,f:8.261,e:0.160,b:"WISE W2"},
+      {lam:4.8545,f:7.187,e:0.248,b:"SPHEREx D6"}
+    ];
+
+    const BHOI_SED = [
+      {lam:0.511,f:76.273,e:1.405,b:"BP"},{lam:0.6218,f:75.724,e:1.395,b:"G"},
+      {lam:0.7769,f:71.898,e:1.324,b:"RP"},{lam:1.0284,f:54.422,e:0.252,b:"SPHEREx D1"},
+      {lam:1.235,f:54.012,e:0.945,b:"2MASS J"},{lam:1.5113,f:32.152,e:0.189,b:"SPHEREx D2"},
+      {lam:1.5648,f:34.222,e:0.190,b:"SPHEREx D2"},{lam:1.662,f:33.597,e:0.835,b:"2MASS H"},
+      {lam:2.0941,f:21.968,e:0.154,b:"SPHEREx D3"},{lam:2.159,f:22.404,e:0.392,b:"2MASS Ks"},
+      {lam:2.3162,f:19.321,e:0.145,b:"SPHEREx D3"},{lam:3.353,f:10.267,e:0.898,b:"WISE W1"},
+      {lam:3.3544,f:9.383,e:0.095,b:"SPHEREx D4"},{lam:3.4961,f:8.317,e:0.092,b:"SPHEREx D4"},
+      {lam:4.2906,f:6.316,e:0.171,b:"SPHEREx D5"},{lam:4.3439,f:5.911,e:0.173,b:"SPHEREx D5"},
+      {lam:4.603,f:5.534,e:0.107,b:"WISE W2"},{lam:4.7798,f:5.595,e:0.209,b:"SPHEREx D6"},
+      {lam:4.9345,f:4.709,e:0.214,b:"SPHEREx D6"}
+    ];
+
+    let currentSedMode = 'both';
+
+    function getCswTheme() {
+      const probe = document.createElement('span');
+      probe.style.display = 'none';
+      document.documentElement.appendChild(probe);
+      const v = (k) => {
+        probe.style.color = `var(${k})`;
+        return getComputedStyle(probe).color;
+      };
+      try {
+        return {
+          surface: v('--color-surface'),
+          textPrimary: v('--color-text-primary'),
+          textSecondary: v('--color-text-secondary'),
+          textMuted: v('--color-text-muted'),
+          border: v('--color-border'),
+          borderSubtle: v('--color-border-subtle'),
+          outline: v('--color-outline'),
+        };
+      } finally {
+        probe.remove();
+      }
+    }
+
+    function baseLayout(t, xTitle, yTitle, extra) {
+      return Object.assign({
+        font: { family: '"Google Sans", Roboto, sans-serif', color: t.textPrimary, size: 12 },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: { t: 36, r: 20, b: 48, l: 64 },
+        autosize: true,
+        legend: { orientation: 'h', y: 1.12, yanchor: 'bottom', x: 0 },
+        xaxis: {
+          automargin: true,
+          title: { text: xTitle, font: { size: 12, color: t.textSecondary } },
+          gridcolor: t.borderSubtle,
+          zerolinecolor: t.border,
+          tickfont: { family: '"Google Sans Mono", monospace', size: 11, color: t.textMuted }
+        },
+        yaxis: {
+          automargin: true,
+          title: { text: yTitle, font: { size: 12, color: t.textSecondary } },
+          gridcolor: t.borderSubtle,
+          zerolinecolor: t.border,
+          tickfont: { family: '"Google Sans Mono", monospace', size: 11, color: t.textMuted }
+        },
+        hoverlabel: {
+          bgcolor: t.surface,
+          bordercolor: t.border,
+          font: { family: '"Google Sans", Roboto, sans-serif', size: 12, color: t.textPrimary }
+        }
+      }, extra || {});
+    }
+
+    const PLOT_CFG = {
+      responsive: true,
+      displayModeBar: 'hover',
+      displaylogo: false,
+      toImageButtonOptions: { format: 'png', scale: 2 }
+    };
+
+    function renderHoldoutChart() {
+      const t = getCswTheme();
+      const metrics = ['Composite S', 'PR-AUC', 'ROC-AUC', 'F0.5', 'Param Recovery', 'Impostor FPR'];
+      const traces = [
+        {
+          name: 'v0 Starter Baseline',
+          type: 'bar', x: metrics,
+          y: [0.7091, 0.9749, 0.9759, 0.7447, 0.8214, 0.3243],
+          marker: { color: '#94a3b8' },
+          hovertemplate: '%{x}: <b>%{y:.4f}</b><extra>v0 Starter Baseline</extra>'
+        },
+        {
+          name: 'v1_cand332 (CD Champion)',
+          type: 'bar', x: metrics,
+          y: [0.8390, 0.9609, 0.9575, 0.8654, 0.8214, 0.1351],
+          marker: { color: '#0284c7' },
+          hovertemplate: '%{x}: <b>%{y:.4f}</b><extra>v1_cand332</extra>'
+        },
+        {
+          name: 'v2_physics_clean',
+          type: 'bar', x: metrics,
+          y: [0.9851, 0.9860, 0.9826, 0.9926, 0.9643, 0.0000],
+          customdata: metrics.map(() => 'holdout_v2_summary'),
+          marker: { color: '#4f44e1' },
+          hovertemplate: '%{x}: <b>%{y:.4f}</b><extra>v2_physics_clean</extra>'
+        }
+      ];
+      const layout = baseLayout(t, 'Holdout Metric (N = 65)', 'Score / Rate', {
+        barmode: 'group',
+        yaxis: {
+          range: [0, 1.08],
+          automargin: true,
+          title: { text: 'Score / Rate', font: { size: 12, color: t.textSecondary } },
+          gridcolor: t.borderSubtle,
+          zerolinecolor: t.border,
+          tickfont: { family: '"Google Sans Mono", monospace', size: 11, color: t.textMuted }
+        }
+      });
+      Plotly.newPlot('holdout-chart', traces, layout, PLOT_CFG);
+    }
+
+    function renderAuditChart() {
+      const t = getCswTheme();
+      const channels = ['channel_b_ns (144)', 'channel_b_bh (73)', 'channel_0 CL2 (29)', 'channel_a_acc (10)', 'channel_a_ruwe (6)'];
+      const traces = [
+        {
+          name: 'Undefeated 7-Gate Dark NS (4)', type: 'bar', orientation: 'h', y: channels,
+          x: [4, 0, 0, 0, 0], customdata: channels.map(() => 'tier_undefeated_ns'),
+          marker: { color: '#4f44e1' },
+          hovertemplate: '%{y}: <b>%{x}</b><extra>Undefeated 7-Gate Dark NS</extra>'
+        },
+        {
+          name: 'Confirmed Dark BH (1)', type: 'bar', orientation: 'h', y: channels,
+          x: [0, 0, 1, 0, 0], customdata: channels.map(() => 'tier_cl2_confirmed_bh'),
+          marker: { color: '#0284c7' },
+          hovertemplate: '%{y}: <b>%{x}</b><extra>CL2 Confirmed Dark BH</extra>'
+        },
+        {
+          name: 'RV-Tension Caveat (1)', type: 'bar', orientation: 'h', y: channels,
+          x: [1, 0, 0, 0, 0], customdata: channels.map(() => 'tier_rv_tension'),
+          marker: { color: '#d97706' },
+          hovertemplate: '%{y}: <b>%{x}</b><extra>Dark Survivor RV-Tension Caveat</extra>'
+        },
+        {
+          name: 'SED Unconstrained (169)', type: 'bar', orientation: 'h', y: channels,
+          x: [118, 49, 2, 0, 0], customdata: channels.map(() => 'tier_sed_unconstrained'),
+          marker: { color: '#15803d' },
+          hovertemplate: '%{y}: <b>%{x}</b><extra>Astrometric Survivor (SED Unconstrained)</extra>'
+        },
+        {
+          name: 'Refuted (87)', type: 'bar', orientation: 'h', y: channels,
+          x: [21, 24, 26, 10, 6], customdata: channels.map(() => 'tier_refuted'),
+          marker: { color: '#dc2626' },
+          hovertemplate: '%{y}: <b>%{x}</b><extra>Refuted by 7-Gate Critic</extra>'
+        }
+      ];
+      const layout = baseLayout(t, 'Number of Audited Targets', '', {
+        barmode: 'stack',
+        margin: { t: 48, r: 20, b: 48, l: 130 }
+      });
+      Plotly.newPlot('audit-chart', traces, layout, PLOT_CFG);
+    }
+
+    function renderSedChart() {
+      const t = getCswTheme();
+      const traces = [];
+      if (currentSedMode === 'both' || currentSedMode === 'lead') {
+        traces.push({
+          name: 'NEW: Gaia DR4 6012744383779376640 (M2 = 1.225 M☉, ΔBIC = +193.98)',
+          type: 'scatter', mode: 'lines+markers',
+          x: LEAD_SED.map(d => d.lam),
+          y: LEAD_SED.map(d => d.f),
+          error_y: { type: 'data', array: LEAD_SED.map(d => d.e), visible: true },
+          text: LEAD_SED.map(d => d.b),
+          customdata: LEAD_SED.map(() => 'sid_6012744383779376640'),
+          marker: { color: '#4f44e1', size: 7 },
+          line: { width: 2, color: '#4f44e1' },
+          hovertemplate: '%{text} (%{x:.3f} &mu;m)<br>Flux: <b>%{y:.3f} mJy</b><extra>6012744383779376640</extra>'
+        });
+      }
+      if (currentSedMode === 'both' || currentSedMode === 'bhoi') {
+        traces.push({
+          name: 'Blind Recovery: Gaia-BHOI-059 (M2 = 8.56 M☉, ΔBIC = +302.38)',
+          type: 'scatter', mode: 'lines+markers',
+          x: BHOI_SED.map(d => d.lam),
+          y: BHOI_SED.map(d => d.f),
+          error_y: { type: 'data', array: BHOI_SED.map(d => d.e), visible: true },
+          text: BHOI_SED.map(d => d.b),
+          customdata: BHOI_SED.map(() => 'sid_2232326539342829056'),
+          marker: { color: '#0284c7', size: 7, symbol: 'diamond' },
+          line: { width: 2, color: '#0284c7', dash: 'dot' },
+          hovertemplate: '%{text} (%{x:.3f} &mu;m)<br>Flux: <b>%{y:.3f} mJy</b><extra>Gaia-BHOI-059</extra>'
+        });
+      }
+      const layout = baseLayout(t, 'Wavelength (&mu;m, log scale)', 'Flux Density F<sub>&nu;</sub> (mJy, log scale)', {
+        xaxis: {
+          type: 'log', automargin: true,
+          title: { text: 'Wavelength (&mu;m, log scale)', font: { size: 12, color: t.textSecondary } },
+          gridcolor: t.borderSubtle, zerolinecolor: t.border,
+          tickfont: { family: '"Google Sans Mono", monospace', size: 11, color: t.textMuted }
+        },
+        yaxis: {
+          type: 'log', automargin: true,
+          title: { text: 'Flux Density Fν (mJy, log scale)', font: { size: 12, color: t.textSecondary } },
+          gridcolor: t.borderSubtle, zerolinecolor: t.border,
+          tickfont: { family: '"Google Sans Mono", monospace', size: 11, color: t.textMuted }
+        }
+      });
+      Plotly.newPlot('sed-chart', traces, layout, PLOT_CFG);
+    }
+
+    function setSedMode(mode) {
+      currentSedMode = mode;
+      ['both', 'lead', 'bhoi'].forEach(m => {
+        const el = document.getElementById('btn-' + m);
+        if (el) el.classList.toggle('selected', m === mode);
+      });
+      renderSedChart();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('finalists-body');
+      tbody.innerHTML = FINALISTS.map(r => `
+        <tr data-asw-segment="${r.seg}">
+          <td class="mono">${r.sid}</td>
+          <td><span class="badge ${r.badge}">${r.status}</span></td>
+          <td class="mono">${r.ch}</td>
+          <td class="mono">${r.g.toFixed(3)}</td>
+          <td class="mono">${r.m1.toFixed(3)}</td>
+          <td class="mono">${r.p.toFixed(2)}</td>
+          <td class="mono">${r.e.toFixed(3)}</td>
+          <td class="mono">${r.inc.toFixed(2)}</td>
+          <td class="mono">${r.m2.toFixed(3)} / ${r.m2p05.toFixed(3)}</td>
+          <td class="mono">${r.rhat.toFixed(3)}</td>
+          <td class="mono">${r.rv}</td>
+          <td class="mono">+${r.bic.toFixed(2)}</td>
+          <td class="mono">max &Delta;&chi;&sup2; = ${r.ctrl}</td>
+        </tr>
+      `).join('');
+    }
+
+    function relayoutAll() {
+      const next = getCswTheme();
+      const relayout = {
+        'font.color': next.textPrimary,
+        'xaxis.title.font.color': next.textSecondary,
+        'xaxis.gridcolor': next.borderSubtle,
+        'xaxis.zerolinecolor': next.border,
+        'xaxis.tickfont.color': next.textMuted,
+        'yaxis.title.font.color': next.textSecondary,
+        'yaxis.gridcolor': next.borderSubtle,
+        'yaxis.zerolinecolor': next.border,
+        'yaxis.tickfont.color': next.textMuted,
+        'hoverlabel.bgcolor': next.surface,
+        'hoverlabel.bordercolor': next.border,
+        'hoverlabel.font.color': next.textPrimary,
+      };
+      ['holdout-chart', 'audit-chart', 'sed-chart'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.data) Plotly.relayout(el, relayout);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTable();
+      renderHoldoutChart();
+      renderAuditChart();
+      renderSedChart();
+      window.addEventListener('asw:theme_change', relayoutAll);
+    });
+  </script>
+</body>
+</html>

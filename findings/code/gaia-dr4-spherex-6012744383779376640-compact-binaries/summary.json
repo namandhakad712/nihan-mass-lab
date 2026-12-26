@@ -1,0 +1,47 @@
+{
+  "bundle_type": "new_gaia_dr4_discovery",
+  "n_novel_dr4_survivors": 2,
+  "n_total_audited": 262,
+  "candidates": [
+    {
+      "source_id": 6012744383779376640,
+      "ra_deg": 233.601703,
+      "dec_deg": -36.712937,
+      "phot_g_mean_mag": 13.037,
+      "period_med_d": 344.918,
+      "ecc_med": 0.4071,
+      "inc_med_deg": 49.6,
+      "m2_med_msun": 1.225,
+      "m2_p05_msun": 1.2079,
+      "rhat_max": 1.0344,
+      "rv_verdict": "GOLD_JOINT_ASTRO_RV_CONFIRMED",
+      "k1_pred_kms": 20.5,
+      "k1_obs_kms": 21.59,
+      "phot_verdict": "PHOT_CLEAN",
+      "phot_n_epochs": 70,
+      "delta_bic_ir": 193.98,
+      "n_controls_fetched": 15,
+      "controls_pass": true
+    },
+    {
+      "source_id": 5923703183421288064,
+      "ra_deg": 256.423029,
+      "dec_deg": -54.241435,
+      "phot_g_mean_mag": 13.839,
+      "period_med_d": 1441.475,
+      "ecc_med": 0.0168,
+      "inc_med_deg": 163.7,
+      "m2_med_msun": 1.2247,
+      "m2_p05_msun": 1.2064,
+      "rhat_max": 1.0324,
+      "rv_verdict": "RV_CONSISTENT",
+      "k1_pred_kms": 4.04,
+      "k1_obs_kms": null,
+      "phot_verdict": "PHOT_CLEAN",
+      "phot_n_epochs": 80,
+      "delta_bic_ir": 61.09,
+      "n_controls_fetched": 15,
+      "controls_pass": true
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nihan-Mass-Lab: Sealed 40% Holdout Verification</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f8f9fa, #11131a);
+    --card: light-dark(#ffffff, #1b1e29);
+    --fg: light-dark(#1f2328, #e8eaed);
+    --muted: light-dark(#59636e, #9aa0a6);
+    --border: light-dark(#d0d7de, #2e3342);
+    --primary: light-dark(#4f44e1, #8b82ff);
+    --accent: light-dark(#00897b, #4db6ac);
+    --warn: light-dark(#d84315, #ff8a65);
+    --gold: light-dark(#b45309, #fbbf24);
+  }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 24px; line-height: 1.5; }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  h1 { margin: 0 0 4px 0; font-size: 1.65rem; }
+  .sub { color: var(--muted); margin: 0 0 20px 0; font-size: 0.95rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .kpi .lbl { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: var(--primary); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 20px; overflow-x: auto; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; }
+  .pass { color: var(--accent); font-weight: 600; }
+  .fail { color: var(--warn); font-weight: 600; }
+  .gold { color: var(--gold); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Nihan-Mass-Lab: Sealed 40% Holdout Verification</h1>
+  <p class="sub">Three-Way Evaluation: v0 Starter Baseline vs v1 Champion 332 vs v2 Physics-Clean Solver (Gaia DR4 + SPHEREx DR1)</p>
+  
+    <div class="grid">
+      <div class="kpi"><div class="lbl">v2 Physics-Clean Holdout S</div><div class="val">0.9851</div></div>
+      <div class="kpi"><div class="lbl">v1 Cand-332 Holdout S</div><div class="val">0.8390</div></div>
+      <div class="kpi"><div class="lbl">v0 Starter Holdout S</div><div class="val">0.7091</div></div>
+      <div class="kpi"><div class="lbl">v2 Holdout PR-AUC / F0.5</div><div class="val">0.9860 / 0.9926</div></div>
+      <div class="kpi"><div class="lbl">v2 Holdout Recovery / FPR</div><div class="val">0.9643 / 0.0000</div></div>
+    </div>
+    <div class="card"><div id="barPlot" style="height:390px;"></div></div>
+    <div class="card">
+      <h3>Locked 40% Sealed Holdout Subclass Breakdown (N = 65; v0 / v1_cand332 / v2_physics_clean)</h3>
+      <p style="color:var(--muted);font-size:0.86rem;margin-top:0;">
+        Harness lock SHA-256 verified: <code>314ea5126216be4a4059f5c0...</code> |
+        162-target CPU runtime: v0=85.8s, v1=2318.9s, v2=289.0s.
+      </p>
+      <table>
+        <thead><tr><th>Subclass</th><th>N</th><th>Metrics (v0 / v1 / v2)</th><th>Median Score (v0 / v1 / v2)</th></tr></thead>
+        <tbody><tr><td>cl1_bh</td><td>10</td><td>TPR@0.5: 1.000 / 1.000 / <b>1.000</b> | Param Rec: 0.700 / 0.600 / <b>1.000</b></td><td>1.000 / 1.000 / <b>0.999</b></td></tr><tr><td>real_impostor</td><td>37</td><td>FPR@0.5: 0.324 / 0.135 / <b class='pass'>0.000</b></td><td>0.239 / 0.000 / <b>0.000</b></td></tr><tr><td>synthetic_injection</td><td>18</td><td>TPR@0.5: 1.000 / 0.944 / <b>0.944</b> | Param Rec: 0.889 / 0.944 / <b>0.944</b></td><td>1.000 / 1.000 / <b>1.000</b></td></tr></tbody>
+      </table>
+    </div>
+</div>
+<script>
+
+    const metrics = ['Composite S', 'PR-AUC', 'ROC-AUC', 'F0.5', 'Param Recovery', 'Impostor FPR'];
+    const v0 = [0.7091, 0.9749, 0.9759, 0.7447, 0.8214, 0.3243];
+    const v1 = [0.8390, 0.9609, 0.9575, 0.8654, 0.8214, 0.1351];
+    const v2h = [0.9851, 0.9860, 0.9826, 0.9926, 0.9643, 0.0000];
+    const v2o = [0.8664, 0.9556, 0.9388, 0.9070, 0.7209, 0.0741];
+    Plotly.newPlot('barPlot', [
+      { x: metrics, y: v0, name: 'v0 Starter Baseline (40% Holdout)', type: 'bar', marker: {color: '#90a4ae'} },
+      { x: metrics, y: v1, name: 'v1 Champion 332 (40% Holdout)', type: 'bar', marker: {color: '#0284c7'} },
+      { x: metrics, y: v2h, name: 'v2 Physics-Clean (40% Holdout)', type: 'bar', marker: {color: '#4f44e1'} },
+      { x: metrics, y: v2o, name: 'v2 Physics-Clean (60% Opt)', type: 'bar', marker: {color: '#00897b'} }
+    ], {
+      barmode: 'group',
+      title: 'Zero-Leakage Sealed Holdout Comparison (N = 65)',
+      yaxis: {title: 'Metric Value (0 to 1)', range: [0, 1.05]},
+      paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+      legend: {orientation: 'h', y: 1.12}
+    }, {responsive: true});
+    
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+{
+  "harness_lock_verified": true,
+  "harness_lock_file_sha256": "314ea5126216be4a4059f5c09c740644db7914dfdcbc6463cc896df44c771919",
+  "opt_baseline": {
+    "S": 0.6536999608444253,
+    "pr_auc": 0.9498590543361664,
+    "roc_auc": 0.9435831180017226,
+    "precision": 0.6833333333333333,
+    "recall": 0.9534883720930233,
+    "f05": 0.7243816254416963,
+    "recovery": 0.6744186046511628,
+    "fpr_impostor": 0.35185185185185186,
+    "n_total": 97,
+    "n_pos": 43,
+    "n_neg": 54,
+    "subclasses": {
+      "cl1_bh": {
+        "n": 16,
+        "tpr_at_0.5": 0.9375,
+        "param_recovery": 0.4375,
+        "median_score": 0.9997425605866399
+      },
+      "real_impostor": {
+        "n": 54,
+        "fpr_at_0.5": 0.35185185185185186,
+        "median_score": 0.2619771090185119
+      },
+      "synthetic_injection": {
+        "n": 27,
+        "tpr_at_0.5": 0.9629629629629629,
+        "param_recovery": 0.8148148148148148,
+        "median_score": 0.9998595296887224
+      }
+    }
+  },
+  "opt_champion": {
+    "S": 0.8429173172618447,
+    "pr_auc": 0.9436296388303218,
+    "roc_auc": 0.9386304909560723,
+    "precision": 0.9069767441860465,
+    "recall": 0.9069767441860465,
+    "f05": 0.9069767441860466,
+    "recovery": 0.6046511627906976,
+    "fpr_impostor": 0.07407407407407407,
+    "n_total": 97,
+    "n_pos": 43,
+    "n_neg": 54,
+    "subclasses": {
+      "cl1_bh": {
+        "n": 16,
+        "tpr_at_0.5": 0.875,
+        "param_recovery": 0.375,
+        "median_score": 0.9999999979388463
+      },
+      "real_impostor": {
+        "n": 54,
+        "fpr_at_0.5": 0.07407407407407407,
+        "median_score": 0.0003353501304664781
+      },
+      "synthetic_injection": {
+        "n": 27,
+        "tpr_at_0.5": 0.9259259259259259,
+        "param_recovery": 0.7407407407407407,
+        "median_score": 0.9999999979388463
+      }
+    }
+  },
+  "opt_physics_clean": {
+    "S": 0.8663628565635408,
+    "pr_auc": 0.9556369965034814,
+    "roc_auc": 0.9388458225667529,
+    "precision": 0.9069767441860465,
+    "recall": 0.9069767441860465,
+    "f05": 0.9069767441860466,
+    "recovery": 0.7209302325581395,
+    "fpr_impostor": 0.07407407407407407,
+    "n_total": 97,
+    "n_pos": 43,
+    "n_neg": 54,
+    "subclasses": {
+      "cl1_bh": {
+        "n": 16,
+        "tpr_at_0.5": 0.8125,
+        "param_recovery": 0.75,
+        "median_score": 0.9965840127284911
+      },
+      "real_impostor": {
+        "n": 54,
+        "fpr_at_0.5": 0.07407407407407407,
+        "median_score": 2.387209423197987e-06
+      },
+      "synthetic_injection": {
+        "n": 27,
+        "tpr_at_0.5": 0.9629629629629629,
+        "param_recovery": 0.7037037037037037,
+        "median_score": 0.9992370799043683
+      }
+    }
+  },
+  "holdout_baseline": {
+    "S": 0.7091216618632231,
+    "pr_auc": 0.9748624808775185,
+    "roc_auc": 0.9758687258687259,
+    "precision": 0.7,
+    "recall": 1.0,
+    "f05": 0.7446808510638298,
+    "recovery": 0.8214285714285714,
+    "fpr_impostor": 0.32432432432432434,
+    "n_total": 65,
+    "n_pos": 28,
+    "n_neg": 37,
+    "subclasses": {
+      "cl1_bh": {
+        "n": 10,
+        "tpr_at_0.5": 1.0,
+        "param_recovery": 0.7,
+        "median_score": 0.9998922296508385
+      },
+      "real_impostor": {
+        "n": 37,
+        "fpr_at_0.5": 0.32432432432432434,
+        "median_score": 0.23938896447813002
+      },
+      "synthetic_injection": {
+        "n": 18,
+        "tpr_at_0.5": 1.0,
+        "param_recovery": 0.8888888888888888,
+        "median_score": 0.9998479182826177
+      }
+    }
+  },
+  "holdout_champion": {
+    "S": 0.8390041967666659,
+    "pr_auc": 0.9609457264706649,
+    "roc_auc": 0.9575289575289575,
+    "precision": 0.84375,
+    "recall": 0.9642857142857143,
+    "f05": 0.8653846153846154,
+    "recovery": 0.8214285714285714,
+    "fpr_impostor": 0.13513513513513514,
+    "n_total": 65,
+    "n_pos": 28,
+    "n_neg": 37,
+    "subclasses": {
+      "cl1_bh": {
+        "n": 10,
+        "tpr_at_0.5": 1.0,
+        "param_recovery": 0.6,
+        "median_score": 0.9999999979388463
+      },
+      "real_impostor": {
+        "n": 37,
+        "fpr_at_0.5": 0.13513513513513514,
+        "median_score": 0.0003353501304664781
+      },
+      "synthetic_injection": {
+        "n": 18,
+        "tpr_at_0.5": 0.9444444444444444,
+        "param_recovery": 0.9444444444444444,
+        "median_score": 0.9999999979388463
+      }
+    }
+  },
+  "holdout_physics_clean": {
+    "S": 0.9850817500913407,
+    "pr_auc": 0.9860248447204969,
+    "roc_auc": 0.9826254826254827,
+    "precision": 1.0,
+    "recall": 0.9642857142857143,
+    "f05": 0.9926470588235292,
+    "recovery": 0.9642857142857143,
+    "fpr_impostor": 0.0,
+    "n_total": 65,
+    "n_pos": 28,
+    "n_neg": 37,
+    "subclasses": {
+      "cl1_bh": {
+        "n": 10,
+        "tpr_at_0.5": 1.0,
+        "param_recovery": 1.0,
+        "median_score": 0.9993377790574767
+      },
+      "real_impostor": {
+        "n": 37,
+        "fpr_at_0.5": 0.0,
+        "median_score": 4.83378299406815e-07
+      },
+      "synthetic_injection": {
+        "n": 18,
+        "tpr_at_0.5": 0.9444444444444444,
+        "param_recovery": 0.9444444444444444,
+        "median_score": 0.9997371045504331
+      }
+    }
+  },
+  "runtime_benchmark_162": {
+    "v0_cpu_s_total": 85.75066423416138,
+    "v1_cand332_cpu_s_total": 2318.8930735588074,
+    "v2_physics_clean_cpu_s_total": 288.97788429260254
+  },
+  "notes": {
+    "v0": "Unmodified Starter BaselineSolution",
+    "v1_cand332": "100% unmodified CD Champion 332 (cd/nihan-mass-lab-gaia-dr4-spherex-dr1-dorm-66182507/best_solution.py)",
+    "v2_physics_clean": "PhysicsCleanSolver (src/nihan_mass_lab/physics_solver.py) calibrated solely on 60% opt split"
+  }
+}
