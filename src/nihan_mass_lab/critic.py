@@ -106,6 +106,50 @@ def _weighted_quantile(values: np.ndarray, weights: np.ndarray, qs: List[float])
     return {lab: float(val) for lab, val in zip(labels, p)}
 
 
+def _rv_curve_kms(
+    t_days: np.ndarray,
+    t_mean: float,
+    period_d: float,
+    ecc: float,
+    m0: float,
+    k1_kms: float,
+    omega_rad: float,
+) -> np.ndarray:
+    """Compute spectroscopic radial-velocity curve v_orb(t) = K1 * (cos(nu + omega) + e cos(omega))."""
+    mean_anom = 2.0 * np.pi * (t_days - t_mean) / period_d + m0
+    e_anom = solve_kepler_e(mean_anom, ecc, n_iter=7)
+    fac = math.sqrt(max(1e-8, (1.0 + ecc) / max(1e-8, 1.0 - ecc)))
+    nu = 2.0 * np.arctan2(fac * np.sin(0.5 * e_anom), np.cos(0.5 * e_anom))
+    return k1_kms * (np.cos(nu + omega_rad) + ecc * math.cos(omega_rad))
+
+
+def _profiled_rv_chi2(
+    rv_t: np.ndarray,
+    rv_v: np.ndarray,
+    rv_e: np.ndarray,
+    t_mean: float,
+    period_d: float,
+    ecc: float,
+    m0: float,
+    k1_kms: float,
+    omega_rad: float,
+) -> Tuple[float, bool]:
+    """Evaluate exact gamma-profiled RV chi2 for both omega and omega+pi branches; returns (min_chi2, flipped)."""
+    inv_var = 1.0 / np.maximum(0.04, rv_e * rv_e)
+    w_sum = float(np.sum(inv_var))
+    best_c2 = np.inf
+    best_flip = False
+    for flip, om in ((False, omega_rad), (True, omega_rad + math.pi)):
+        v_orb = _rv_curve_kms(rv_t, t_mean, period_d, ecc, m0, k1_kms, om)
+        gamma = float(np.sum(inv_var * (rv_v - v_orb)) / max(1e-12, w_sum))
+        resid = rv_v - (gamma + v_orb)
+        c2 = float(np.sum(resid * resid * inv_var))
+        if c2 < best_c2:
+            best_c2 = c2
+            best_flip = flip
+    return best_c2, best_flip
+
+
 def run_campbell_mcmc(
     t_days: np.ndarray,
     psi_rad: np.ndarray,
@@ -123,11 +167,18 @@ def run_campbell_mcmc(
     burn_in: int = 400,
     seed: int = 42,
     plx_zp_offset_mas: float = 0.0,
+    rv_k1_obs: Optional[float] = None,
+    rv_k1_err: Optional[float] = None,
+    rv_period_obs: Optional[float] = None,
+    rv_period_err: Optional[float] = None,
+    rv_epochs: Optional[Dict[str, np.ndarray]] = None,
+    m1_sys_frac: float = 0.07,
 ) -> Dict[str, Any]:
     """Gate 1: Collapsed 4-chain block-Gibbs MCMC over (log_P, logit_e, M0, log_jit) + exact 9D linear draw.
 
-    Includes adaptive burn-in scaling, split-chain Gelman-Rubin R-hat, isotropic cos(i)
-    importance reweighting, and predicted spectroscopic RV semi-amplitude K1.
+    Supports true joint Astrometry + RVS likelihood (using orbital K1/P constraints and/or epoch RVs
+    to break the 180-deg (omega, Omega) degeneracy) and automatically propagates +/- m1_sys_frac
+    primary-mass systematics into M2 and Super-Chandrasekhar (M2_p05_comb > 1.40 Msun) classification.
     """
     rng = np.random.default_rng(seed)
     t_days = np.asarray(t_days, dtype=np.float64)
@@ -142,6 +193,44 @@ def run_campbell_mcmc(
     plx_sig = max(0.03, float(parallax_err_cat)) if (has_plx_prior and np.isfinite(parallax_err_cat)) else 10.0
     plx_prec = (1.0 / (plx_sig * plx_sig)) if has_plx_prior else 1e-4
     e_max = 0.97
+
+    has_rv_k1 = (
+        rv_k1_obs is not None
+        and np.isfinite(float(rv_k1_obs))
+        and float(rv_k1_obs) > 0.0
+    )
+    k1_obs_val = float(rv_k1_obs) if has_rv_k1 else 0.0
+    k1_obs_sig = (
+        max(0.25, float(rv_k1_err))
+        if (has_rv_k1 and rv_k1_err is not None and np.isfinite(float(rv_k1_err)) and float(rv_k1_err) > 0.0)
+        else max(0.5, 0.10 * k1_obs_val)
+    )
+    has_rv_p = (
+        rv_period_obs is not None
+        and np.isfinite(float(rv_period_obs))
+        and float(rv_period_obs) > 10.0
+    )
+    p_rv_val = float(rv_period_obs) if has_rv_p else 0.0
+    p_rv_sig = (
+        max(0.5, float(rv_period_err))
+        if (has_rv_p and rv_period_err is not None and np.isfinite(float(rv_period_err)) and float(rv_period_err) > 0.0)
+        else max(2.0, 0.03 * p_rv_val)
+    )
+
+    has_rv_epochs = False
+    rv_t = np.array([], dtype=np.float64)
+    rv_v = np.array([], dtype=np.float64)
+    rv_e = np.array([], dtype=np.float64)
+    if isinstance(rv_epochs, dict) and len(rv_epochs.get("t_days", [])) >= 4:
+        rt = np.asarray(rv_epochs["t_days"], dtype=np.float64)
+        rv = np.asarray(rv_epochs["rv_kms"], dtype=np.float64)
+        re_arr = np.asarray(rv_epochs.get("rv_err_kms", np.full_like(rv, 1.0)), dtype=np.float64)
+        good_rv = np.isfinite(rt) & np.isfinite(rv) & np.isfinite(re_arr) & (re_arr > 0)
+        if int(np.sum(good_rv)) >= 4:
+            rv_t, rv_v, rv_e = rt[good_rv], rv[good_rv], np.maximum(0.2, re_arr[good_rv])
+            has_rv_epochs = True
+
+    joint_rv_active = bool(has_rv_k1 or has_rv_epochs)
 
     def _log_posterior(log_p: float, logit_e: float, m0: float, log_jit: float) -> Tuple[float, np.ndarray, np.ndarray]:
         if log_p < math.log(15.0) or log_p > math.log(6500.0):
@@ -179,15 +268,36 @@ def run_campbell_mcmc(
         chi2 = float(np.sum(resid * resid * inv_var))
         if has_plx_prior:
             chi2 += ((mu[2] - plx_prior_val) ** 2) * plx_prec
+
+        # Joint RV likelihood terms
+        chi2_rv = 0.0
+        if joint_rv_active:
+            plx_mu = float(mu[2]) + float(plx_zp_offset_mas)
+            if plx_mu > 0.02:
+                a0_mu, inc_mu, om_mu, _ = thiele_innes_to_campbell(
+                    float(mu[5]), float(mu[6]), float(mu[7]), float(mu[8])
+                )
+                k1_mu = K1_CONV_KMS * (a0_mu / plx_mu) * abs(math.sin(inc_mu)) / max(
+                    1e-6, P * math.sqrt(max(1e-6, 1.0 - e * e))
+                )
+                if has_rv_k1:
+                    chi2_rv += ((k1_mu - k1_obs_val) / k1_obs_sig) ** 2
+                if has_rv_p:
+                    chi2_rv += ((P - p_rv_val) / p_rv_sig) ** 2
+                if has_rv_epochs:
+                    c2_ep, _ = _profiled_rv_chi2(rv_t, rv_v, rv_e, t_mean, P, e, m0, k1_mu, om_mu)
+                    chi2_rv += c2_ep
+
         log_det_H = 2.0 * float(np.sum(np.log(np.diag(L))))
         log_det_C = float(np.sum(np.log(var)))
         log_prior = math.log(max(1e-12, u_e * (1.0 - u_e)))
-        log_post = -0.5 * (log_det_C + log_det_H + chi2) + log_prior
+        log_post = -0.5 * (log_det_C + log_det_H + chi2 + chi2_rv) + log_prior
         return log_post, mu, L
 
     e_c = float(np.clip(e_init / e_max, 0.01, 0.99))
+    p_start = float(p_rv_val) if (has_rv_p and abs(p_rv_val - p_init) / max(1.0, p_rv_val) < 0.35) else float(p_init)
     th_start = np.array([
-        float(np.clip(math.log(max(18.0, p_init)), math.log(18.0), math.log(6000.0))),
+        float(np.clip(math.log(max(18.0, p_start)), math.log(18.0), math.log(6000.0))),
         math.log(e_c / (1.0 - e_c)),
         float(np.mod(m0_init + np.pi, 2.0 * np.pi) - np.pi),
         math.log(0.05),
@@ -205,6 +315,7 @@ def run_campbell_mcmc(
     samples_k1: List[float] = []
     samples_jit: List[float] = []
     samples_iso_w: List[float] = []
+    samples_rv_w: List[float] = []
 
     chain_logp_traces: List[List[float]] = []
     chain_m2_traces: List[List[float]] = []
@@ -264,8 +375,17 @@ def run_campbell_mcmc(
                 sin_i = abs(math.sin(inc_s))
                 k1_s = K1_CONV_KMS * (a0_s / plx_s) * sin_i / max(1e-6, P_s * math.sqrt(max(1e-6, 1.0 - e_s * e_s)))
 
-                # Exact Thiele-Innes -> (a0, cos i, omega, Omega) Jacobian weight:
-                # dA dB dF dG = a0^3 sin^2(i) da0 d(cos i) d(omega) d(Omega)
+                # Break 180-deg (omega, Omega) degeneracy using epoch RVs when available.
+                # Note: chi2_rv (both K1 and epoch RVs) is already inside _log_posterior,
+                # so MCMC draws are already distributed according to the joint posterior;
+                # do NOT reweight draws a second time by the RV likelihood.
+                if has_rv_epochs:
+                    _, flipped = _profiled_rv_chi2(rv_t, rv_v, rv_e, t_mean, P_s, e_s, th[2], k1_s, om_s)
+                    if flipped:
+                        om_s = (om_s + math.pi) % (2.0 * math.pi)
+                        Om_s = (Om_s + math.pi) % (2.0 * math.pi)
+
+                # Exact Thiele-Innes -> (a0, cos i, omega, Omega) Jacobian weight (separate diagnostic)
                 iso_w = 1.0 / (max(a0_s, 0.05) ** 3 * max(sin_i * sin_i, 0.02))
 
                 samples_p.append(P_s)
@@ -280,6 +400,7 @@ def run_campbell_mcmc(
                 samples_k1.append(k1_s)
                 samples_jit.append(jit_s)
                 samples_iso_w.append(iso_w)
+                samples_rv_w.append(1.0)
                 ch_logp.append(th[0])
                 ch_m2.append(m2_s)
 
@@ -295,10 +416,33 @@ def run_campbell_mcmc(
         return {"p05": float(p05), "p16": float(p16), "median": float(p50), "p84": float(p84), "p95": float(p95)}
 
     m2_arr = np.asarray(samples_m2, dtype=np.float64)
+    fm_arr = np.asarray(samples_fm, dtype=np.float64)
     w_iso = np.asarray(samples_iso_w, dtype=np.float64)
     w_iso = w_iso / max(1e-30, float(np.sum(w_iso)))
     ess_iso = float(1.0 / max(1e-30, float(np.sum(w_iso * w_iso))))
     m2_iso_q = _weighted_quantile(m2_arr, w_iso, [5.0, 16.0, 50.0, 84.0, 95.0])
+
+    # Automatic +/- m1_sys_frac (default 7%) primary-mass systematic propagation via M2^3/(M1+M2)^2 = f_M
+    m1_base = max(0.3, float(m1_msun))
+    m1_lo = max(0.25, m1_base * (1.0 - float(m1_sys_frac)))
+    m1_hi = m1_base * (1.0 + float(m1_sys_frac))
+    m2_q = _q(samples_m2)
+    fm_med = float(_q(samples_fm)["median"])
+    m2_at_m1_med = solve_m2_from_mass_function(fm_med, m1_base)
+    m2_at_m1_lo = solve_m2_from_mass_function(fm_med, m1_lo)
+    m2_at_m1_hi = solve_m2_from_mass_function(fm_med, m1_hi)
+    m2_sys_minus = float(max(0.0, m2_at_m1_med - m2_at_m1_lo))
+    m2_sys_plus = float(max(0.0, m2_at_m1_hi - m2_at_m1_med))
+
+    # Combined statistical + Gaussian M1 systematic posterior draws
+    rng_sys = np.random.default_rng(seed + 9091)
+    m1_draws = np.maximum(0.25, rng_sys.normal(m1_base, m1_base * float(m1_sys_frac), size=len(fm_arr)))
+    m2_comb = np.array([solve_m2_from_mass_function(float(f), float(m1d)) for f, m1d in zip(fm_arr, m1_draws)], dtype=np.float64)
+    m2_comb_q = {
+        lab: float(v) for lab, v in zip(["p05", "p16", "median", "p84", "p95"], np.percentile(m2_comb, [5.0, 16.0, 50.0, 84.0, 95.0]))
+    }
+    m2_p05_combined = float(m2_comb_q["p05"])
+    is_super_chandra = bool(m2_p05_combined > 1.40)
 
     rhat_logp = _split_gelman_rubin([np.asarray(c) for c in chain_logp_traces])
     rhat_m2 = _split_gelman_rubin([np.asarray(c) for c in chain_m2_traces])
@@ -307,6 +451,8 @@ def run_campbell_mcmc(
 
     return {
         "ok": True,
+        "joint_rv_active": joint_rv_active,
+        "rv_epochs_used": int(len(rv_t)) if has_rv_epochs else 0,
         "n_samples": int(len(m2_arr)),
         "acceptance_rate": float(acc_total / max(1, prop_total)),
         "rhat_log_p": float(rhat_logp),
@@ -321,12 +467,19 @@ def run_campbell_mcmc(
         "Omega_deg": _q(samples_Omega),
         "parallax_mas": _q(samples_plx),
         "f_m_msun": _q(samples_fm),
-        "m2_msun": _q(samples_m2),
+        "m2_msun": m2_q,
         "m2_msun_iso_cosi": m2_iso_q,
+        "m2_sys_m1_frac": float(m1_sys_frac),
+        "m2_sys_minus_msun": m2_sys_minus,
+        "m2_sys_plus_msun": m2_sys_plus,
+        "m2_msun_combined": m2_comb_q,
+        "m2_p05_combined": m2_p05_combined,
+        "is_super_chandrasekhar": is_super_chandra,
         "ess_iso_cosi": ess_iso,
         "K1_pred_kms": _q(samples_k1),
         "sigma_jit_mas": _q(samples_jit),
         "prob_m2_gt_1_2": float(np.mean(m2_arr >= 1.2)),
+        "prob_m2_gt_1_40_combined": float(np.mean(m2_comb >= 1.40)),
         "prob_m2_gt_3_0": float(np.mean(m2_arr >= 3.0)),
         "prob_m2_gt_1_2_iso": float(np.sum(w_iso[m2_arr >= 1.2])),
         "prob_m2_gt_3_0_iso": float(np.sum(w_iso[m2_arr >= 3.0])),
@@ -341,8 +494,21 @@ def evaluate_rv_gate(
     rv_renormalised_gof: float = np.nan,
     rv_assumed_sb2: Any = False,
     rv_orbit_entry: Optional[Dict[str, Any]] = None,
+    rv_chisq_pvalue: float = np.nan,
+    phot_g_mean_mag: float = np.nan,
+    rv_nb_stat_transits: float = np.nan,
+    rv_nb_stat_transits_robust: float = np.nan,
+    rv_std_dev_robust: float = np.nan,
 ) -> Dict[str, Any]:
-    """Gate 2: Gaia DR4 RV consistency check comparing astrometric K1_pred to observed RVs."""
+    """Gate 2: Gaia DR4 RV consistency check comparing astrometric K1_pred to observed RVs.
+
+    On faint stars (G > 13.5), Gaia RVS single-transit photon noise reaches ~10-30 km/s, so
+    radial_velocity_error * sqrt(N) / 1.253 alone cannot confirm orbital wobble unless
+    rv_chisq_pvalue < 0.01 or rv_renormalised_gof > 3.0 demonstrates true excess variance
+    AND the transit set is not corrupted by low-S/N CCF outlier spikes (>25% clipped transits).
+    By contrast, a flat RVS signal well below predicted K1 remains a valid refutation because
+    photon noise can only inflate, never suppress, observed velocity scatter.
+    """
     if not mcmc.get("ok"):
         return {"rv_verdict": "RV_UNAVAILABLE", "rv_pass": True, "reason": "mcmc_failed"}
 
@@ -400,7 +566,7 @@ def evaluate_rv_gate(
                 "reason": "Gaia DR4 orbital RV solution contradicts astrometric K1/period at >5 sigma",
             }
 
-    # Fallback: Gaia DR4 gaia_source systemic RV scatter & rv_renormalised_gof
+    # Fallback: Gaia DR4 gaia_source / all_source_rvs systemic RV scatter, rv_renormalised_gof, & rv_chisq_pvalue
     has_rv = (
         np.isfinite(radial_velocity)
         and np.isfinite(radial_velocity_error)
@@ -422,13 +588,20 @@ def evaluate_rv_gate(
     n_rv = float(rv_nb_transits)
     rv_err = float(radial_velocity_error)
     rv_gof = float(rv_renormalised_gof) if np.isfinite(rv_renormalised_gof) else np.nan
+    rv_pval = float(rv_chisq_pvalue) if np.isfinite(rv_chisq_pvalue) else np.nan
+    g_mag = float(phot_g_mean_mag) if np.isfinite(phot_g_mean_mag) else np.nan
+    n_stat = float(rv_nb_stat_transits) if np.isfinite(rv_nb_stat_transits) else np.nan
+    n_stat_rob = float(rv_nb_stat_transits_robust) if np.isfinite(rv_nb_stat_transits_robust) else np.nan
+    std_rob = float(rv_std_dev_robust) if np.isfinite(rv_std_dev_robust) else np.nan
     sigma_rv_obs = math.sqrt(max(0.0, (2.0 * n_rv / math.pi) * max(0.0, rv_err * rv_err - 0.11 * 0.11)))
 
     # Hard kill: massive predicted RV wobble over a fully sampled orbit (P < 2000 d), yet flat Gaia RVs
+    # Photon noise can only inflate sigma_rv_obs, so a flat RVS signal is a valid refutation even when rv_gof is NaN.
+    gof_compatible_with_flat = (not np.isfinite(rv_gof)) or (rv_gof < 2.2)
     if (
         p_med < 2000.0
         and sigma_rv_pred_p05 > 8.0
-        and (np.isfinite(rv_gof) and rv_gof < 2.2)
+        and gof_compatible_with_flat
         and sigma_rv_obs < 0.22 * sigma_rv_pred_p05
     ):
         return {
@@ -440,17 +613,57 @@ def evaluate_rv_gate(
             "sigma_rv_obs_kms": sigma_rv_obs,
             "rv_nb_transits": int(n_rv),
             "rv_renormalised_gof": rv_gof,
+            "rv_chisq_pvalue": rv_pval,
             "reason": (
                 f"Predicted orbital RV scatter {sigma_rv_pred:.1f} km/s (p05 {sigma_rv_pred_p05:.1f} km/s) "
                 f"absent in {int(n_rv)} Gaia RVS transits (sigma_obs={sigma_rv_obs:.1f} km/s, GoF={rv_gof:.2f})"
             ),
         }
 
-    # Check positive RV confirmation via elevated rv_renormalised_gof matching predicted scatter
+    # Check statistical RV variability significance & low-S/N CCF outlier corruption
     ratio = sigma_rv_obs / max(0.5, sigma_rv_pred)
-    if np.isfinite(rv_gof) and rv_gof >= 4.0 and (0.20 <= ratio <= 4.0):
-        verdict = "RV_CONSISTENT"
-        reason = f"Elevated Gaia RVS scatter (sigma_obs={sigma_rv_obs:.1f} km/s, GoF={rv_gof:.1f}) matches predicted {sigma_rv_pred:.1f} km/s"
+    stat_sig_wobble = (
+        (np.isfinite(rv_pval) and rv_pval < 0.01)
+        or (np.isfinite(rv_gof) and rv_gof > 3.0)
+    )
+    is_faint_rvs = np.isfinite(g_mag) and (g_mag > 13.5)
+    outlier_corrupted = bool(
+        np.isfinite(n_stat)
+        and np.isfinite(n_stat_rob)
+        and n_stat >= 6.0
+        and (n_stat_rob / n_stat) < 0.75
+    ) or bool(
+        is_faint_rvs
+        and np.isfinite(std_rob)
+        and (std_rob > max(50.0, 2.8 * sigma_rv_pred))
+    )
+
+    if outlier_corrupted:
+        verdict = "RV_LOW_SNR_OUTLIER_CORRUPTED"
+        reason = (
+            f"Faint RVS transit set corrupted by extreme CCF outliers "
+            f"(robust={n_stat_rob:.0f}/{n_stat:.0f}, std_rob={std_rob:.1f} km/s vs pred={sigma_rv_pred:.1f} km/s)"
+        )
+    elif stat_sig_wobble and (0.20 <= ratio <= 4.0):
+        verdict = "RV_CONFIRMED_WOBBLE"
+        reason = (
+            f"Statistically significant Gaia RVS excess (sigma_obs={sigma_rv_obs:.1f} km/s, "
+            f"GoF={rv_gof:.2f}, pval={rv_pval:.2e}) matches predicted {sigma_rv_pred:.1f} km/s"
+        )
+    elif is_faint_rvs and not stat_sig_wobble:
+        # Faint star (G > 13.5) without proven excess above photon noise: compatible, NOT confirmed!
+        if ratio < 0.22 and sigma_rv_pred >= 5.0 and p_med < 2000.0:
+            verdict = "RV_TENSION_WEAK_SIGNAL"
+            reason = (
+                f"Observed Gaia RVS scatter ({sigma_rv_obs:.1f} km/s) below predicted ({sigma_rv_pred:.1f} km/s) "
+                f"on faint star (G={g_mag:.2f})"
+            )
+        else:
+            verdict = "RV_PHOTON_NOISE_UNCONSTRAINED"
+            reason = (
+                f"Faint star (G={g_mag:.2f}) RVS scatter ({sigma_rv_obs:.1f} km/s) lacks proven excess above "
+                f"single-transit photon noise (GoF={rv_gof}, pval={rv_pval}); compatible but unconfirmed"
+            )
     elif sigma_rv_pred < 5.0 or p_med >= 2000.0:
         verdict = "RV_CONSISTENT"
         reason = f"Low predicted RV scatter ({sigma_rv_pred:.1f} km/s) or long period ({p_med:.0f} d) compatible with Gaia RVS"
@@ -473,6 +686,7 @@ def evaluate_rv_gate(
         "sigma_rv_obs_kms": sigma_rv_obs,
         "rv_nb_transits": int(n_rv),
         "rv_renormalised_gof": rv_gof,
+        "rv_chisq_pvalue": rv_pval,
         "reason": reason,
     }
 
@@ -1000,7 +1214,25 @@ def run_full_critic_audit(
     tp_ref = float(row.get("v2_tp_pred", 0.0)) if np.isfinite(row.get("v2_tp_pred", np.nan)) else 0.0
     sig_jit = float(row.get("v2_sigma_jit_mas", 0.05)) if np.isfinite(row.get("v2_sigma_jit_mas", np.nan)) else 0.05
 
-    # Gate 1: Full Collapsed Campbell MCMC posterior
+    # Gate 1: Full Collapsed Joint Astro+RV Campbell MCMC posterior (+ automatic +/-7% M1 systematics)
+    rv_k1_obs = None
+    rv_k1_err = None
+    rv_p_obs = None
+    rv_p_err = None
+    if isinstance(rv_orbit_entry, dict):
+        k1_raw = rv_orbit_entry.get("semi_amplitude_primary")
+        if k1_raw is not None and np.isfinite(float(k1_raw)) and float(k1_raw) > 0:
+            rv_k1_obs = float(k1_raw)
+            ke_raw = rv_orbit_entry.get("semi_amplitude_primary_error")
+            if ke_raw is not None and np.isfinite(float(ke_raw)) and float(ke_raw) > 0:
+                rv_k1_err = float(ke_raw)
+        p_raw = rv_orbit_entry.get("period")
+        if p_raw is not None and np.isfinite(float(p_raw)) and float(p_raw) > 10:
+            rv_p_obs = float(p_raw)
+            pe_raw = rv_orbit_entry.get("period_error")
+            if pe_raw is not None and np.isfinite(float(pe_raw)) and float(pe_raw) > 0:
+                rv_p_err = float(pe_raw)
+
     mcmc = run_campbell_mcmc(
         t_days, psi_rad, pif_al, al_mas, err_mas,
         m1_msun=m1,
@@ -1009,26 +1241,42 @@ def run_full_critic_audit(
         p_init=p_pred,
         e_init=max(0.05, min(0.94, e_pred)),
         plx_zp_offset_mas=plx_zp_offset_mas,
+        rv_k1_obs=rv_k1_obs,
+        rv_k1_err=rv_k1_err,
+        rv_period_obs=rv_p_obs,
+        rv_period_err=rv_p_err,
     )
     m2_eval = mcmc["m2_msun"]["median"] if mcmc.get("ok") else m2_pred
     p_eval = mcmc["period_d"]["median"] if mcmc.get("ok") else p_pred
     e_eval = mcmc["ecc"]["median"] if mcmc.get("ok") else max(0.05, min(0.94, e_pred))
 
-    # Gate 2: Gaia DR4 RV consistency
+    # Gate 2: Gaia DR4 RV consistency (with Wave 2B faint-star & CCF-outlier guards)
+    def _opt_f(key: str) -> float:
+        val = row.get(key, np.nan)
+        try:
+            return float(val) if val is not None else np.nan
+        except (TypeError, ValueError):
+            return np.nan
+
     rv_audit = evaluate_rv_gate(
         mcmc,
-        radial_velocity=float(row.get("radial_velocity", np.nan)),
-        radial_velocity_error=float(row.get("radial_velocity_error", np.nan)),
-        rv_nb_transits=float(row.get("rv_nb_transits", np.nan)),
-        rv_renormalised_gof=float(row.get("rv_renormalised_gof", np.nan)),
+        radial_velocity=_opt_f("radial_velocity"),
+        radial_velocity_error=_opt_f("radial_velocity_error"),
+        rv_nb_transits=_opt_f("rv_nb_transits"),
+        rv_renormalised_gof=_opt_f("rv_renormalised_gof"),
         rv_assumed_sb2=row.get("rv_assumed_sb2", False),
         rv_orbit_entry=rv_orbit_entry,
+        rv_chisq_pvalue=_opt_f("rv_chisq_pvalue"),
+        phot_g_mean_mag=gmag,
+        rv_nb_stat_transits=_opt_f("rv_nb_stat_transits"),
+        rv_nb_stat_transits_robust=_opt_f("rv_nb_stat_transits_robust"),
+        rv_std_dev_robust=_opt_f("rv_std_dev_robust"),
     )
 
-    # Gate 3: Epoch Photometry eclipse / inner-binary veto
+    # Gate 3: Resilient Epoch Photometry eclipse / inner-binary veto (Gaia DR4 -> ZTF -> ASAS-SN)
     if phot_data is None and fetch_live_controls:
-        from nihan_mass_lab.gaia_client import fetch_epoch_photometry
-        phot_data = fetch_epoch_photometry(sid, timeout=45, max_retries=2)
+        from nihan_mass_lab.archive_client import fetch_resilient_lightcurve
+        phot_data = fetch_resilient_lightcurve(sid, ra, dec)
     phot_audit = evaluate_epoch_photometry_gate(phot_data or {"status": "skipped"}, p_orb=p_eval)
 
     # Gate 4: 200-draw Transit-Block Bootstrap + Split-Half + LOTO Jackknife

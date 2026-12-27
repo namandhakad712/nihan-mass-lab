@@ -247,7 +247,7 @@
     /* Orbit Target Selector Tabs */
     .orbit-tabs {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.6rem;
       margin-bottom: 0.9rem;
     }
@@ -962,9 +962,9 @@
       <nav class="navlinks" aria-label="Primary sections">
         <a href="#orbit-lab">3D Orbit Lab</a>
         <a href="#breakthrough">Holdout &amp; Funnel</a>
-        <a href="#celestial-sphere">568-Star 3D Sky</a>
+        <a href="#celestial-sphere">570-Star 3D Sky</a>
         <a href="#proof-explorer">SED &amp; Proof Atlas</a>
-        <a href="#audit-ledger">262-Target Ledger</a>
+        <a href="#audit-ledger">264-Target Ledger</a>
         <a class="btn-repo" href="https://github.com/namandhakad712/nihan-mass-lab" target="_blank" rel="noopener">GitHub Repo ↗</a>
       </nav>
     </div>
@@ -981,7 +981,7 @@
         <div class="hero-meta-strip">
           <div class="kpi-pill"><span class="k">Sealed 40% Holdout S</span><span class="v emerald">0.9851</span></div>
           <div class="kpi-pill"><span class="k">Holdout Impostor FPR</span><span class="v emerald">0 / 37 (0.0%)</span></div>
-          <div class="kpi-pill"><span class="k">7-Gate Dark Survivors</span><span class="v cyan">5 (2 New DR4)</span></div>
+          <div class="kpi-pill"><span class="k">7-Gate Dark Survivors</span><span class="v cyan">7 (4 New · 2 &gt;1.4 M☉)</span></div>
           <div class="kpi-pill"><span class="k">CL2 BH Refuted</span><span class="v crimson">26 / 29 (89.7%)</span></div>
         </div>
       </div>
@@ -1081,7 +1081,7 @@
   <!-- SECTION 3: INTERACTIVE 3D ALL-SKY CELESTIAL SPHERE -->
   <section id="celestial-sphere" class="band">
     <div class="container">
-      <div class="sec-kicker">Section 03 · Real 3D ICRS Celestial Sphere (N = 568 Gaia DR4 Targets)</div>
+      <div class="sec-kicker">Section 03 · Real 3D ICRS Celestial Sphere (N = 570 Wave 1 + Wave 2C Gaia DR4 Targets)</div>
       <h2 class="sec-title">All-Sky Distribution of Screened, Refuted &amp; Undefeated Dark Systems</h2>
       <p class="sec-lead">
         All 568 scanned Gaia DR4 binaries plotted at their exact J2000 <span class="mono">(RA, Dec)</span> coordinates with the Galactic plane (<span class="mono">b = 0°</span>) overlaid. Click or hover any star to inspect its audit record, or use the quick-focus buttons to slew directly to the Top 6 Finalists.
@@ -1092,7 +1092,7 @@
           <div class="canvas-overlay-top">
             <div class="hud-chip">
               <div class="legend-inline">
-                <span><i class="dot" style="background:#10B981;"></i>New DR4-Only (2)</span>
+                <span><i class="dot" style="background:#10B981;"></i>New DR4-Only (4 · incl. 2 Wave 2C &gt;1.4 M☉)</span>
                 <span><i class="dot" style="background:#38BDF8;"></i>Blind Recovery (3)</span>
                 <span><i class="dot" style="background:#F59E0B;"></i>RV-Tension Caveat (1)</span>
                 <span><i class="dot" style="background:#64748B;"></i>SED Unconstrained (169)</span>
@@ -1109,7 +1109,7 @@
 
         <aside class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.9rem;">
           <div>
-            <div class="panel-title">Top 6 Finalists — Quick Camera Focus</div>
+            <div class="panel-title">Top 8 Finalists — Quick Camera Focus</div>
             <div class="panel-sub">Slew the 3D celestial camera directly to any finalist</div>
             <div id="skyFocusBtns" class="focus-btns"></div>
           </div>
@@ -1182,7 +1182,7 @@
           <option value="REFUTED">Refuted (87)</option>
         </select>
         <button id="btnExportCsv" class="ctrl-btn" type="button">Export Filtered CSV</button>
-        <span id="ledgerCount" class="mono" style="font-size:0.76rem;color:var(--muted);">Showing 262 / 262</span>
+        <span id="ledgerCount" class="mono" style="font-size:0.76rem;color:var(--muted);">Showing 264 / 264</span>
       </div>
 
       <div class="table-scroll">
@@ -1219,14 +1219,18 @@ cd nihan-mass-lab
 sha256sum -c harness/harness_lock.sha256
 pytest -v
 python3 findings/code/gaia-dr4-spherex-6012744383779376640-compact-binaries/analyze.py
-python3 findings/code/gaia-dr4-spherex-channel0-cl2-falsification-audit/analyze.py</div>
+python3 findings/code/gaia-dr4-spherex-channel0-cl2-falsification-audit/analyze.py
+python3 findings_wave2/code/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes/analyze.py
+python3 findings_wave2/code/gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations/analyze.py</div>
       </div>
 
       <div class="footer-box">
         <h4>Validated Skydex Finding Bundles</h4>
         <ul class="footer-links">
-          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings/gaia-dr4-spherex-6012744383779376640-compact-binaries.md" target="_blank" rel="noopener">Bundle 1: Two New Gaia DR4-Only Compact Binaries (.md) ↗</a></li>
-          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings/gaia-dr4-spherex-channel0-cl2-falsification-audit.md" target="_blank" rel="noopener">Bundle 2: Channel 0 CL2 Falsification Audit (26/29 Refuted) (.md) ↗</a></li>
+          <li><a href="https://skydex.org/gaia-dr4-spherex-6012744383779376640-compact-binaries" target="_blank" rel="noopener">Published Wave 1 (PR #4298): Two Gaia DR4-Only Compact Binaries (skydex.org) ↗</a></li>
+          <li><a href="https://skydex.org/gaia-dr4-spherex-channel0-cl2-falsification-audit" target="_blank" rel="noopener">Published Wave 1 (PR #4299): Channel 0 CL2 Falsification Audit (skydex.org) ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings_wave2/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes.md" target="_blank" rel="noopener">Wave 2C GOLD (PR #4): Two 7-Gate Epoch-Confirmed Super-Chandrasekhar NS (.md) ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings_wave2/gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations.md" target="_blank" rel="noopener">Wave 2B Audit (PR #3): 100-Giant UV Audit &amp; Bright RVS Refutations (.md) ↗</a></li>
           <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/data/critic_audit_summary.csv" target="_blank" rel="noopener">Full 262-Target Audit CSV (critic_audit_summary.csv) ↗</a></li>
           <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/data/holdout_comparison.json" target="_blank" rel="noopener">Sealed 40% Holdout Benchmark JSON ↗</a></li>
           <li><a href="https://github.com/namandhakad712/nihan-mass-lab/tree/main/dashboard" target="_blank" rel="noopener">Standalone HTML Dashboards (dashboard/) ↗</a></li>
@@ -1266,6 +1270,36 @@ python3 findings/code/gaia-dr4-spherex-channel0-cl2-falsification-audit/analyze.
     "use strict";
 
     const PROOFS = [
+      {
+        id: "wave2_proof_05",
+        file: "assets/proofs/wave2_proof_05_epoch_astrometry_and_controls.png",
+        title: "Wave 2C Proof 05 — Live Gaia DR4 Epoch Astrometry, 20-Fold LOTO & 15 Controls",
+        desc: "6-panel live DataLink EPOCH_ASTROMETRY proof: GOLD 7-gate Super-Chandrasekhar discoveries 2244790053399892608 (1.954 Msun, P=67.43 d, jit=0.018 mas, 8.1x over 15 controls) and 5400670862165771008 (1.797 Msun, P=423.13 d, jit=0.014 mas, 55.3x over 15 controls), contrasted with excluded 5223559089623567616 (jit=0.092 mas, LOTO fail 28.9%)."
+      },
+      {
+        id: "wave2_proof_04",
+        file: "assets/proofs/wave2_proof_04_hero_cutouts_and_tess.png",
+        title: "Wave 2B Proof 04 — Archival 36\" Cutouts & MAST TESS Light Curves",
+        desc: "Pan-STARRS DR1, DESI DR10, and SkyMapper DR4 36\" optical sky cutouts paired with MAST TESS TASOC/ELEANOR light curves for 2244790053399892608 (2.795 d spots), 5400670862165771008 (flat 0.26% raw MAD), and excluded 5223559089623567616."
+      },
+      {
+        id: "wave2_proof_01",
+        file: "assets/proofs/wave2_proof_01_super_chandra_heroes.png",
+        title: "Wave 2 Proof 01 — Super-Chandrasekhar UV-to-MIR SPHEREx DR1 SEDs",
+        desc: "CCM89 Tobit UV-to-MIR SEDs fusing GALEX, SkyMapper, Gaia, SPHEREx DR1, 2MASS, and AllWISE under conservative SFD dust ceilings (ΔBIC_UV+IR > +360 for both GOLD Super-Chandrasekhar discoveries)."
+      },
+      {
+        id: "wave2_proof_02",
+        file: "assets/proofs/wave2_proof_02_rvs_veto_and_mass_period.png",
+        title: "Wave 2B Proof 02 — Gate 4 Bright vs. Faint Gaia DR4 RVS Forensics",
+        desc: "Separating bright high-S/N RVS refutations (3432836796984616320 killed at p=0.722, 3.52 vs 84.3 km/s) and confirmations (3798169910636154368 SB1 + warm WD UV) from faint-star photon noise and low-S/N CCF outliers."
+      },
+      {
+        id: "wave2_proof_03",
+        file: "assets/proofs/wave2_proof_03_uv_giant_unlock_and_funnel.png",
+        title: "Wave 2B Proof 03 — 100-Giant UV Audit & 740-Target Falsification Funnel",
+        desc: "Track 3 audit of 100 Wave 1 evolved giants (0/100 unlocked, 80 outside GALEX in dusty plane, 3 UV_EXCESS_FLAGGED >=7.2σ, 2 IR refuted, 2 eRASS1 X-ray) alongside the full Wave 2 falsification funnel."
+      },
       {
         id: "proof_01",
         file: "assets/proofs/proof_01_lead_6012744383779376640_dossier.png",
@@ -1802,6 +1836,8 @@ python3 findings/code/gaia-dr4-spherex-channel0-cl2-falsification-audit/analyze.
     function initCelestialSphere(stars) {
       const wrap = document.getElementById("skyCanvasWrap");
       const top6Ids = [
+        { id: "2244790053399892608", name: "W2C GOLD: 224479...2608", sub: "1.954 Msun · 67.4 d NS" },
+        { id: "5400670862165771008", name: "W2C GOLD: 540067...1008", sub: "1.797 Msun · 423.1 d NS" },
         { id: "6012744383779376640", name: "NEW: 60127443...6640", sub: "1.225 Msun · GOLD RV" },
         { id: "5923703183421288064", name: "NEW: 59237031...8064", sub: "1.225 Msun · 1441 d" },
         { id: "2232326539342829056", name: "Gaia-BHOI-059", sub: "8.564 Msun Dark BH" },

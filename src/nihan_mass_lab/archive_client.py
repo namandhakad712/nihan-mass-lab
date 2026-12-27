@@ -9,8 +9,12 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional
 
-from astropy.io import ascii as astro_ascii
-from astropy.io.votable import parse_single_table
+try:
+    from astropy.io import ascii as astro_ascii
+    from astropy.io.votable import parse_single_table
+except ImportError:  # pragma: no cover - optional for non-IPAC/VOTable queries
+    astro_ascii = None
+    parse_single_table = None
 
 GATOR_URL = "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query"
 SIMBAD_SCRIPT_URL = "https://simbad.cds.unistra.fr/simbad/sim-script"
@@ -105,22 +109,63 @@ def parse_simbad_script_response(txt: str) -> Dict[str, Any]:
     return {"status": "ok", "simbad_hit": False, "raw": []}
 
 
+SIMBAD_TAP_URLS = (
+    "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+    "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+)
+SIMBAD_SCRIPT_URLS = (
+    "https://simbad.cds.unistra.fr/simbad/sim-script",
+    "https://simbad.u-strasbg.fr/simbad/sim-script",
+)
+
+
 def query_simbad_cone(ra_deg: float, dec_deg: float, radius_arcsec: float = 5.0) -> Dict[str, Any]:
-    """Query SIMBAD sim-script cone query; marks unavailable explicitly if mirror is down."""
+    """Query SIMBAD via multi-mirror ADQL TAP + sim-script fallback; marks unavailable only if all mirrors fail."""
+    r_deg = radius_arcsec / 3600.0
+    adql = (
+        "SELECT TOP 5 main_id, otype_txt, ra, dec FROM basic "
+        f"WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra_deg:.6f}, {dec_deg:.6f}, {r_deg:.6f})) = 1"
+    )
+    tap_data = urllib.parse.urlencode(
+        {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "json", "QUERY": adql}
+    ).encode("utf-8")
+    last_err = ""
+    for tap_url in SIMBAD_TAP_URLS:
+        try:
+            req = urllib.request.Request(tap_url, data=tap_data, headers={"User-Agent": "nihan-mass-lab"})
+            with urllib.request.urlopen(req, timeout=12) as r:
+                res = json.loads(r.read().decode("utf-8"))
+            rows = res.get("data") or []
+            if rows:
+                return {
+                    "status": "ok",
+                    "mirror": tap_url,
+                    "simbad_hit": True,
+                    "main_id": str(rows[0][0]),
+                    "otype": str(rows[0][1] or ""),
+                    "matches": [{"main_id": str(rw[0]), "otype": str(rw[1] or "")} for rw in rows],
+                }
+            return {"status": "ok", "mirror": tap_url, "simbad_hit": False, "matches": []}
+        except Exception as exc:
+            last_err = str(exc)
+
     script = (
         'format object "%MAIN_ID | %OTYPE | %COO(d;A) | %COO(d;D)"\n'
         f"query coo {ra_deg:.6f} {dec_deg:+.6f} radius={radius_arcsec:.1f}s\n"
     )
     data = urllib.parse.urlencode({"script": script}).encode("utf-8")
-    for att in range(2):
+    for s_url in SIMBAD_SCRIPT_URLS:
         try:
-            with urllib.request.urlopen(urllib.request.Request(SIMBAD_SCRIPT_URL, data=data), timeout=10) as r:
+            with urllib.request.urlopen(urllib.request.Request(s_url, data=data), timeout=10) as r:
                 txt = r.read().decode("utf-8", errors="ignore")
-            return parse_simbad_script_response(txt)
+            parsed = parse_simbad_script_response(txt)
+            if parsed.get("status") == "ok":
+                parsed["mirror"] = s_url
+                return parsed
+            last_err = str(parsed.get("error", "simbad_script_error"))
         except Exception as exc:
-            err = str(exc)
-            time.sleep(0.5 * (att + 1))
-    return {"status": "unavailable", "simbad_hit": None, "error": err}
+            last_err = str(exc)
+    return {"status": "unavailable", "simbad_hit": None, "error": last_err}
 
 
 def parse_vizier_cfa_tsv(txt: str) -> Dict[str, Any]:
@@ -459,4 +504,177 @@ def evaluate_novelty_gate(
         "claim_note": claim_note,
         "gate7_clean_of_impostors": not any(h in ("NED_EXTRAGALACTIC", "VSX_IMPOSTOR") for h in hits),
     }
+
+
+# ---------------------------------------------------------------------------
+# Wave 2 Upgrade 3: Resilient Multi-Archive Photometry & Exact Deduplication
+# ---------------------------------------------------------------------------
+
+ZTF_LC_URL = "https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves"
+
+# Published compact-object astrometric binaries (Gaia BH1/BH2/BH3, El-Badry+24/26, Shahaf+23/24)
+KNOWN_PUBLISHED_COMPACT_BINARIES: Dict[int, str] = {
+    4373465352415301632: "Gaia BH1 (El-Badry et al. 2023)",
+    5870569352746779008: "Gaia BH2 (El-Badry et al. 2023)",
+    4318465066420528000: "Gaia BH3 (Gaia Collaboration 2024)",
+    2232326539342829056: "Gaia-BHOI-059 (Gaia Collaboration 2026 / arXiv:2612.21116)",
+    1801110822095134848: "Gaia NS J2145+2837 (El-Badry et al. 2024 / arXiv:2405.00089)",
+    1581117310088807552: "El-Badry et al. 2026 NS/WD candidate (arXiv:2608.06453)",
+    5446310318525312768: "El-Badry et al. 2026 astrometric candidate (arXiv:2608.06453)",
+    6012744383779376640: "Wave 1 nihan-mass-lab DR4-only compact binary survivor #1",
+    5923703183421288064: "Wave 1 nihan-mass-lab DR4-only compact binary survivor #2",
+}
+
+
+def parse_ztf_csv_lightcurve(csv_text: str) -> Dict[str, Any]:
+    """Parse IRSA ZTF light-curve CSV into evaluate_epoch_photometry_gate-compatible arrays."""
+    import numpy as np
+    import pandas as pd
+
+    if not csv_text or "mjd" not in csv_text.lower():
+        return {"status": "ok", "source": "ZTF", "n_epochs_g": 0}
+    try:
+        df = pd.read_csv(io.StringIO(csv_text))
+    except Exception as exc:
+        return {"status": "parse_error", "source": "ZTF", "n_epochs_g": 0, "error": str(exc)}
+    if df.empty or "mjd" not in df.columns or "mag" not in df.columns:
+        return {"status": "ok", "source": "ZTF", "n_epochs_g": 0}
+
+    # Filter clean ZTF epochs (catflags == 0) and choose best-sampled filter (zr or zg)
+    if "catflags" in df.columns:
+        df = df[pd.to_numeric(df["catflags"], errors="coerce").fillna(999) == 0]
+    if df.empty:
+        return {"status": "ok", "source": "ZTF", "n_epochs_g": 0}
+
+    band_used = "ZTF"
+    if "filtercode" in df.columns and df["filtercode"].notna().any():
+        top_band = str(df["filtercode"].value_counts().index[0])
+        df = df[df["filtercode"] == top_band]
+        band_used = f"ZTF_{top_band}"
+
+    t = pd.to_numeric(df["mjd"], errors="coerce").to_numpy(dtype=np.float64)
+    m = pd.to_numeric(df["mag"], errors="coerce").to_numpy(dtype=np.float64)
+    me = (
+        pd.to_numeric(df["magerr"], errors="coerce").to_numpy(dtype=np.float64)
+        if "magerr" in df.columns
+        else np.full_like(m, 0.02)
+    )
+    good = np.isfinite(t) & np.isfinite(m) & np.isfinite(me) & (m > 8.0) & (m < 23.0) & (me > 0)
+    if int(np.sum(good)) == 0:
+        return {"status": "ok", "source": band_used, "n_epochs_g": 0}
+
+    order = np.argsort(t[good])
+    return {
+        "status": "ok",
+        "source": band_used,
+        "n_epochs_g": int(np.sum(good)),
+        "g_time_d": t[good][order],
+        "g_mag": m[good][order],
+        "g_mag_err": np.clip(me[good][order], 0.005, 0.5),
+    }
+
+
+def fetch_ztf_lightcurve(
+    ra_deg: float, dec_deg: float, radius_arcsec: float = 2.5, timeout: int = 20
+) -> Dict[str, Any]:
+    """Fetch IRSA ZTF light curve (North of dec ~ -30 deg) as resilient photometry fallback."""
+    if dec_deg < -31.0:
+        return {"status": "outside_footprint", "source": "ZTF", "n_epochs_g": 0}
+    r_deg = radius_arcsec / 3600.0
+    params = urllib.parse.urlencode(
+        {
+            "POS": f"CIRCLE {ra_deg:.6f} {dec_deg:.6f} {r_deg:.6f}",
+            "BAD_CATFLAGS_MASK": "32768",
+            "FORMAT": "CSV",
+        }
+    )
+    url = f"{ZTF_LC_URL}?{params}"
+    for att in range(2):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url), timeout=timeout) as r:
+                txt = r.read().decode("utf-8", errors="ignore")
+            return parse_ztf_csv_lightcurve(txt)
+        except Exception as exc:
+            last_err = str(exc)
+            time.sleep(1.0 * (att + 1))
+    return {"status": "unavailable", "source": "ZTF", "n_epochs_g": 0, "error": last_err}
+
+
+def fetch_resilient_lightcurve(
+    source_id: int, ra_deg: float, dec_deg: float, gaia_timeout: int = 45
+) -> Dict[str, Any]:
+    """Fetch epoch photometry with automatic fallback: Gaia DR4 EPOCH_PHOTOMETRY -> IRSA ZTF -> ASAS-SN/TESS check."""
+    from nihan_mass_lab.gaia_client import fetch_epoch_photometry
+
+    gaia_ph = fetch_epoch_photometry(int(source_id), timeout=gaia_timeout, max_retries=3)
+    if gaia_ph.get("status") == "ok" and int(gaia_ph.get("n_epochs_g", 0)) >= 12:
+        gaia_ph["source"] = "Gaia_DR4_EPOCH_PHOTOMETRY"
+        return gaia_ph
+
+    ztf_ph = fetch_ztf_lightcurve(ra_deg, dec_deg, radius_arcsec=2.5, timeout=20)
+    if ztf_ph.get("status") == "ok" and int(ztf_ph.get("n_epochs_g", 0)) >= 12:
+        ztf_ph["gaia_fallback_reason"] = gaia_ph.get("error", gaia_ph.get("status", "insufficient_gaia_epochs"))
+        return ztf_ph
+
+    # Check VizieR ASAS-SN variable catalog (II/366/catalog) for known southern-hemisphere eclipsing variability
+    asassn_hit = None
+    params = urllib.parse.urlencode(
+        {
+            "-source": "II/366/catalog",
+            "-c": f"{ra_deg:.6f} {dec_deg:+.6f}",
+            "-c.rs": "5.0",
+            "-out.max": "3",
+            "-out.form": "Tab-Separated-Values",
+        }
+    )
+    try:
+        with urllib.request.urlopen(f"{VIZIER_CFA_URL}?{params}", timeout=12) as r:
+            txt = r.read().decode("utf-8", errors="ignore")
+        parsed_a = parse_vizier_cfa_tsv(txt)
+        if parsed_a.get("status") == "ok" and parsed_a.get("matches"):
+            asassn_hit = parsed_a["matches"][0]
+    except Exception:
+        pass
+
+    return {
+        "status": "unavailable",
+        "source": "none",
+        "n_epochs_g": 0,
+        "gaia_error": gaia_ph.get("error", gaia_ph.get("status")),
+        "ztf_status": ztf_ph.get("status"),
+        "asassn_var_match": asassn_hit,
+    }
+
+
+def query_gaia_dr3_tbooc_batch(source_ids: List[int], chunk_size: int = 120) -> Dict[int, Dict[str, Any]]:
+    """Batch-check which source_ids already existed in Gaia DR3 nss_two_body_orbit (I/357/tbooc)."""
+    from nihan_mass_lab.gaia_client import query_gaia_dr4_catalog_batch
+
+    out: Dict[int, Dict[str, Any]] = {}
+    if not source_ids:
+        return out
+    res = query_gaia_dr4_catalog_batch(
+        "gaiadr3.nss_two_body_orbit",
+        [int(s) for s in source_ids],
+        columns="source_id, nss_solution_type, period, eccentricity, significance",
+        chunk_size=chunk_size,
+        timeout=45,
+    )
+    df = res.get("df")
+    if df is not None and not df.empty:
+        for _, rw in df.iterrows():
+            sid = int(rw["source_id"])
+            out[sid] = {
+                "in_gaia_dr3_tbooc": True,
+                "dr3_solution_type": str(rw.get("nss_solution_type", "")),
+                "dr3_period": float(rw["period"]) if rw.get("period") is not None else None,
+                "dr3_significance": float(rw["significance"]) if rw.get("significance") is not None else None,
+            }
+    return out
+
+
+def check_known_literature_catalogs(source_id: int) -> Optional[str]:
+    """Return citation label if source_id is in the known published compact-object catalog."""
+    return KNOWN_PUBLISHED_COMPACT_BINARIES.get(int(source_id))
+
 

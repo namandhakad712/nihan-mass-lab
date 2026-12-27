@@ -1,0 +1,106 @@
+{
+  "5223559089623567616": {
+    "corr_mc": {
+      "corr_plx_a0": 0.198,
+      "corr_P_a0": 0.036,
+      "corr_P_plx": -0.09,
+      "m2_med": 2.607,
+      "m2_p16_stat": 2.267,
+      "m2_p84_stat": 2.995,
+      "m2_cat_lo_hi": [
+        2.234,
+        3.026
+      ],
+      "m2_p05_comb": 2.051,
+      "m2_p16_comb": 2.261,
+      "m2_p84_comb": 2.998,
+      "p_gt_1p40": 0.99985,
+      "p_gt_2p00": 0.9648,
+      "p_gt_2p20": 0.88
+    },
+    "viz_hits": {
+      "I/357/tbooc": 0,
+      "J/MNRAS/518/1057": 0,
+      "J/other/OJAp/7.58": 0
+    },
+    "sesame": "err:The read operation timed out"
+  },
+  "2244790053399892608": {
+    "corr_mc": {
+      "corr_plx_a0": 0.068,
+      "corr_P_a0": 0.092,
+      "corr_P_plx": 0.106,
+      "m2_med": 1.938,
+      "m2_p16_stat": 1.737,
+      "m2_p84_stat": 2.154,
+      "m2_cat_lo_hi": [
+        1.735,
+        2.154
+      ],
+      "m2_p05_comb": 1.606,
+      "m2_p16_comb": 1.728,
+      "m2_p84_comb": 2.16,
+      "p_gt_1p40": 0.9967,
+      "p_gt_2p00": 0.3872,
+      "p_gt_2p20": 0.1211
+    },
+    "viz_hits": {
+      "I/357/tbooc": 0,
+      "J/MNRAS/518/1057": 0,
+      "J/other/OJAp/7.58": 0
+    },
+    "sesame": "err:The read operation timed out"
+  },
+  "3723361785181985280": {
+    "corr_mc": {
+      "corr_plx_a0": -0.327,
+      "corr_P_a0": -0.098,
+      "corr_P_plx": -0.187,
+      "m2_med": 1.683,
+      "m2_p16_stat": 1.586,
+      "m2_p84_stat": 1.788,
+      "m2_cat_lo_hi": [
+        1.59,
+        1.778
+      ],
+      "m2_p05_comb": 1.509,
+      "m2_p16_comb": 1.577,
+      "m2_p84_comb": 1.798,
+      "p_gt_1p40": 0.9974,
+      "p_gt_2p00": 0.00465,
+      "p_gt_2p20": 0.0
+    },
+    "viz_hits": {
+      "I/357/tbooc": 0,
+      "J/MNRAS/518/1057": 0,
+      "J/other/OJAp/7.58": 0
+    },
+    "sesame": "err:The read operation timed out"
+  },
+  "5400670862165771008": {
+    "corr_mc": {
+      "corr_plx_a0": 0.334,
+      "corr_P_a0": 0.095,
+      "corr_P_plx": -0.289,
+      "m2_med": 1.895,
+      "m2_p16_stat": 1.68,
+      "m2_p84_stat": 2.149,
+      "m2_cat_lo_hi": [
+        1.597,
+        2.263
+      ],
+      "m2_p05_comb": 1.549,
+      "m2_p16_comb": 1.673,
+      "m2_p84_comb": 2.154,
+      "p_gt_1p40": 0.9925,
+      "p_gt_2p00": 0.33485,
+      "p_gt_2p20": 0.12325
+    },
+    "viz_hits": {
+      "I/357/tbooc": 0,
+      "J/MNRAS/518/1057": 0,
+      "J/other/OJAp/7.58": 0
+    },
+    "sesame": "err:The read operation timed out"
+  }
+}
