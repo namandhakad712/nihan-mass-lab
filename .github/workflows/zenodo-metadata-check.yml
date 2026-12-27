@@ -4,6 +4,10 @@ name: zenodo-metadata-check
 # hardcodes (version/commits/publication_date). Zenodo derives the version
 # from the GitHub release tag automatically, so this file stays identical
 # across all waves and needs zero manual updates per release.
+#
+# NOTE: fetches the file via the GitHub contents API instead of actions/checkout
+# because this repo's runners hit "couldn't find remote ref <sha>" on SHA-based
+# shallow fetches; the API path is ref-exact and dependency-free.
 
 on:
   push:
@@ -14,13 +18,22 @@ on:
     types: [published]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - name: Validate .zenodo.json is universal and well-formed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.sha }}
         run: |
+          set -euo pipefail
+          curl -sSf -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/.zenodo.json?ref=$REF" \
+            | python3 -c "import sys, json, base64; open('.zenodo.json','w',encoding='utf-8').write(base64.b64decode(json.load(sys.stdin)['content']).decode())"
           python3 - <<'PY'
           import json, sys
           with open('.zenodo.json', encoding='utf-8') as f:
