@@ -21,18 +21,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WAVE2_DIR = ROOT / "findings_wave2"
+WAVE3_DIR = ROOT / "findings_wave3"
 
 BUNDLES = {
-    "pr3": "gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations",
-    "pr4": "gaia-dr4-spherex-wave2-super-chandrasekhar-heroes",
+    "pr3": (WAVE2_DIR, "findings_wave2", "gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations"),
+    "pr4": (WAVE2_DIR, "findings_wave2", "gaia-dr4-spherex-wave2-super-chandrasekhar-heroes"),
+    "pr5": (WAVE3_DIR, "findings_wave3", "gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-ephemeris"),
 }
 
 
-def export_bundle(slug: str, dest_root: Path, check_script: Path | None = None) -> Path:
-    src_md = WAVE2_DIR / f"{slug}.md"
-    src_code = WAVE2_DIR / "code" / slug
+def export_bundle(src_dir: Path, src_prefix: str, slug: str, dest_root: Path, check_script: Path | None = None) -> Path:
+    src_md = src_dir / f"{slug}.md"
+    src_code = src_dir / "code" / slug
     if not src_md.exists() or not src_code.is_dir():
-        raise FileNotFoundError(f"Missing Wave 2 bundle source: {src_md} or {src_code}")
+        raise FileNotFoundError(f"Missing bundle source: {src_md} or {src_code}")
 
     dst_findings = dest_root / "findings"
     dst_code = dst_findings / "code" / slug
@@ -42,9 +44,9 @@ def export_bundle(slug: str, dest_root: Path, check_script: Path | None = None) 
     shutil.copytree(src_code, dst_code)
 
     text = src_md.read_text(encoding="utf-8")
-    rewritten = text.replace("findings_wave2/code/", "findings/code/")
-    if "findings_wave2" in rewritten:
-        raise RuntimeError(f"Residual 'findings_wave2' reference remained in {slug}.md")
+    rewritten = text.replace(f"{src_prefix}/code/", "findings/code/")
+    if src_prefix in rewritten:
+        raise RuntimeError(f"Residual '{src_prefix}' reference remained in {slug}.md")
 
     dst_md = dst_findings / f"{slug}.md"
     dst_md.write_text(rewritten, encoding="utf-8")
@@ -74,12 +76,12 @@ def export_bundle(slug: str, dest_root: Path, check_script: Path | None = None) 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Export Wave 2C Skydex PR bundles with findings/code/ paths.")
+    parser = argparse.ArgumentParser(description="Export Wave 2C / Wave 3 Skydex PR bundles with findings/code/ paths.")
     parser.add_argument(
         "--bundle",
-        choices=["pr3", "pr4", "all"],
+        choices=["pr3", "pr4", "pr5", "all"],
         default="all",
-        help="Which Wave 2C PR bundle to export (pr3=Bundle B UV/RVS audit, pr4=Bundle A GOLD Super-Chandra, all=both).",
+        help="Which PR bundle to export (pr3=Wave 2B audit, pr4=Wave 2C GOLD, pr5=Wave 3 completeness+ephemeris, all=all three).",
     )
     parser.add_argument(
         "--dest",
@@ -95,10 +97,11 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    keys = ["pr3", "pr4"] if args.bundle == "all" else [args.bundle]
+    keys = ["pr3", "pr4", "pr5"] if args.bundle == "all" else [args.bundle]
     args.dest.mkdir(parents=True, exist_ok=True)
     for k in keys:
-        export_bundle(BUNDLES[k], args.dest, args.check_script)
+        src_dir, src_prefix, slug = BUNDLES[k]
+        export_bundle(src_dir, src_prefix, slug, args.dest, args.check_script)
 
 
 if __name__ == "__main__":

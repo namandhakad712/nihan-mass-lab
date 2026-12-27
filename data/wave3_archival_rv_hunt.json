@@ -1,0 +1,621 @@
+{
+  "generated_utc": "2026-12-27T16:52:14Z",
+  "radius_arcsec": 5.0,
+  "targets": {
+    "6012744383779376640": {
+      "meta": {
+        "source_id": "6012744383779376640",
+        "wave": "Wave1",
+        "ra_deg": 233.601703,
+        "dec_deg": -36.712937,
+        "g_mag": 13.037,
+        "period_d": 344.918,
+        "m2_msun": 1.225,
+        "k1_pred_kms": 20.5
+      },
+      "archives": {
+        "datalab:desi_dr1.zpix": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:sdss_dr17.specobj": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:desi_dr1.mws": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr3.main_star": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr3.main_spec": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr4.vacxmatchtable": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "eso_phase3_obscore": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "keck_koa_all_spec": {
+          "status": "OK",
+          "n_hits": 0,
+          "tables_checked": [
+            "koa_kcwi",
+            "koa_deimos",
+            "koa_esi",
+            "koa_hires",
+            "koa_nires",
+            "koa_nirspec",
+            "koa_lris"
+          ]
+        },
+        "vizier:LAMOST_DR9_LRS(V/156/dr9lrs)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:LAMOST_DR9_MRS(V/156/dr9mrs)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:LAMOST_DR7_LRS(V/164/dr7)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:APOGEE_DR17(III/284/allstars)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:SDSS_DR16_SPEC(V/154/sdss16)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:GALAH_DR3(J/MNRAS/506/150/catalog)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:GALAH_DR4_VIZ(J/MNRAS/536/1262/table1)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:RAVE_DR6(III/283/rave_dr6)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:ESO_ARCHIVE_VIZ(B/eso/eso_arc)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr4.mainstartable": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:sdss_dr17.apogee2_allstar": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "keck_koa:koa_kpf": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        }
+      },
+      "hits": []
+    },
+    "5923703183421288064": {
+      "meta": {
+        "source_id": "5923703183421288064",
+        "wave": "Wave1",
+        "ra_deg": 256.423029,
+        "dec_deg": -54.241435,
+        "g_mag": 13.839,
+        "period_d": 1441.475,
+        "m2_msun": 1.2247,
+        "k1_pred_kms": 4.04
+      },
+      "archives": {
+        "datalab:desi_dr1.zpix": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:sdss_dr17.specobj": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr3.main_star": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr3.main_spec": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr4.vacxmatchtable": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "eso_phase3_obscore": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "keck_koa_all_spec": {
+          "status": "OK",
+          "n_hits": 0,
+          "tables_checked": [
+            "koa_kcwi",
+            "koa_deimos",
+            "koa_esi",
+            "koa_hires",
+            "koa_nires",
+            "koa_nirspec",
+            "koa_lris"
+          ]
+        },
+        "vizier:LAMOST_DR9_LRS(V/156/dr9lrs)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:LAMOST_DR9_MRS(V/156/dr9mrs)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:LAMOST_DR7_LRS(V/164/dr7)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:APOGEE_DR17(III/284/allstars)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:SDSS_DR16_SPEC(V/154/sdss16)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:GALAH_DR3(J/MNRAS/506/150/catalog)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:GALAH_DR4_VIZ(J/MNRAS/536/1262/table1)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:RAVE_DR6(III/283/rave_dr6)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:ESO_ARCHIVE_VIZ(B/eso/eso_arc)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr4.mainstartable": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:desi_dr1.mws": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:sdss_dr17.apogee2_allstar": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "keck_koa:koa_kpf": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        }
+      },
+      "hits": []
+    },
+    "2244790053399892608": {
+      "meta": {
+        "source_id": "2244790053399892608",
+        "wave": "Wave2C",
+        "ra_deg": 303.36706,
+        "dec_deg": 64.666533,
+        "g_mag": 15.23,
+        "period_d": 67.43005452779272,
+        "m2_msun": 1.9541267153475275,
+        "k1_pred_kms": 35.775410019270026
+      },
+      "archives": {
+        "datalab:desi_dr1.zpix": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:sdss_dr17.specobj": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:desi_dr1.mws": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr3.main_star": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr3.main_spec": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr4.vacxmatchtable": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "eso_phase3_obscore": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "keck_koa_all_spec": {
+          "status": "OK",
+          "n_hits": 0,
+          "tables_checked": [
+            "koa_kcwi",
+            "koa_deimos",
+            "koa_esi",
+            "koa_hires",
+            "koa_nires",
+            "koa_nirspec",
+            "koa_lris"
+          ]
+        },
+        "vizier:LAMOST_DR9_LRS(V/156/dr9lrs)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:LAMOST_DR9_MRS(V/156/dr9mrs)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:LAMOST_DR7_LRS(V/164/dr7)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:APOGEE_DR17(III/284/allstars)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:SDSS_DR16_SPEC(V/154/sdss16)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:GALAH_DR3(J/MNRAS/506/150/catalog)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:GALAH_DR4_VIZ(J/MNRAS/536/1262/table1)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:RAVE_DR6(III/283/rave_dr6)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:ESO_ARCHIVE_VIZ(B/eso/eso_arc)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr4.mainstartable": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:sdss_dr17.apogee2_allstar": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "keck_koa:koa_kpf": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        }
+      },
+      "hits": []
+    },
+    "5400670862165771008": {
+      "meta": {
+        "source_id": "5400670862165771008",
+        "wave": "Wave2C",
+        "ra_deg": 166.824955,
+        "dec_deg": -36.114552,
+        "g_mag": 16.314,
+        "period_d": 423.13073371276903,
+        "m2_msun": 1.7968789902651991,
+        "k1_pred_kms": 24.909956169664177
+      },
+      "archives": {
+        "datalab:desi_dr1.zpix": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:sdss_dr17.specobj": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:desi_dr1.mws": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr3.main_star": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr3.main_spec": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr4.vacxmatchtable": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "eso_phase3_obscore": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "keck_koa_all_spec": {
+          "status": "OK",
+          "n_hits": 0,
+          "tables_checked": [
+            "koa_kcwi",
+            "koa_deimos",
+            "koa_esi",
+            "koa_hires",
+            "koa_nires",
+            "koa_nirspec",
+            "koa_lris"
+          ]
+        },
+        "vizier:LAMOST_DR9_LRS(V/156/dr9lrs)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:LAMOST_DR9_MRS(V/156/dr9mrs)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:LAMOST_DR7_LRS(V/164/dr7)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:APOGEE_DR17(III/284/allstars)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:SDSS_DR16_SPEC(V/154/sdss16)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:GALAH_DR3(J/MNRAS/506/150/catalog)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:GALAH_DR4_VIZ(J/MNRAS/536/1262/table1)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:RAVE_DR6(III/283/rave_dr6)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:ESO_ARCHIVE_VIZ(B/eso/eso_arc)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr4.mainstartable": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:sdss_dr17.apogee2_allstar": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "keck_koa:koa_kpf": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        }
+      },
+      "hits": []
+    },
+    "5382685703794320768": {
+      "meta": {
+        "source_id": "5382685703794320768",
+        "wave": "Wave2C",
+        "ra_deg": 172.740296,
+        "dec_deg": -42.068577,
+        "g_mag": 16.157,
+        "period_d": 313.93416371580213,
+        "m2_msun": 1.7399961100366825,
+        "k1_pred_kms": 34.0716216198611
+      },
+      "archives": {
+        "datalab:desi_dr1.zpix": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:sdss_dr17.specobj": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr3.main_star": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr3.main_spec": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr4.vacxmatchtable": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "eso_phase3_obscore": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "keck_koa_all_spec": {
+          "status": "OK",
+          "n_hits": 0,
+          "tables_checked": [
+            "koa_kcwi",
+            "koa_deimos",
+            "koa_esi",
+            "koa_hires",
+            "koa_nires",
+            "koa_nirspec",
+            "koa_lris"
+          ]
+        },
+        "vizier:LAMOST_DR9_LRS(V/156/dr9lrs)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:LAMOST_DR9_MRS(V/156/dr9mrs)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:LAMOST_DR7_LRS(V/164/dr7)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:APOGEE_DR17(III/284/allstars)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:SDSS_DR16_SPEC(V/154/sdss16)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:GALAH_DR3(J/MNRAS/506/150/catalog)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:GALAH_DR4_VIZ(J/MNRAS/536/1262/table1)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:RAVE_DR6(III/283/rave_dr6)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "vizier:ESO_ARCHIVE_VIZ(B/eso/eso_arc)": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datacentral:galah_dr4.mainstartable": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:desi_dr1.mws": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "datalab:sdss_dr17.apogee2_allstar": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        },
+        "keck_koa:koa_kpf": {
+          "status": "OK",
+          "n_hits": 0,
+          "error": ""
+        }
+      },
+      "hits": []
+    }
+  }
+}

@@ -1208,12 +1208,137 @@
     </div>
   </section>
 
+  <!-- SECTION 6: WAVE 3 COMPLETE-SKY AUDIT (487/487) & 2027 FOLLOW-UP EPHEMERIS -->
+  <section id="wave3-ephemeris" class="band">
+    <div class="container">
+      <div class="sec-kicker">Section 06 · Release v3.0-complete-sky · 100% Gaia DR4 Main-Sequence Sky Audit &amp; 2027 Follow-Up</div>
+      <h2 class="sec-title">2027 Follow-Up Ephemeris &amp; Complete-Sky Audit (487 / 487 Screened)</h2>
+      <p class="sec-lead">
+        Exhaustive screening of <span class="mono">100%</span> (<span class="mono">487 / 487</span>) of the clean Gaia DR4 main-sequence dark-companion sky (<span class="mono">24,876 → 5,839 → 2,917 → 530 → 487</span>; <span class="mono">427</span> unscanned targets harvested in Wave 3) yields <span class="mono">0</span> new 7-gate GOLD discoveries above <span class="mono">1.40 Msun</span>, establishes an <span class="mono">M1 ≤ 1.15 Msun</span> SPHEREx IR photometric ceiling (<span class="mono">4 / 4</span> early-F stars unconstrained), confirms <span class="mono">0 / 20</span> archival spectra within <span class="mono">5"</span>, and delivers exact 2027 multi-observatory RV ephemerides.
+      </p>
+
+      <div class="panel gsap-reveal" style="margin-bottom:1.5rem;">
+        <div class="mono" style="font-size:0.78rem;color:var(--cyan);margin-bottom:0.7rem;font-weight:600;">
+          2027 CANONICAL FOLLOW-UP EPHEMERIS TABLE (PROPAGATED FROM 2,800 GAIA DR4 EPOCH-MCMC DRAWS)
+        </div>
+        <div class="table-scroll">
+          <table class="ledger-tbl">
+            <thead>
+              <tr>
+                <th>Gaia DR4 source_id</th>
+                <th>Discovery Tier</th>
+                <th>G (mag)</th>
+                <th>M1 / M2 (Msun)</th>
+                <th>P (d)</th>
+                <th>K1 (km/s)</th>
+                <th>2027 Swing (km/s)</th>
+                <th>Prime 2027 Quadratures (UTC) &amp; Observing Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">2244790053399892608</td>
+                <td><span class="t-badge badge-new">WAVE 2C GOLD #1</span></td>
+                <td class="mono">15.230</td>
+                <td class="mono">0.922 / 1.954</td>
+                <td class="mono">67.427</td>
+                <td class="mono">35.53 ± 5.32</td>
+                <td class="mono" style="color:var(--emerald);font-weight:600;">65.17</td>
+                <td>9 dark-time quadratures Mar–Dec (Q+ 2027-05-24, Q- 2027-06-27, Q+ 2027-07-31, Q- 2027-09-03; DOT/HCT/Palomar/Keck); pair ~1.4 d apart for 2.795 d TESS check</td>
+              </tr>
+              <tr>
+                <td class="mono">5400670862165771008</td>
+                <td><span class="t-badge badge-new">WAVE 2C GOLD #2</span></td>
+                <td class="mono">16.314</td>
+                <td class="mono">0.759 / 1.797</td>
+                <td class="mono">423.100</td>
+                <td class="mono">24.24 ± 2.54</td>
+                <td class="mono" style="color:var(--emerald);font-weight:600;">45.71</td>
+                <td>Q- 2027-06-17 ± 18.1 d + late Nov/Dec (VLT am=1.02 / Magellan); <strong>orient slit PA=90° E–W</strong> to exclude +3.26 mag star 5.05" N</td>
+              </tr>
+              <tr>
+                <td class="mono">5923703183421288064</td>
+                <td><span class="t-badge badge-new">WAVE 1 GOLD</span></td>
+                <td class="mono">13.839</td>
+                <td class="mono">0.807 / 1.225</td>
+                <td class="mono">1435.72</td>
+                <td class="mono">4.03 ± 0.40</td>
+                <td class="mono">4.52</td>
+                <td>Smooth ~3.0 km/s monotonic acceleration Feb–Sep 2027 (ESO VLT ESPRESSO/UVES or Magellan MIKE, am=1.15)</td>
+              </tr>
+              <tr>
+                <td class="mono">6012744383779376640</td>
+                <td><span class="t-badge badge-rec">WAVE 1 (STAHL 2026)</span></td>
+                <td class="mono">13.037</td>
+                <td class="mono">0.634 / 1.225</td>
+                <td class="mono">344.893</td>
+                <td class="mono">20.63 ± 0.21</td>
+                <td class="mono">41.22</td>
+                <td>Q- 2027-04-05 ± 2.1 d observable from ESO VLT (am=1.02) and Keck 10m (am=1.82); independently identified by Stahl (2026, Zenodo 24910217)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel gsap-reveal">
+        <div class="mono" style="font-size:0.78rem;color:var(--amber);margin-bottom:0.7rem;font-weight:600;">
+          WAVE 3 SILVER WATCHLIST FORENSICS (25% LOTO GATE STRICTLY LOCKED · 0 NEW WAVE 3 GOLD)
+        </div>
+        <div class="table-scroll">
+          <table class="ledger-tbl">
+            <thead>
+              <tr>
+                <th>Gaia DR4 source_id</th>
+                <th>G (mag)</th>
+                <th>M1 / M2 (Msun)</th>
+                <th>M2,p05,iso</th>
+                <th>P (d)</th>
+                <th>σ_jit (mas)</th>
+                <th>ΔBIC_IR</th>
+                <th>LOTO ΔM2</th>
+                <th>15 Controls</th>
+                <th>Forensic Diagnosis &amp; 36" Cutout</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">5486406346493956096</td>
+                <td class="mono">16.573</td>
+                <td class="mono">0.708 / 2.015</td>
+                <td class="mono">1.443</td>
+                <td class="mono">79.86</td>
+                <td class="mono">0.0672</td>
+                <td class="mono">+2285.5</td>
+                <td class="mono" style="color:var(--amber);">27.72%</td>
+                <td class="mono" style="color:var(--emerald);">10.94× PASS</td>
+                <td>0 glitch transits (max|z|=2.40σ), DSS2 clean (0 bright neighbors &lt;15"); fold #2 eccentricity/scan leverage</td>
+              </tr>
+              <tr>
+                <td class="mono">441882251351598336</td>
+                <td class="mono">17.772</td>
+                <td class="mono">0.805 / 1.860</td>
+                <td class="mono">1.492</td>
+                <td class="mono">1024.48</td>
+                <td class="mono">0.0184</td>
+                <td class="mono">+1284.3</td>
+                <td class="mono" style="color:var(--amber);">27.44%</td>
+                <td class="mono" style="color:var(--emerald);">19.13× PASS</td>
+                <td>0 glitch transits (max|z|=2.16σ), PS1_i clean circular PSF; fold #4 -8.9% parallax-orbit leverage (Gaia DR5 watchlist)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- REPRODUCIBILITY & PROVENANCE FOOTER -->
   <footer class="obs-footer">
     <div class="footer-grid">
       <div class="footer-box">
         <h4>Deterministic Reproducibility</h4>
-        <p style="margin-bottom:0.6rem;">Re-run both standalone Skydex finding bundles and verify the SHA-256 harness lock locally:</p>
+        <p style="margin-bottom:0.6rem;">Re-run all standalone Skydex finding bundles and verify the SHA-256 harness lock locally:</p>
         <div class="code-box">git clone https://github.com/namandhakad712/nihan-mass-lab.git
 cd nihan-mass-lab
 sha256sum -c harness/harness_lock.sha256
@@ -1221,26 +1346,27 @@ pytest -v
 python3 findings/code/gaia-dr4-spherex-6012744383779376640-compact-binaries/analyze.py
 python3 findings/code/gaia-dr4-spherex-channel0-cl2-falsification-audit/analyze.py
 python3 findings_wave2/code/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes/analyze.py
-python3 findings_wave2/code/gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations/analyze.py</div>
+python3 findings_wave2/code/gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations/analyze.py
+python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-ephemeris/analyze.py</div>
       </div>
 
       <div class="footer-box">
-        <h4>Validated Skydex Finding Bundles</h4>
+        <h4>Validated Skydex Bundles &amp; Publication Kit</h4>
         <ul class="footer-links">
           <li><a href="https://skydex.org/gaia-dr4-spherex-6012744383779376640-compact-binaries" target="_blank" rel="noopener">Published Wave 1 (PR #4298): Two Gaia DR4-Only Compact Binaries (skydex.org) ↗</a></li>
           <li><a href="https://skydex.org/gaia-dr4-spherex-channel0-cl2-falsification-audit" target="_blank" rel="noopener">Published Wave 1 (PR #4299): Channel 0 CL2 Falsification Audit (skydex.org) ↗</a></li>
           <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings_wave2/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes.md" target="_blank" rel="noopener">Wave 2C GOLD (PR #4): Two 7-Gate Epoch-Confirmed Super-Chandrasekhar NS (.md) ↗</a></li>
           <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings_wave2/gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations.md" target="_blank" rel="noopener">Wave 2B Audit (PR #3): 100-Giant UV Audit &amp; Bright RVS Refutations (.md) ↗</a></li>
-          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/data/critic_audit_summary.csv" target="_blank" rel="noopener">Full 262-Target Audit CSV (critic_audit_summary.csv) ↗</a></li>
-          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/data/holdout_comparison.json" target="_blank" rel="noopener">Sealed 40% Holdout Benchmark JSON ↗</a></li>
-          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/tree/main/dashboard" target="_blank" rel="noopener">Standalone HTML Dashboards (dashboard/) ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings_wave3/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-ephemeris.md" target="_blank" rel="noopener">Wave 3 Complete-Sky Audit &amp; 2027 Ephemeris (PR #5, .md) ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/paper/RNAAS_MANUSCRIPT_DRAFT.md" target="_blank" rel="noopener">RNAAS Manuscript Draft (1,500-word AAS Research Note) ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/observing/OBSERVING_PROPOSAL_BRIEF.md" target="_blank" rel="noopener">2027 Spectroscopic Observing Package &amp; Ephemeris CSV ↗</a></li>
         </ul>
       </div>
 
       <div class="footer-box">
         <h4>Provenance &amp; Data Sources</h4>
         <p style="margin-bottom:0.55rem;">
-          Built strictly from real ESA Gaia DR4 epoch astrometry, live Gaia RVS solutions, NASA IRSA SPHEREx DR1 cutouts, 2MASS, AllWISE, GALEX AIS (<span class="mono">II/335/galex_ais</span>), SkyMapper DR4 (<span class="mono">II/379/smssdr4</span>), Pan-STARRS DR1, and eROSITA eRASS1 (<span class="mono">J/A+A/682/A34</span>).
+          Built strictly from real ESA Gaia DR4 epoch astrometry, live Gaia RVS solutions, NASA IRSA SPHEREx DR1 cutouts, 2MASS, AllWISE, GALEX AIS (<span class="mono">II/335/galex_ais</span>), SkyMapper DR4 (<span class="mono">II/379/smssdr4</span>), Pan-STARRS DR1, eROSITA eRASS1 (<span class="mono">J/A+A/682/A34</span>), and 20 public spectroscopic archives.
         </p>
         <div class="mono" style="font-size:0.7rem;color:var(--amber);word-break:break-all;">
           HARNESS SHA-256: 314ea5126216be4a4059f5c09c740644db7914dfdcbc6463cc896df44c771919
@@ -1270,6 +1396,24 @@ python3 findings_wave2/code/gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations/an
     "use strict";
 
     const PROOFS = [
+      {
+        id: "wave3_ephem",
+        file: "assets/proofs/wave3_2027_rv_ephemeris.png",
+        title: "Wave 3 Plate 01 — 2027 Radial-Velocity Ephemerides & Multi-Observatory Windows",
+        desc: "Exact 2027 calendar-year RV curves (Branch A ω and Branch B ω+π) propagated from 2,800 Gaia DR4 epoch-MCMC draws with dark-time airmass < 2.0 windows for ARIES 3.6m DOT, IIA 2m HCT, Keck 10m, and ESO VLT 8.2m."
+      },
+      {
+        id: "wave3_funnel",
+        file: "assets/proofs/wave3_sky_completeness_funnel.png",
+        title: "Wave 3 Plate 02 — Complete-Sky Gaia DR4 Funnel (487 / 487) & Early-F IR Ceiling",
+        desc: "100% sky completeness across all 487 clean Gaia DR4 main-sequence dark-mass binaries (24,876 -> 487; 427 unscanned swept; 0 new GOLD; 2 SILVER watchlist) plus the M1 <= 1.15 Msun SPHEREx DR1 photometric veto ceiling."
+      },
+      {
+        id: "wave3_finders",
+        file: "assets/proofs/wave3_finder_charts_2027.png",
+        title: "Wave 3 Plate 03 — 2' × 2' DSS2-Red Optical Finder Charts & Offset Guide Stars",
+        desc: "Observatory-ready 2'x2' DSS2-Red finder charts (North Up, East Left) with verified Gaia DR4 S1/S2 offset guide stars for 2244790053399892608, 5400670862165771008 (PA=90° E-W slit note), and 5923703183421288064."
+      },
       {
         id: "wave2_proof_05",
         file: "assets/proofs/wave2_proof_05_epoch_astrometry_and_controls.png",
