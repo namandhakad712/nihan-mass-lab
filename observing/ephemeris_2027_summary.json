@@ -1,0 +1,553 @@
+{
+  "2244790053399892608": {
+    "wave": "Wave 2C GOLD #1",
+    "ra_deg": 303.36706,
+    "dec_deg": 64.666533,
+    "phot_g_mean_mag": 15.23,
+    "P_med_d": 67.4271,
+    "P_sig_d": 0.0612,
+    "e_med": 0.2009,
+    "K1_med_kms": 35.53,
+    "K1_sig_kms": 5.32,
+    "m2_med_msun": 1.969,
+    "rhat_max": 1.0202,
+    "tp_phase_diff_vs_nss_d": -0.37,
+    "span_2027_kms": 65.17,
+    "quadratures_2027": [
+      {
+        "quad_type": "Q+",
+        "quad_label": "Q+ (Branch A max / Branch B min)",
+        "mjd_med": 61414.987359587365,
+        "mjd_sigma_d": 3.5781011873841635,
+        "utc_date": "2027-01-09",
+        "rv_branchA_kms_med": 41.76355777259613,
+        "rv_branchA_kms_sig": 6.647120875141685,
+        "rv_branchB_kms_med": -41.76355777259613
+      },
+      {
+        "quad_type": "Q-",
+        "quad_label": "Q- (Branch A min / Branch B max)",
+        "mjd_med": 61448.87782316157,
+        "mjd_sigma_d": 5.041129924371489,
+        "utc_date": "2027-02-12",
+        "rv_branchA_kms_med": -29.032409655305223,
+        "rv_branchA_kms_sig": 4.917670470499095,
+        "rv_branchB_kms_med": 29.032409655305223
+      },
+      {
+        "quad_type": "Q+",
+        "quad_label": "Q+ (Branch A max / Branch B min)",
+        "mjd_med": 61482.41937968996,
+        "mjd_sigma_d": 3.639239246447687,
+        "utc_date": "2027-03-18",
+        "rv_branchA_kms_med": 41.76355777259613,
+        "rv_branchA_kms_sig": 6.647120875141685,
+        "rv_branchB_kms_med": -41.76355777259613
+      },
+      {
+        "quad_type": "Q-",
+        "quad_label": "Q- (Branch A min / Branch B max)",
+        "mjd_med": 61516.290392546056,
+        "mjd_sigma_d": 5.081014068848162,
+        "utc_date": "2027-04-21",
+        "rv_branchA_kms_med": -29.032409655305223,
+        "rv_branchA_kms_sig": 4.917670470499095,
+        "rv_branchB_kms_med": 29.032409655305223
+      },
+      {
+        "quad_type": "Q+",
+        "quad_label": "Q+ (Branch A max / Branch B min)",
+        "mjd_med": 61549.84255001441,
+        "mjd_sigma_d": 3.6876883087606984,
+        "utc_date": "2027-05-24",
+        "rv_branchA_kms_med": 41.76355777259613,
+        "rv_branchA_kms_sig": 6.647120875141685,
+        "rv_branchB_kms_med": -41.76355777259613
+      },
+      {
+        "quad_type": "Q-",
+        "quad_label": "Q- (Branch A min / Branch B max)",
+        "mjd_med": 61583.73147568095,
+        "mjd_sigma_d": 5.114943458578637,
+        "utc_date": "2027-06-27",
+        "rv_branchA_kms_med": -29.032409655305223,
+        "rv_branchA_kms_sig": 4.917670470499095,
+        "rv_branchB_kms_med": 29.032409655305223
+      },
+      {
+        "quad_type": "Q+",
+        "quad_label": "Q+ (Branch A max / Branch B min)",
+        "mjd_med": 61617.26099232274,
+        "mjd_sigma_d": 3.73454776532526,
+        "utc_date": "2027-07-31",
+        "rv_branchA_kms_med": 41.76355777259613,
+        "rv_branchA_kms_sig": 6.647120875141685,
+        "rv_branchB_kms_med": -41.76355777259613
+      },
+      {
+        "quad_type": "Q-",
+        "quad_label": "Q- (Branch A min / Branch B max)",
+        "mjd_med": 61651.15446113787,
+        "mjd_sigma_d": 5.148747720864776,
+        "utc_date": "2027-09-03",
+        "rv_branchA_kms_med": -29.032409655305223,
+        "rv_branchA_kms_sig": 4.917670470499095,
+        "rv_branchB_kms_med": 29.032409655305223
+      },
+      {
+        "quad_type": "Q+",
+        "quad_label": "Q+ (Branch A max / Branch B min)",
+        "mjd_med": 61684.687566326174,
+        "mjd_sigma_d": 3.7881014814302034,
+        "utc_date": "2027-10-06",
+        "rv_branchA_kms_med": 41.76355777259613,
+        "rv_branchA_kms_sig": 6.647120875141685,
+        "rv_branchB_kms_med": -41.76355777259613
+      },
+      {
+        "quad_type": "Q-",
+        "quad_label": "Q- (Branch A min / Branch B max)",
+        "mjd_med": 61718.576707632965,
+        "mjd_sigma_d": 5.200976070245815,
+        "utc_date": "2027-11-09",
+        "rv_branchA_kms_med": -29.032409655305223,
+        "rv_branchA_kms_sig": 4.917670470499095,
+        "rv_branchB_kms_med": 29.032409655305223
+      },
+      {
+        "quad_type": "Q+",
+        "quad_label": "Q+ (Branch A max / Branch B min)",
+        "mjd_med": 61752.12005723445,
+        "mjd_sigma_d": 3.833516871152824,
+        "utc_date": "2027-12-13",
+        "rv_branchA_kms_med": 41.76355777259613,
+        "rv_branchA_kms_sig": 6.647120875141685,
+        "rv_branchB_kms_med": -41.76355777259613
+      }
+    ],
+    "visibility": {
+      "ARIES_DOT_3.6m": {
+        "label": "ARIES 3.6m DOT (Devasthal)",
+        "inst": "TANSPEC / ADFOSC / HESP-class",
+        "max_alt_dark_deg": 54.61391384810396,
+        "best_airmass_dark": 1.23,
+        "peak_hours_per_night": 8.0,
+        "peak_date_utc": "2027-08-06",
+        "windows_2027": [
+          "2027-03-09 to 2027-12-14"
+        ],
+        "observable": true
+      },
+      "IIA_HCT_2m": {
+        "label": "IIA 2m HCT (Hanle)",
+        "inst": "HESP (R~30,000) / HFOSC",
+        "max_alt_dark_deg": 58.02674357115621,
+        "best_airmass_dark": 1.18,
+        "peak_hours_per_night": 8.0,
+        "peak_date_utc": "2027-08-16",
+        "windows_2027": [
+          "2027-03-04 to 2027-12-24"
+        ],
+        "observable": true
+      },
+      "Palomar_5m": {
+        "label": "Palomar 5m Hale",
+        "inst": "DBSP / Chimera",
+        "max_alt_dark_deg": 58.608955557831656,
+        "best_airmass_dark": 1.17,
+        "peak_hours_per_night": 8.0,
+        "peak_date_utc": "2027-08-21",
+        "windows_2027": [
+          "2027-02-22 to 2027-12-29"
+        ],
+        "observable": true
+      },
+      "Keck_10m": {
+        "label": "Keck 10m (Maunakea)",
+        "inst": "ESI (R~8,000) / HIRES",
+        "max_alt_dark_deg": 45.07772953570446,
+        "best_airmass_dark": 1.41,
+        "peak_hours_per_night": 8.0,
+        "peak_date_utc": "2027-07-17",
+        "windows_2027": [
+          "2027-04-08 to 2027-11-29"
+        ],
+        "observable": true
+      },
+      "VLT_8.2m": {
+        "label": "ESO VLT 8.2m (Paranal)",
+        "inst": "UVES / X-Shooter / ESPRESSO",
+        "max_alt_dark_deg": 0.6276490233406053,
+        "best_airmass_dark": null,
+        "peak_hours_per_night": 0.0,
+        "peak_date_utc": "NONE",
+        "windows_2027": [
+          "Unobservable (alt < 30 deg / airmass > 2.0)"
+        ],
+        "observable": false
+      }
+    },
+    "guide_stars": [
+      {
+        "source_id": 2244790053399892608,
+        "ra": 303.3670598838777,
+        "dec": 64.6665334233312,
+        "phot_g_mean_mag": 15.229904,
+        "sep_arcsec": 0.001534453759714505
+      },
+      {
+        "source_id": 2244791530868642688,
+        "ra": 303.3844886411897,
+        "dec": 64.67097362199635,
+        "phot_g_mean_mag": 16.42399,
+        "sep_arcsec": 31.244156687307655
+      }
+    ]
+  },
+  "5400670862165771008": {
+    "wave": "Wave 2C GOLD #2",
+    "ra_deg": 166.824955,
+    "dec_deg": -36.114552,
+    "phot_g_mean_mag": 16.314,
+    "P_med_d": 423.1001,
+    "P_sig_d": 1.6624,
+    "e_med": 0.3212,
+    "K1_med_kms": 24.24,
+    "K1_sig_kms": 2.54,
+    "m2_med_msun": 1.909,
+    "rhat_max": 1.01,
+    "tp_phase_diff_vs_nss_d": 3.44,
+    "span_2027_kms": 45.71,
+    "quadratures_2027": [
+      {
+        "quad_type": "Q-",
+        "quad_label": "Q- (Branch A min / Branch B max)",
+        "mjd_med": 61573.53466644615,
+        "mjd_sigma_d": 18.101168151104503,
+        "utc_date": "2027-06-17",
+        "rv_branchA_kms_med": -19.330765360620532,
+        "rv_branchA_kms_sig": 2.5119849742071754,
+        "rv_branchB_kms_med": 19.330765360620532
+      },
+      {
+        "quad_type": "Q+",
+        "quad_label": "Q+ (Branch A max / Branch B min)",
+        "mjd_med": 61719.91812004034,
+        "mjd_sigma_d": 18.49419948097784,
+        "utc_date": "2027-11-10",
+        "rv_branchA_kms_med": 28.95137152180549,
+        "rv_branchA_kms_sig": 3.844732632724158,
+        "rv_branchB_kms_med": -28.95137152180549
+      }
+    ],
+    "visibility": {
+      "ARIES_DOT_3.6m": {
+        "label": "ARIES 3.6m DOT (Devasthal)",
+        "inst": "TANSPEC / ADFOSC / HESP-class",
+        "max_alt_dark_deg": 24.376573918950395,
+        "best_airmass_dark": 2.42,
+        "peak_hours_per_night": 0.0,
+        "peak_date_utc": "NONE",
+        "windows_2027": [
+          "Unobservable (alt < 30 deg / airmass > 2.0)"
+        ],
+        "observable": false
+      },
+      "IIA_HCT_2m": {
+        "label": "IIA 2m HCT (Hanle)",
+        "inst": "HESP (R~30,000) / HFOSC",
+        "max_alt_dark_deg": 20.961434377585302,
+        "best_airmass_dark": 2.8,
+        "peak_hours_per_night": 0.0,
+        "peak_date_utc": "NONE",
+        "windows_2027": [
+          "Unobservable (alt < 30 deg / airmass > 2.0)"
+        ],
+        "observable": false
+      },
+      "Palomar_5m": {
+        "label": "Palomar 5m Hale",
+        "inst": "DBSP / Chimera",
+        "max_alt_dark_deg": 20.378673878582823,
+        "best_airmass_dark": 2.87,
+        "peak_hours_per_night": 0.0,
+        "peak_date_utc": "NONE",
+        "windows_2027": [
+          "Unobservable (alt < 30 deg / airmass > 2.0)"
+        ],
+        "observable": false
+      },
+      "Keck_10m": {
+        "label": "Keck 10m (Maunakea)",
+        "inst": "ESI (R~8,000) / HIRES",
+        "max_alt_dark_deg": 33.91346876002982,
+        "best_airmass_dark": 1.8,
+        "peak_hours_per_night": 3.0,
+        "peak_date_utc": "2027-01-08",
+        "windows_2027": [
+          "2027-01-03 to 2027-05-13",
+          "2027-12-19 to 2027-12-29"
+        ],
+        "observable": true
+      },
+      "VLT_8.2m": {
+        "label": "ESO VLT 8.2m (Paranal)",
+        "inst": "UVES / X-Shooter / ESPRESSO",
+        "max_alt_dark_deg": 78.36704494274944,
+        "best_airmass_dark": 1.02,
+        "peak_hours_per_night": 9.0,
+        "peak_date_utc": "2027-03-04",
+        "windows_2027": [
+          "2027-01-03 to 2027-07-12",
+          "2027-11-24 to 2027-12-29"
+        ],
+        "observable": true
+      }
+    },
+    "guide_stars": [
+      {
+        "source_id": 5400670896525507968,
+        "ra": 166.81593559063165,
+        "dec": -36.123051535898796,
+        "phot_g_mean_mag": 14.204305,
+        "sep_arcsec": 40.30162304840895
+      },
+      {
+        "source_id": 5400671033964463104,
+        "ra": 166.82660257102356,
+        "dec": -36.10060947814211,
+        "phot_g_mean_mag": 15.046328,
+        "sep_arcsec": 50.42130265954384
+      },
+      {
+        "source_id": 5400670862165769728,
+        "ra": 166.8274304333812,
+        "dec": -36.12777874851008,
+        "phot_g_mean_mag": 15.894979,
+        "sep_arcsec": 48.15734695381569
+      },
+      {
+        "source_id": 5400670862165771008,
+        "ra": 166.82495545732937,
+        "dec": -36.11455195970529,
+        "phot_g_mean_mag": 16.313803,
+        "sep_arcsec": 0.0013379039234436365
+      }
+    ]
+  },
+  "5923703183421288064": {
+    "wave": "Wave 1 GOLD",
+    "ra_deg": 256.423029,
+    "dec_deg": -54.241435,
+    "phot_g_mean_mag": 13.839,
+    "P_med_d": 1435.7159,
+    "P_sig_d": 4.5585,
+    "e_med": 0.0192,
+    "K1_med_kms": 4.0,
+    "K1_sig_kms": 0.39,
+    "m2_med_msun": 1.129,
+    "rhat_max": 1.0744,
+    "tp_phase_diff_vs_nss_d": -29.45,
+    "span_2027_kms": 4.48,
+    "quadratures_2027": [],
+    "visibility": {
+      "ARIES_DOT_3.6m": {
+        "label": "ARIES 3.6m DOT (Devasthal)",
+        "inst": "TANSPEC / ADFOSC / HESP-class",
+        "max_alt_dark_deg": 6.362720033366261,
+        "best_airmass_dark": 9.02,
+        "peak_hours_per_night": 0.0,
+        "peak_date_utc": "NONE",
+        "windows_2027": [
+          "Unobservable (alt < 30 deg / airmass > 2.0)"
+        ],
+        "observable": false
+      },
+      "IIA_HCT_2m": {
+        "label": "IIA 2m HCT (Hanle)",
+        "inst": "HESP (R~30,000) / HFOSC",
+        "max_alt_dark_deg": 2.9411708478038245,
+        "best_airmass_dark": null,
+        "peak_hours_per_night": 0.0,
+        "peak_date_utc": "NONE",
+        "windows_2027": [
+          "Unobservable (alt < 30 deg / airmass > 2.0)"
+        ],
+        "observable": false
+      },
+      "Palomar_5m": {
+        "label": "Palomar 5m Hale",
+        "inst": "DBSP / Chimera",
+        "max_alt_dark_deg": 2.3672212402602164,
+        "best_airmass_dark": null,
+        "peak_hours_per_night": 0.0,
+        "peak_date_utc": "NONE",
+        "windows_2027": [
+          "Unobservable (alt < 30 deg / airmass > 2.0)"
+        ],
+        "observable": false
+      },
+      "Keck_10m": {
+        "label": "Keck 10m (Maunakea)",
+        "inst": "ESI (R~8,000) / HIRES",
+        "max_alt_dark_deg": 15.895539440230037,
+        "best_airmass_dark": 3.65,
+        "peak_hours_per_night": 0.0,
+        "peak_date_utc": "NONE",
+        "windows_2027": [
+          "Unobservable (alt < 30 deg / airmass > 2.0)"
+        ],
+        "observable": false
+      },
+      "VLT_8.2m": {
+        "label": "ESO VLT 8.2m (Paranal)",
+        "inst": "UVES / X-Shooter / ESPRESSO",
+        "max_alt_dark_deg": 60.34742272913196,
+        "best_airmass_dark": 1.15,
+        "peak_hours_per_night": 10.0,
+        "peak_date_utc": "2027-06-07",
+        "windows_2027": [
+          "2027-02-07 to 2027-10-05"
+        ],
+        "observable": true
+      }
+    },
+    "guide_stars": [
+      {
+        "source_id": 5923703183421288064,
+        "ra": 256.42302864273597,
+        "dec": -54.24143535522294,
+        "phot_g_mean_mag": 13.838836,
+        "sep_arcsec": 0.001483314545504918
+      },
+      {
+        "source_id": 5923703149061547776,
+        "ra": 256.4179095287862,
+        "dec": -54.25177870412843,
+        "phot_g_mean_mag": 14.067016,
+        "sep_arcsec": 38.76316830938828
+      },
+      {
+        "source_id": 5923703179086494976,
+        "ra": 256.41791462633415,
+        "dec": -54.234070144228745,
+        "phot_g_mean_mag": 15.226129,
+        "sep_arcsec": 28.61376657559197
+      },
+      {
+        "source_id": 5923703217781247360,
+        "ra": 256.40708587852413,
+        "dec": -54.24285122512136,
+        "phot_g_mean_mag": 15.684593,
+        "sep_arcsec": 33.924831896530094
+      },
+      {
+        "source_id": 5923703247805974912,
+        "ra": 256.40684168363174,
+        "dec": -54.23136276471603,
+        "phot_g_mean_mag": 16.005964,
+        "sep_arcsec": 49.74673449941897
+      }
+    ]
+  },
+  "6012744383779376640": {
+    "wave": "Wave 1 (Stahl 2026 indep.)",
+    "ra_deg": 233.601703,
+    "dec_deg": -36.712937,
+    "phot_g_mean_mag": 13.037,
+    "P_med_d": 344.8933,
+    "P_sig_d": 0.119,
+    "e_med": 0.4076,
+    "K1_med_kms": 20.52,
+    "K1_sig_kms": 0.21,
+    "m2_med_msun": 1.537,
+    "rhat_max": 1.0033,
+    "tp_phase_diff_vs_nss_d": -0.0,
+    "span_2027_kms": 41.0,
+    "quadratures_2027": [
+      {
+        "quad_type": "Q-",
+        "quad_label": "Q- (Branch A min / Branch B max)",
+        "mjd_med": 61500.9973938696,
+        "mjd_sigma_d": 2.138893113955419,
+        "utc_date": "2027-04-05",
+        "rv_branchA_kms_med": -13.861815909568127,
+        "rv_branchA_kms_sig": 0.16052068869175162,
+        "rv_branchB_kms_med": 13.861815909568127
+      },
+      {
+        "quad_type": "Q+",
+        "quad_label": "Q+ (Branch A max / Branch B min)",
+        "mjd_med": 61730.10087297701,
+        "mjd_sigma_d": 1.478347432839655,
+        "utc_date": "2027-11-21",
+        "rv_branchA_kms_med": 27.17739277758182,
+        "rv_branchA_kms_sig": 0.31547987468756133,
+        "rv_branchB_kms_med": -27.17739277758182
+      }
+    ],
+    "visibility": {
+      "ARIES_DOT_3.6m": {
+        "label": "ARIES 3.6m DOT (Devasthal)",
+        "inst": "TANSPEC / ADFOSC / HESP-class",
+        "max_alt_dark_deg": 23.834402801932765,
+        "best_airmass_dark": 2.47,
+        "peak_hours_per_night": 0.0,
+        "peak_date_utc": "NONE",
+        "windows_2027": [
+          "Unobservable (alt < 30 deg / airmass > 2.0)"
+        ],
+        "observable": false
+      },
+      "IIA_HCT_2m": {
+        "label": "IIA 2m HCT (Hanle)",
+        "inst": "HESP (R~30,000) / HFOSC",
+        "max_alt_dark_deg": 20.417265267645828,
+        "best_airmass_dark": 2.87,
+        "peak_hours_per_night": 0.0,
+        "peak_date_utc": "NONE",
+        "windows_2027": [
+          "Unobservable (alt < 30 deg / airmass > 2.0)"
+        ],
+        "observable": false
+      },
+      "Palomar_5m": {
+        "label": "Palomar 5m Hale",
+        "inst": "DBSP / Chimera",
+        "max_alt_dark_deg": 19.83780805237522,
+        "best_airmass_dark": 2.95,
+        "peak_hours_per_night": 0.0,
+        "peak_date_utc": "NONE",
+        "windows_2027": [
+          "Unobservable (alt < 30 deg / airmass > 2.0)"
+        ],
+        "observable": false
+      },
+      "Keck_10m": {
+        "label": "Keck 10m (Maunakea)",
+        "inst": "ESI (R~8,000) / HIRES",
+        "max_alt_dark_deg": 33.36992520427378,
+        "best_airmass_dark": 1.82,
+        "peak_hours_per_night": 3.0,
+        "peak_date_utc": "2027-03-24",
+        "windows_2027": [
+          "2027-02-22 to 2027-07-17"
+        ],
+        "observable": true
+      },
+      "VLT_8.2m": {
+        "label": "ESO VLT 8.2m (Paranal)",
+        "inst": "UVES / X-Shooter / ESPRESSO",
+        "max_alt_dark_deg": 77.8209493518745,
+        "best_airmass_dark": 1.02,
+        "peak_hours_per_night": 9.5,
+        "peak_date_utc": "2027-05-13",
+        "windows_2027": [
+          "2027-01-23 to 2027-09-20"
+        ],
+        "observable": true
+      }
+    },
+    "guide_stars": []
+  }
+}
