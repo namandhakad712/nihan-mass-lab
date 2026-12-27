@@ -1,0 +1,52 @@
+name: zenodo-metadata-check
+
+# Universal metadata guard: .zenodo.json must never contain wave-specific
+# hardcodes (version/commits/publication_date). Zenodo derives the version
+# from the GitHub release tag automatically, so this file stays identical
+# across all waves and needs zero manual updates per release.
+#
+# NOTE: fetches the file via the GitHub contents API instead of actions/checkout
+# because this repo's runners hit "couldn't find remote ref <sha>" on SHA-based
+# shallow fetches; the API path is ref-exact and dependency-free.
+
+on:
+  push:
+    paths: ['.zenodo.json']
+  pull_request:
+    paths: ['.zenodo.json']
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate .zenodo.json is universal and well-formed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          curl -sSf -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/.zenodo.json?ref=$REF" \
+            | python3 -c "import sys, json, base64; open('.zenodo.json','w',encoding='utf-8').write(base64.b64decode(json.load(sys.stdin)['content']).decode())"
+          python3 - <<'PY'
+          import json, sys
+          with open('.zenodo.json', encoding='utf-8') as f:
+              meta = json.load(f)
+          required = ['title', 'description', 'creators', 'upload_type']
+          missing = [k for k in required if not meta.get(k)]
+          if missing:
+              sys.exit(f'FAIL: .zenodo.json missing required fields: {missing}')
+          banned = [k for k in ('version', 'commits', 'publication_date') if k in meta]
+          if banned:
+              sys.exit(f'FAIL: wave-specific hardcodes present in .zenodo.json: {banned}. '
+                       'Zenodo derives version from the release tag; keep this file universal.')
+          assert isinstance(meta['creators'], list) and meta['creators'], 'creators must be a non-empty list'
+          assert meta['upload_type'] in ('software', 'publication', 'poster', 'dataset', 'other'), 'bad upload_type'
+          print('OK: .zenodo.json is universal, well-formed, and release-agnostic.')
+          PY
