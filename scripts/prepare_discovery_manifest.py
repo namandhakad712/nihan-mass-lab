@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Dict, List
@@ -14,7 +15,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from nihan_mass_lab.gaia_client import tap_query
 
-OUT_DIR = Path("/home/sandbox/workspace/scratch/phase2")
+OUT_DIR = Path(os.environ.get("NIHAN_PHASE2_DIR", REPO_ROOT / "cache" / "phase2"))
 OUT_MANIFEST = OUT_DIR / "discovery_manifest.json"
 
 MAX_SOURCE_ID = 6917529027641081856  # 2^62 * 1.5 ~ max Gaia DR4 HEALPix*2^35 source_id
@@ -52,7 +53,8 @@ def main():
         ch0 = tap_query("SELECT * FROM gaiadr4.bh_two_body_orbit WHERE confidence_level = 2", timeout=35, max_retries=4)
     except Exception as exc:
         print(f"WARN live Channel 0 failed ({exc}); using cached DR4 bh_two_body_orbit_dr4.parquet")
-        bh_all = pd.read_parquet("/home/sandbox/workspace/.scratch/ab87fdc7-c7cd-4652-bf5c-e67bca83d1ec/bh_two_body_orbit_dr4.parquet")
+        bh_cache = Path(os.environ.get("NIHAN_CACHE_DIR", REPO_ROOT / "cache")) / "bh_two_body_orbit_dr4.parquet"
+        bh_all = pd.read_parquet(bh_cache)
         ch0 = bh_all[bh_all["confidence_level"] == 2].copy()
     ch0["channel"] = "channel_0"
     print(f"Channel 0 rows: {len(ch0)}")

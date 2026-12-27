@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import pandas as pd
 
-CACHE_DIR = Path("/home/sandbox/workspace/.scratch/ab87fdc7-c7cd-4652-bf5c-e67bca83d1ec")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+CACHE_DIR = Path(os.environ.get("NIHAN_CACHE_DIR", REPO_ROOT / "cache"))
 OUT_MANIFEST = CACHE_DIR / "benchmark_manifest.json"
 
 

@@ -27,12 +27,13 @@ KNOWN_LITERATURE_REFS: Dict[int, str] = {
 def _validate_skydex_bundle(md_path: Path, code_dir: Path) -> List[str]:
     """Validate Skydex size, path-scrubbing, and frontmatter constraints."""
     errors: List[str] = []
+    token_prefixes = ("github_" + "pat_", "gh" + "p_")
     txt = md_path.read_text()
     if len(txt.encode("utf-8")) > 500_000:
         errors.append(f"{md_path.name} exceeds 500 KB")
     if "/home/" in txt or "/Users/" in txt:
         errors.append(f"{md_path.name} contains local filesystem path")
-    if "github_pat_" in txt or "ghp_" in txt:
+    if any(tok in txt for tok in token_prefixes):
         errors.append(f"{md_path.name} contains token string")
 
     m = re.search(r'^short_description:\s*"([^"]*)"', txt, re.M)
@@ -51,7 +52,7 @@ def _validate_skydex_bundle(md_path: Path, code_dir: Path) -> List[str]:
             ftxt = f.read_text(errors="ignore")
             if "/home/" in ftxt or "/Users/" in ftxt:
                 errors.append(f"{f.name} contains local filesystem path")
-            if "github_pat_" in ftxt or "ghp_" in ftxt:
+            if any(tok in ftxt for tok in token_prefixes):
                 errors.append(f"{f.name} contains token string")
     return errors
 

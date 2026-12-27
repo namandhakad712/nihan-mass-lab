@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import socket
 import sys
 import time
@@ -181,7 +182,7 @@ def main() -> None:
         ctrl_target_bids.append(bid_bh)
 
     ctrl_target_set = set(ctrl_target_bids)
-    cache_path = Path("/home/sandbox/workspace/.scratch/stage_b2_ctrl_cache.json")
+    cache_path = Path(os.environ.get("NIHAN_CACHE_DIR", ROOT / "cache")) / "stage_b2_ctrl_cache.json"
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     ctrl_cache: Dict[str, Any] = json.loads(cache_path.read_text()) if cache_path.exists() else {}
 

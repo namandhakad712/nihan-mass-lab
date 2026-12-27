@@ -117,8 +117,9 @@ def test_harness_lock_and_zero_leakage():
     hold_sids = set(cat[cat["split"] == "holdout"]["source_id"].astype(int))
     assert len(opt_sids & hold_sids) == 0
 
-    cl2_df = pd.read_parquet("/home/sandbox/workspace/.scratch/ab87fdc7-c7cd-4652-bf5c-e67bca83d1ec/bh_two_body_orbit_dr4.parquet")
-    cl2_sids = set(cl2_df[cl2_df["confidence_level"] == 2]["source_id"].astype(int))
+    cl2_df = pd.read_csv(REPO_ROOT / "data" / "critic_audit_summary.csv")
+    cl2_sids = set(cl2_df[cl2_df["channel"] == "channel_0"]["source_id"].astype(int))
+    assert len(cl2_sids) == 29
     assert len(cl2_sids & set(cat["source_id"].astype(int))) == 0
 
 

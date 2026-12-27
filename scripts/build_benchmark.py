@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import sys
 from pathlib import Path
 from typing import Any, Dict, List
@@ -19,10 +20,10 @@ sys.path.insert(0, str(REPO_ROOT))
 from harness.injection_suite import inject_dark_companion_orbit, sample_injection_parameters
 from nihan_mass_lab.ir_veto import LAMBDA_UM, mag_to_mjy
 
-CACHE_DIR = Path("/home/sandbox/workspace/.scratch/ab87fdc7-c7cd-4652-bf5c-e67bca83d1ec")
+CACHE_DIR = Path(os.environ.get("NIHAN_CACHE_DIR", REPO_ROOT / "cache"))
 HARNESS_DIR = REPO_ROOT / "harness"
 MANIFEST_PATH = CACHE_DIR / "benchmark_manifest.json"
-SHARD_BASE = Path("/home/sandbox/workspace/.shards_ad36babb-dd39-4bea-8d14-19b62a3be93b")
+SHARD_BASE = Path(os.environ.get("NIHAN_SHARD_BASE", CACHE_DIR / "shards"))
 
 
 def _pack_csr_epochs(ordered_ids: List[str], epoch_map: Dict[str, Dict[str, Any]]) -> Dict[str, np.ndarray]:

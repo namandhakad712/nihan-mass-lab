@@ -5,7 +5,8 @@ from pathlib import Path
 import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
-OUT_NB = Path("/home/sandbox/workspace/nihan_mass_lab/nihan_mass_lab_cd.ipynb")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+OUT_NB = REPO_ROOT / "nihan_mass_lab_cd.ipynb"
 
 BRIEF_MD = """# Nihan-Mass-Lab: Dormant Black Hole & Neutron Star Discovery Solver
 

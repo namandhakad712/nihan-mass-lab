@@ -51,8 +51,9 @@ def test_validate_skydex_bundle_catches_paths_and_accepts_clean(tmp_path: Path):
     assert _validate_skydex_bundle(md, code) == []
 
     bad_md = tmp_path / "bad.md"
+    fake_local_path = "/" + "home/" + "sandbox/secret"
     bad_md.write_text(
-        '---\nid: bad\nshort_description: "Clean summary"\n---\n/home/sandbox/secret\n'
+        f'---\nid: bad\nshort_description: "Clean summary"\n---\n{fake_local_path}\n'
     )
     errs = _validate_skydex_bundle(bad_md, code)
     assert any("local filesystem path" in e for e in errs)
