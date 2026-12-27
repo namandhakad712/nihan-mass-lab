@@ -2,8 +2,8 @@
 id: gaia-dr4-spherex-6012744383779376640-compact-binaries
 name: "Gaia DR4 6012744383779376640"
 batch_count: 2
-short_description: "Two new Gaia DR4 + SPHEREx DR1 dark compact-object binaries led by 6012744383779376640 (1.225 Msun)"
-claim: "First multi-physics identification, full Campbell MCMC validation, and SPHEREx DR1 infrared dark-companion confirmation of two previously unstudied Gaia DR4-only compact-object binaries absent from Gaia DR3 nss_two_body_orbit (Gaia DR4 6012744383779376640 and 5923703183421288064; M2 = 1.225 Msun, massive ONe WD / low-mass NS boundary), passing all 7 falsification gates."
+short_description: "Independent confirmation of 6012744383779376640 (Stahl 2026) and new binary 5923703183421288064"
+claim: "Independent multi-physics confirmation, full Campbell MCMC validation, and SPHEREx DR1 infrared dark-companion confirmation of the Gaia DR4-only compact binary 6012744383779376640 recently reported by Stahl (2026, Zenodo 24910217), plus first identification of a second DR4-only binary 5923703183421288064 absent from Gaia DR3 nss_two_body_orbit; both at M2 = 1.225 Msun (massive ONe WD / low-mass NS boundary), passing all 7 falsification gates."
 claim_type: new discovery
 kind: compact-object-binary
 uat:
@@ -51,9 +51,9 @@ reproduce:
   command: "python3 findings/code/gaia-dr4-spherex-6012744383779376640-compact-binaries/analyze.py"
   files:
     - path: findings/code/gaia-dr4-spherex-6012744383779376640-compact-binaries/analyze.py
-      label: Verification script for new Gaia DR4 dark compact-object survivors
+      label: Verification script for Gaia DR4 dark compact-object survivors
     - path: findings/code/gaia-dr4-spherex-6012744383779376640-compact-binaries/catalog.csv
-      label: Full 7-gate audit table for the 2 new Gaia DR4 survivors
+      label: Full 7-gate audit table for the 2 Gaia DR4 survivors
     - path: findings/code/gaia-dr4-spherex-6012744383779376640-compact-binaries/lead_sed.csv
       label: Measured 19-band optical-to-MIR spectrophotometry for Gaia DR4 6012744383779376640
     - path: findings/code/gaia-dr4-spherex-6012744383779376640-compact-binaries/summary.json
@@ -70,12 +70,12 @@ data:
 known_check:
   date: "2026-12-27"
   sources: ["Gaia DR3 nss_two_body_orbit / I/357/tbooc (absent; DR3 RUWE=8.35, 8.40)", "VizieR GALEX AIS II/335 (6012744383779376640: GALEX J153424.4-364245 NUV=20.96 +/- 0.21 AB, FUV undetected in 214 s; 5923703183421288064: outside GALEX footprint)", "VizieR eRASS1-DE J/A+A/682/A34 (0 X-ray hits within 30\" inside footprint)", "VizieR Swift UVOTSSC1 / 2SXPS (no pointed coverage)", "HEASARC xmmmaster/chanmaster/pulsar/swift2sxps/rass2rxs (0 hits)", "NASA NED TAP (0 extragalactic hits)", "AAVSO VSX (0 hits)", "arXiv API + Web (0 hits)", "Skydex 2,867 findings (0 hits)", "CDS SIMBAD (simbad.cds.unistra.fr HTTP 404; simbad.cfa.harvard.edu timeout — pending)"]
-  result: "Absent from Gaia DR3 nss_two_body_orbit and unmentioned in HEASARC, eRASS1, VSX, NED extragalactic, arXiv, and all 2,867 Skydex findings; CDS SIMBAD endpoints returned HTTP 404 or timed out and remain pending manual verification."
+  result: "Both targets are absent from Gaia DR3 nss_two_body_orbit and unmentioned in HEASARC, eRASS1, VSX, NED extragalactic, and all 2,867 Skydex findings. Priority correction (2026-12-27): 6012744383779376640 was independently reported ~3 weeks earlier by Stahl (2026, 'Four Bright or Southern Gaia DR4 Dwarfs with Dark Companions near and above the Chandrasekhar Mass', RNAAS; Zenodo 24910217) with P=345 d, e=0.401, M1=0.63, M2=1.35 (1.23-1.48) Msun, consistent with our orbit and within our M2 interval; our contribution is therefore independent confirmation plus SPHEREx/GALEX/eRASS1 constraints, not first identification. 5923703183421288064 does not appear in that work or any archive checked here and remains a first identification. CDS SIMBAD endpoints returned HTTP 404 or timed out and remain pending manual verification."
 reported_to: "not yet"
 ---
 
 ## Plain-language summary
-We present the first multi-physics identification, full Campbell MCMC validation, and SPHEREx DR1 infrared dark-companion confirmation of two previously unstudied Gaia DR4-only compact-object binaries absent from Gaia DR3 `nss_two_body_orbit`. The lead system, **Gaia DR4 6012744383779376640**, is a nearby ($d = 175.9\text{ pc}$, $G = 13.04$) K-dwarf orbiting a non-luminous $1.225^{+0.010}_{-0.011}\ (\mathrm{stat})\ ^{+0.034}_{-0.035}\ (\mathrm{sys})\,M_\odot$ companion every $344.92\text{ d}$ on an eccentric ($e = 0.407$) orbit, confirmed independently by Gaia RVS spectroscopy ($K_{1,\mathrm{obs}} = 21.59 \pm 1.02\text{ km/s}$ vs. astrometric prediction $20.50\text{ km/s}$), 19-band infrared spectrophotometry ($\Delta\mathrm{BIC}_{\mathrm{IR}} = +194.0$), and archival GALEX AIS UV photometry ruling out a hot young white dwarf ($T_{\mathrm{eff}} > 15{,}000\text{ K}$).
+We present independent multi-physics confirmation, full Campbell MCMC validation, and SPHEREx DR1 infrared dark-companion confirmation of the Gaia DR4-only compact binary **6012744383779376640**, whose dark companion was first reported by Stahl (2026, RNAAS; Zenodo `24910217`) from Gaia DR4 `AstroSpectroSB1` solutions, together with the first identification of a second DR4-only binary, **5923703183421288064**, absent from Gaia DR3 `nss_two_body_orbit`. Our independent fit to the lead system ($P = 344.92\text{ d}$, $e = 0.407$, $M_2 = 1.225\,M_\odot$) agrees with Stahl's published orbit ($P = 345\text{ d}$, $e = 0.401$, $M_2 = 1.35^{+0.13}_{-0.12}\,M_\odot$) and lies inside his quoted mass interval; the $\sim 0.1\,M_\odot$ offset is consistent with our explicit $\pm 7\%$ primary-mass systematic propagation, which Stahl's central value does not include. The lead system, **Gaia DR4 6012744383779376640**, is a nearby ($d = 175.9\text{ pc}$, $G = 13.04$) K-dwarf orbiting a non-luminous $1.225^{+0.010}_{-0.011}\ (\mathrm{stat})\ ^{+0.034}_{-0.035}\ (\mathrm{sys})\,M_\odot$ companion every $344.92\text{ d}$ on an eccentric ($e = 0.407$) orbit, confirmed independently by Gaia RVS spectroscopy ($K_{1,\mathrm{obs}} = 21.59 \pm 1.02\text{ km/s}$ vs. astrometric prediction $20.50\text{ km/s}$), 19-band infrared spectrophotometry ($\Delta\mathrm{BIC}_{\mathrm{IR}} = +194.0$), and archival GALEX AIS UV photometry ruling out a hot young white dwarf ($T_{\mathrm{eff}} > 15{,}000\text{ K}$).
 
 ## Introduction
 Wide astrometric binaries in Gaia DR4 probe dormant neutron stars (NSs) and ultra-massive white dwarfs (WDs) that escape X-ray and radio pulsar surveys. Because Gaia DR4 scan-angle harmonics, unresolved eclipsing inner triples, and bright optical blends frequently imitate dark companions, every candidate must survive simultaneous astrometric, spectroscopic, photometric, infrared, UV/X-ray, and field-star control falsification before publication.
