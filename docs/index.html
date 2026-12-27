@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nihan-mass-lab — Gaia DR4 × SPHEREx DR1 Dark Compact-Object Observatory</title>
+  <meta name="description" content="Autonomous falsification-first discovery observatory auditing 568 Gaia DR4 astrometric binaries with NASA SPHEREx DR1, GALEX AIS, SkyMapper DR4, and eROSITA eRASS1." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #05070B;
+      --surface: #0D1117;
+      --surface-elev: #111620;
+      --border: #1E2633;
+      --border-hi: #2D384B;
+      --text: #E6EDF3;
+      --muted: #8B949E;
+      --cyan: #38BDF8;
+      --amber: #F59E0B;
+      --emerald: #10B981;
+      --crimson: #F43F5E;
+      --slate: #64748B;
+      --font-head: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Observatory Nav */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(5, 7, 11, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 2px solid var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-head);
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-left: 1px solid var(--border);
+      padding-left: 0.7rem;
+    }
+
+    nav.navlinks {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    nav.navlinks a {
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    nav.navlinks a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .btn-repo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text);
+      border: 1px solid var(--border-hi);
+      background: var(--surface);
+      padding: 0.34rem 0.7rem;
+      border-radius: 4px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-repo:hover {
+      border-color: var(--cyan);
+      background: var(--surface-elev);
+      text-decoration: none;
+    }
+
+    /* Section Containers */
+    section.band {
+      border-bottom: 1px solid var(--border);
+      padding: 3.4rem 1.25rem;
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 0.45rem;
+    }
+
+    .sec-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .sec-lead {
+      color: var(--muted);
+      max-width: 78ch;
+      font-size: 0.94rem;
+      margin-bottom: 1.6rem;
+    }
+
+    /* Section 1: Hero 3D Binary Orbit Lab */
+    section.hero {
+      padding: 1.6rem 1.25rem 2.8rem;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(ellipse at 70% 10%, rgba(56, 189, 248, 0.05), transparent 55%), var(--bg);
+    }
+
+    .hero-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      max-width: 24ch;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .kpi-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.48rem 0.78rem;
+      min-width: 138px;
+    }
+
+    .kpi-pill .k {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .kpi-pill .v {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .kpi-pill .v.emerald { color: var(--emerald); }
+    .kpi-pill .v.cyan { color: var(--cyan); }
+    .kpi-pill .v.amber { color: var(--amber); }
+    .kpi-pill .v.crimson { color: var(--crimson); }
+
+    /* Orbit Target Selector Tabs */
+    .orbit-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    @media (max-width: 980px) {
+      .orbit-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .orbit-tabs { grid-template-columns: 1fr; }
+    }
+
+    .orbit-tab {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.65rem 0.8rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .orbit-tab:hover {
+      border-color: var(--border-hi);
+      background: var(--surface-elev);
+    }
+
+    .orbit-tab.active {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.07);
+    }
+
+    .orbit-tab .t-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.12rem 0.4rem;
+      border-radius: 3px;
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-new { background: rgba(16, 185, 129, 0.16); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-rec { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-cav { background: rgba(245, 158, 11, 0.15); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-ref { background: rgba(244, 63, 94, 0.15); color: var(--crimson); border: 1px solid rgba(244, 63, 94, 0.4); }
+    .badge-unc { background: rgba(100, 116, 139, 0.18); color: #CBD5E1; border: 1px solid rgba(100, 116, 139, 0.4); }
+
+    .orbit-tab .t-id {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .orbit-tab .t-meta {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.12rem;
+    }
+
+    /* Hero 3D Viewport + Telemetry Grid */
+    .orbit-lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1080px) {
+      .orbit-lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .viewport-card {
+      position: relative;
+      background: #06090F;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 445px;
+      width: 100%;
+      cursor: grab;
+    }
+
+    .canvas-wrap:active { cursor: grabbing; }
+
+    .canvas-overlay-top {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 0.75rem;
+      z-index: 4;
+    }
+
+    .hud-chip {
+      background: rgba(5, 7, 11, 0.84);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.42rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text);
+      line-height: 1.45;
+      pointer-events: auto;
+    }
+
+    .legend-inline {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 0.3rem;
+      vertical-align: middle;
+    }
+
+    .scrubber-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0.72rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      background: var(--surface-elev);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.36rem 0.7rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover { border-color: var(--cyan); }
+    .ctrl-btn.active { border-color: var(--emerald); color: var(--emerald); }
+
+    input[type="range"].phase-slider {
+      flex: 1;
+      min-width: 140px;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .live-phase-readout {
+      display: flex;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text);
+      flex-wrap: wrap;
+    }
+
+    /* Telemetry HUD Panel */
+    .telemetry-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .tel-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.7rem;
+    }
+
+    .tel-title {
+      font-family: var(--font-head);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.2rem;
+    }
+
+    .tel-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .tel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .tel-cell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.5rem 0.62rem;
+    }
+
+    .tel-cell.wide { grid-column: 1 / -1; }
+
+    .tel-cell .lbl {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .tel-cell .val {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.12rem;
+    }
+
+    .tel-cell .sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 0.08rem;
+    }
+
+    .tel-note {
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 4px;
+      padding: 0.6rem 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: #FCD34D;
+      line-height: 1.45;
+    }
+
+    /* Section 2: Benchmark + 7-Gate Funnel */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 980px) {
+      .split-2 { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.15rem 1.2rem;
+    }
+
+    .panel-title {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .panel-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .bench-table th, .bench-table td {
+      padding: 0.5rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .bench-table th:first-child, .bench-table td:first-child { text-align: left; }
+    .bench-table th { color: var(--muted); font-weight: 500; font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .bench-table tr.hi td { background: rgba(16, 185, 129, 0.07); color: var(--text); font-weight: 600; }
+
+    .funnel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .funnel-step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.72rem 0.85rem;
+    }
+
+    .funnel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.8rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .funnel-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .funnel-count {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .funnel-bar-bg {
+      height: 7px;
+      background: #141A24;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 0.32rem;
+    }
+
+    .funnel-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .funnel-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Section 3: 3D All-Sky Celestial Sphere */
+    .sky-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .sky-grid { grid-template-columns: 1fr; }
+    }
+
+    .sky-canvas-box {
+      position: relative;
+      background: #06090F;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      min-height: 500px;
+    }
+
+    .focus-btns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .focus-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.48rem 0.6rem;
+      cursor: pointer;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .focus-btn:hover, .focus-btn.active {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .focus-btn .f-sub {
+      display: block;
+      color: var(--muted);
+      font-size: 0.65rem;
+      margin-top: 0.1rem;
+    }
+
+    /* Section 4: Interactive SED + Proof Gallery */
+    .sed-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.15rem;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.78rem;
+    }
+
+    .sed-controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .sed-controls input[type="checkbox"] {
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    .stress-banner {
+      display: none;
+      margin-bottom: 0.75rem;
+      padding: 0.55rem 0.8rem;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--emerald);
+    }
+
+    .stress-banner.show { display: block; }
+
+    .proof-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .proof-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease;
+    }
+
+    .proof-card:hover { border-color: var(--border-hi); }
+
+    .proof-thumb-btn {
+      border: 0;
+      padding: 0;
+      background: #05070B;
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .proof-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .proof-card:hover .proof-thumb-btn img { transform: scale(1.015); }
+
+    .proof-body {
+      padding: 0.85rem 0.95rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .proof-body h3 {
+      font-family: var(--font-head);
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 0.22rem;
+    }
+
+    .proof-body p {
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .proof-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    /* Section 5: 262-Target Filterable Audit Ledger */
+    .ledger-toolbar {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .ledger-input, .ledger-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.46rem 0.7rem;
+      border-radius: 4px;
+    }
+
+    .ledger-input { flex: 1; min-width: 220px; }
+    .ledger-input:focus, .ledger-select:focus { outline: none; border-color: var(--cyan); }
+
+    .table-scroll {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-x: auto;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    table.ledger-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    table.ledger-tbl thead th {
+      position: sticky;
+      top: 0;
+      background: #0A0E14;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.58rem 0.65rem;
+      border-bottom: 1px solid var(--border-hi);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    table.ledger-tbl thead th:hover { color: var(--text); }
+
+    table.ledger-tbl tbody td {
+      padding: 0.48rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    table.ledger-tbl tbody tr:hover td { background: rgba(56, 189, 248, 0.05); }
+
+    .kill-cell {
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer.obs-footer {
+      padding: 2.5rem 1.25rem 3.2rem;
+      background: #04060A;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-grid {
+      max-width: 1420px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .footer-box h4 {
+      font-family: var(--font-head);
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .code-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.65rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.5;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(3, 5, 8, 0.94);
+      display: none;
+      flex-direction: column;
+      padding: 1rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .lb-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 0.9rem 0;
+    }
+
+    .lb-body img {
+      max-width: 96vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .webgl-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 1.5rem;
+      text-align: center;
+      background: #06090F;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title">nihan-mass-lab</span>
+        <span class="brand-sub">GAIA DR4 × SPHEREx DR1 OBSERVATORY</span>
+      </div>
+      <nav class="navlinks" aria-label="Primary sections">
+        <a href="#orbit-lab">3D Orbit Lab</a>
+        <a href="#breakthrough">Holdout &amp; Funnel</a>
+        <a href="#celestial-sphere">568-Star 3D Sky</a>
+        <a href="#proof-explorer">SED &amp; Proof Atlas</a>
+        <a href="#audit-ledger">262-Target Ledger</a>
+        <a class="btn-repo" href="https://github.com/namandhakad712/nihan-mass-lab" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HERO 3D BINARY ORBIT LAB -->
+  <section id="orbit-lab" class="hero">
+    <div class="container">
+      <div class="hero-header">
+        <div>
+          <div class="sec-kicker">Section 01 · Real-Time Campbell MCMC 3D Astrometric Orbit Lab</div>
+          <h1 class="hero-title">Dormant Compact-Object Discovery &amp; Multi-Wavelength Falsification</h1>
+        </div>
+        <div class="hero-meta-strip">
+          <div class="kpi-pill"><span class="k">Sealed 40% Holdout S</span><span class="v emerald">0.9851</span></div>
+          <div class="kpi-pill"><span class="k">Holdout Impostor FPR</span><span class="v emerald">0 / 37 (0.0%)</span></div>
+          <div class="kpi-pill"><span class="k">7-Gate Dark Survivors</span><span class="v cyan">5 (2 New DR4)</span></div>
+          <div class="kpi-pill"><span class="k">CL2 BH Refuted</span><span class="v crimson">26 / 29 (89.7%)</span></div>
+        </div>
+      </div>
+
+      <div id="orbitTabs" class="orbit-tabs" role="tablist" aria-label="Select binary orbit"></div>
+
+      <div class="orbit-lab-grid">
+        <div class="viewport-card">
+          <div id="orbitCanvasWrap" class="canvas-wrap">
+            <div class="canvas-overlay-top">
+              <div class="hud-chip">
+                <div style="color:var(--cyan);font-weight:600;" id="hudOrbitName">Loading Campbell MCMC orbit...</div>
+                <div class="legend-inline" style="margin-top:0.25rem;">
+                  <span><i class="dot" style="background:#FDE68A;"></i>Luminous Primary (M1)</span>
+                  <span><i class="dot" style="background:#10B981;border:1px solid #38BDF8;"></i>Dark Companion (M2)</span>
+                  <span><i class="dot" style="background:#38BDF8;"></i>Gaia Sky-Plane Wobble</span>
+                </div>
+              </div>
+              <div class="hud-chip" style="color:var(--muted);">Drag to orbit · Scroll to zoom</div>
+            </div>
+            <div id="orbitFallback" class="webgl-fallback">
+              <div>WebGL context unavailable on this device.</div>
+              <div>All Campbell MCMC orbital parameters remain live in the telemetry HUD and Proof Atlas below.</div>
+            </div>
+          </div>
+
+          <div class="scrubber-bar">
+            <button id="btnPlayPause" class="ctrl-btn active" type="button">Pause</button>
+            <button id="btnResetCam" class="ctrl-btn" type="button">Reset View</button>
+            <label for="phaseSlider" class="mono" style="font-size:0.73rem;color:var(--muted);">Phase φ</label>
+            <input id="phaseSlider" class="phase-slider" type="range" min="0" max="1" step="0.001" value="0.0" />
+            <div class="live-phase-readout">
+              <span>φ = <strong id="valPhase" style="color:var(--text);">0.000</strong></span>
+              <span>Δv_r(t) = <strong id="valVr" style="color:var(--emerald);">+0.00 km/s</strong></span>
+              <span>Sky Offset ρ = <strong id="valRho" style="color:var(--cyan);">0.00 mas</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="telemetry-panel" aria-label="Selected binary MCMC telemetry">
+          <div class="tel-header">
+            <div id="telBadge"></div>
+            <div id="telTitle" class="tel-title">—</div>
+            <div id="telDesc" class="tel-sub">—</div>
+          </div>
+
+          <div id="telGrid" class="tel-grid"></div>
+
+          <div id="telNote" class="tel-note">Loading multi-wavelength constraints...</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: GSAP SCROLLTRIGGER SCIENTIFIC NARRATIVE -->
+  <section id="breakthrough" class="band">
+    <div class="container">
+      <div class="sec-kicker">Section 02 · Zero-Leakage Generalization &amp; 7-Gate Falsification Architecture</div>
+      <h2 class="sec-title">Physics-First Evolution Outperforms on Sealed Holdout, Then Cuts 568 Targets Down to 5</h2>
+      <p class="sec-lead">
+        All scoring scripts and ground-truth labels remained frozen under SHA-256 lock (<span class="mono">314ea512...1919</span>). After 349 evolutionary evaluations on the 60% optimization split (<span class="mono">N = 97</span>) and deterministic physics repair of the scan-angle prior, <span class="mono">v2_physics_clean</span> achieved <span class="mono">S = 0.9851</span> with <span class="mono">0 / 37</span> impostor false positives on the sealed 40% holdout (<span class="mono">N = 65</span>) at <span class="mono">8.0×</span> lower runtime.
+      </p>
+
+      <div class="split-2">
+        <div class="panel gsap-reveal">
+          <div class="panel-title">Benchmark Generalization (60% Opt vs. Sealed 40% Holdout)</div>
+          <div class="panel-sub">Exact side-by-side metrics from <span class="mono">data/holdout_comparison.json</span> and 349-evaluation search log</div>
+
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Detector Version</th>
+                <th>60% Opt S</th>
+                <th>40% Holdout S</th>
+                <th>Holdout F0.5</th>
+                <th>Recovery</th>
+                <th>Impostor FPR</th>
+                <th>CPU Time</th>
+              </tr>
+            </thead>
+            <tbody id="benchTableBody"></tbody>
+          </table>
+
+          <div id="evoPlot" style="width:100%;height:265px;"></div>
+        </div>
+
+        <div class="panel gsap-reveal">
+          <div class="panel-title">All-Sky 7-Gate Falsification Funnel</div>
+          <div class="panel-sub">Every surviving target must clear Campbell MCMC, live Gaia RVS, epoch photometry, 20-fold LOTO + 200-bootstrap, SPHEREx DR1 + 2MASS + AllWISE SED, 15&quot; blend cone, and 15 matched field-star controls.</div>
+
+          <div id="funnelList" class="funnel-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: INTERACTIVE 3D ALL-SKY CELESTIAL SPHERE -->
+  <section id="celestial-sphere" class="band">
+    <div class="container">
+      <div class="sec-kicker">Section 03 · Real 3D ICRS Celestial Sphere (N = 568 Gaia DR4 Targets)</div>
+      <h2 class="sec-title">All-Sky Distribution of Screened, Refuted &amp; Undefeated Dark Systems</h2>
+      <p class="sec-lead">
+        All 568 scanned Gaia DR4 binaries plotted at their exact J2000 <span class="mono">(RA, Dec)</span> coordinates with the Galactic plane (<span class="mono">b = 0°</span>) overlaid. Click or hover any star to inspect its audit record, or use the quick-focus buttons to slew directly to the Top 6 Finalists.
+      </p>
+
+      <div class="sky-grid">
+        <div id="skyCanvasWrap" class="sky-canvas-box">
+          <div class="canvas-overlay-top">
+            <div class="hud-chip">
+              <div class="legend-inline">
+                <span><i class="dot" style="background:#10B981;"></i>New DR4-Only (2)</span>
+                <span><i class="dot" style="background:#38BDF8;"></i>Blind Recovery (3)</span>
+                <span><i class="dot" style="background:#F59E0B;"></i>RV-Tension Caveat (1)</span>
+                <span><i class="dot" style="background:#64748B;"></i>SED Unconstrained (169)</span>
+                <span><i class="dot" style="background:#F43F5E;"></i>Refuted (87)</span>
+                <span><i class="dot" style="background:#334155;"></i>Screened Out (306)</span>
+              </div>
+            </div>
+            <div class="hud-chip" style="color:var(--muted);">Galactic Plane b = 0° (amber ring)</div>
+          </div>
+          <div id="skyFallback" class="webgl-fallback">
+            <div>3D Celestial Sphere requires WebGL. Use the 262-target audit ledger below to inspect all stars.</div>
+          </div>
+        </div>
+
+        <aside class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.9rem;">
+          <div>
+            <div class="panel-title">Top 6 Finalists — Quick Camera Focus</div>
+            <div class="panel-sub">Slew the 3D celestial camera directly to any finalist</div>
+            <div id="skyFocusBtns" class="focus-btns"></div>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:0.8rem;">
+            <div class="sec-kicker" style="margin-bottom:0.3rem;">Selected Sky Target Telemetry</div>
+            <div id="skyInspector" class="tel-grid"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INTERACTIVE 19-BAND SED + GALEX UV EXPLORER & 5-PLATE PROOF GALLERY -->
+  <section id="proof-explorer" class="band">
+    <div class="container">
+      <div class="sec-kicker">Section 04 · Interactive Multi-Wavelength SED Explorer &amp; Visual Proof Atlas</div>
+      <h2 class="sec-title">Gaia DR4 6012744383779376640 — 19-Band Optical–MIR SED + GALEX AIS UV Constraint</h2>
+      <p class="sec-lead">
+        Toggle competing physical companion models and apply the <span class="mono">+12%</span> SPHEREx-to-2MASS cross-calibration stress test directly on the measured flux densities. Below the interactive plot, inspect all five high-DPI dark-observatory proof plates in full-screen lightbox resolution.
+      </p>
+
+      <div class="panel gsap-reveal">
+        <div class="sed-controls">
+          <label><input type="checkbox" id="chkH0" checked /> Dark Companion H0 (Single K-Dwarf)</label>
+          <label><input type="checkbox" id="chkH1MS" checked /> Rejected 1.225 Msun MS (H1)</label>
+          <label><input type="checkbox" id="chkH1Twin" checked /> Rejected 0.61+0.61 Twin MS</label>
+          <label><input type="checkbox" id="chkWDHot" checked /> Ruled-Out Hot ONe WD (15 kK / 18 kK)</label>
+          <label><input type="checkbox" id="chkWDCool" checked /> Allowed Cool WD (10 kK)</label>
+          <label style="color:var(--amber);font-weight:600;"><input type="checkbox" id="chkSpx12" /> Apply +12% SPHEREx Offset Stress Test</label>
+        </div>
+
+        <div id="stressBanner" class="stress-banner">
+          STRESS TEST ACTIVE (+12% applied to all SPHEREx DR1 fluxes): Luminous 1.225 Msun MS and 0.61+0.61 Msun twin-binary H1 hypotheses remain ruled out at ΔBIC_IR &gt; +150; dark-companion verdict is invariant to the 10–15% SPHEREx-to-2MASS cross-calibration offset.
+        </div>
+
+        <div id="sedPlot" style="width:100%;height:420px;"></div>
+      </div>
+
+      <div style="margin-top:2.2rem;">
+        <div class="sec-kicker">Publication-Grade Visual Proof Plates (100% Real Data · Click to Expand)</div>
+        <div id="proofGallery" class="proof-gallery"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: FILTERABLE 262-TARGET AUDIT LEDGER -->
+  <section id="audit-ledger" class="band">
+    <div class="container">
+      <div class="sec-kicker">Section 05 · Complete Machine-Audited 262-Target Ledger</div>
+      <h2 class="sec-title">Searchable 7-Gate Audit Registry</h2>
+      <p class="sec-lead">
+        Filter all 262 deeply audited Gaia DR4 binaries by source ID, channel, verdict tier, or kill gate. Every numeric column is rendered verbatim from <span class="mono">data/critic_audit_summary.csv</span>.
+      </p>
+
+      <div class="ledger-toolbar">
+        <input id="ledgerSearch" class="ledger-input" type="search" placeholder="Filter by Gaia source_id, tier, RV status, or kill gate..." aria-label="Search audit ledger" />
+        <select id="ledgerChannel" class="ledger-select" aria-label="Filter by channel">
+          <option value="ALL">All Channels</option>
+          <option value="channel_0">Channel 0 (CL2 BH)</option>
+          <option value="channel_a_bh">Channel A (DR4 BH)</option>
+          <option value="channel_b_ns">Channel B (DR4 NS/WD)</option>
+        </select>
+        <select id="ledgerBadge" class="ledger-select" aria-label="Filter by verdict">
+          <option value="ALL">All Verdicts (262)</option>
+          <option value="NEW_DR4_ONLY">New DR4-Only (2)</option>
+          <option value="BLIND_RECOVERY">Blind Recovery (3)</option>
+          <option value="RV_TENSION_CAVEAT">RV-Tension Caveat (1)</option>
+          <option value="SED_UNCONSTRAINED">SED-Unconstrained (169)</option>
+          <option value="REFUTED">Refuted (87)</option>
+        </select>
+        <button id="btnExportCsv" class="ctrl-btn" type="button">Export Filtered CSV</button>
+        <span id="ledgerCount" class="mono" style="font-size:0.76rem;color:var(--muted);">Showing 262 / 262</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="ledger-tbl">
+          <thead>
+            <tr>
+              <th data-sort="source_id">Gaia DR4 source_id</th>
+              <th data-sort="channel">Channel</th>
+              <th data-sort="badge">Disposition</th>
+              <th data-sort="g_mag">G (mag)</th>
+              <th data-sort="period_d">P (d)</th>
+              <th data-sort="ecc">e</th>
+              <th data-sort="m2">M2 (Msun)</th>
+              <th data-sort="delta_bic_ir">ΔBIC_IR</th>
+              <th data-sort="rv_verdict">RV Gate</th>
+              <th data-sort="phot_verdict">Phot Gate</th>
+              <th data-sort="kill_reasons">Kill Gates</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPRODUCIBILITY & PROVENANCE FOOTER -->
+  <footer class="obs-footer">
+    <div class="footer-grid">
+      <div class="footer-box">
+        <h4>Deterministic Reproducibility</h4>
+        <p style="margin-bottom:0.6rem;">Re-run both standalone Skydex finding bundles and verify the SHA-256 harness lock locally:</p>
+        <div class="code-box">git clone https://github.com/namandhakad712/nihan-mass-lab.git
+cd nihan-mass-lab
+sha256sum -c harness/harness_lock.sha256
+pytest -v
+python3 findings/code/gaia-dr4-spherex-6012744383779376640-compact-binaries/analyze.py
+python3 findings/code/gaia-dr4-spherex-channel0-cl2-falsification-audit/analyze.py</div>
+      </div>
+
+      <div class="footer-box">
+        <h4>Validated Skydex Finding Bundles</h4>
+        <ul class="footer-links">
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings/gaia-dr4-spherex-6012744383779376640-compact-binaries.md" target="_blank" rel="noopener">Bundle 1: Two New Gaia DR4-Only Compact Binaries (.md) ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings/gaia-dr4-spherex-channel0-cl2-falsification-audit.md" target="_blank" rel="noopener">Bundle 2: Channel 0 CL2 Falsification Audit (26/29 Refuted) (.md) ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/data/critic_audit_summary.csv" target="_blank" rel="noopener">Full 262-Target Audit CSV (critic_audit_summary.csv) ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/data/holdout_comparison.json" target="_blank" rel="noopener">Sealed 40% Holdout Benchmark JSON ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/tree/main/dashboard" target="_blank" rel="noopener">Standalone HTML Dashboards (dashboard/) ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-box">
+        <h4>Provenance &amp; Data Sources</h4>
+        <p style="margin-bottom:0.55rem;">
+          Built strictly from real ESA Gaia DR4 epoch astrometry, live Gaia RVS solutions, NASA IRSA SPHEREx DR1 cutouts, 2MASS, AllWISE, GALEX AIS (<span class="mono">II/335/galex_ais</span>), SkyMapper DR4 (<span class="mono">II/379/smssdr4</span>), Pan-STARRS DR1, and eROSITA eRASS1 (<span class="mono">J/A+A/682/A34</span>).
+        </p>
+        <div class="mono" style="font-size:0.7rem;color:var(--amber);word-break:break-all;">
+          HARNESS SHA-256: 314ea5126216be4a4059f5c09c740644db7914dfdcbc6463cc896df44c771919
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Full-resolution proof plate viewer">
+    <div class="lb-top">
+      <div id="lbTitle" class="mono" style="font-size:0.84rem;color:var(--text);font-weight:600;"></div>
+      <div style="display:flex;gap:0.55rem;align-items:center;">
+        <button id="lbPrev" class="ctrl-btn" type="button">← Prev</button>
+        <button id="lbNext" class="ctrl-btn" type="button">Next →</button>
+        <a id="lbDownload" class="ctrl-btn" download>Download PNG</a>
+        <button id="lbClose" class="ctrl-btn" type="button">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-body">
+      <img id="lbImg" src="" alt="High-resolution scientific proof plate" />
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const PROOFS = [
+      {
+        id: "proof_01",
+        file: "assets/proofs/proof_01_lead_6012744383779376640_dossier.png",
+        title: "Proof 01 — Lead Discovery: Gaia DR4 6012744383779376640",
+        desc: "6-panel dossier: SkyMapper DR4 36\" cutout + 15\" blend cone, real NASA SPHEREx DR1 D1–D6 cutouts, Gaia DR4 AL astrometry & 0.04 mas residuals, live Gaia RVS 1.1σ match, 19-band SED + GALEX NUV/FUV bound ruling out hot ONe WD (>15 kK), and 15/15 matched field controls."
+      },
+      {
+        id: "proof_02",
+        file: "assets/proofs/proof_02_second_5923703183421288064_dossier.png",
+        title: "Proof 02 — Second DR4-Only Discovery: Gaia DR4 5923703183421288064",
+        desc: "4-panel dossier: SkyMapper DR4 36\" cutout + 15\" cone, near-circular 1441.5 d Campbell orbit (e = 0.017, i = 163.7°), 19-band optical–MIR SED (ΔBIC_IR = +61.1), and 15/15 field controls towering by 27,174× with 80-epoch clean photometry."
+      },
+      {
+        id: "proof_03",
+        file: "assets/proofs/proof_03_bhoi059_blind_recovery.png",
+        title: "Proof 03 — Blind Black Hole Recovery: Gaia-BHOI-059 (2232326539342829056)",
+        desc: "4-panel validation: Pan-STARRS DR1 36\" cutout, blind astrometric mass recovery (8.56 Msun, i = 27.5°) matching published HERMES RV confirmation (8.4 Msun, i = 27.4°), 19-band dark BH SED (ΔBIC_IR = +302.4), and 85-epoch g-mode pulsation match (0.9267 d)."
+      },
+      {
+        id: "proof_04",
+        file: "assets/proofs/proof_04_channel0_cl2_falsification_atlas.png",
+        title: "Proof 04 — Channel 0 CL2 Falsification Atlas (26 / 29 Refuted)",
+        desc: "Gate-by-gate audit of all 29 Gaia DR4 CL2 black-hole candidates: 16 SPHEREx/IR luminous excess (including 3 eclipsing triples), 9 LOTO/blend/MCMC failures, 1 optical flux-ratio 0.31 triple, 2 SED-unconstrained giants, and 1 confirmed dark BH (Gaia-BHOI-059)."
+      },
+      {
+        id: "proof_05",
+        file: "assets/proofs/proof_05_sealed_holdout_and_evolution.png",
+        title: "Proof 05 — 349-Candidate Evolution & Sealed 40% Holdout Leap",
+        desc: "Evolutionary trajectory from 0.688 to 0.843 across 349 evaluations plus physics repair achieving S = 0.8664 (60% Opt) and S = 0.9851 (40% sealed holdout, 0/37 impostor FPR, 8.0× speedup) under SHA-256 harness lock."
+      }
+    ];
+
+    const CAT_COLORS = {
+      NEW_DR4_ONLY: "#10B981",
+      BLIND_RECOVERY: "#38BDF8",
+      RV_TENSION_CAVEAT: "#F59E0B",
+      SED_UNCONSTRAINED: "#64748B",
+      REFUTED: "#F43F5E",
+      SCREENED_REJECTED: "#334155"
+    };
+
+    function badgeHtml(tag) {
+      if (tag === "NEW_DR4_ONLY") return '<span class="t-badge badge-new">NEW DR4-ONLY</span>';
+      if (tag === "BLIND_RECOVERY") return '<span class="t-badge badge-rec">BLIND RECOVERY</span>';
+      if (tag === "RV_TENSION_CAVEAT") return '<span class="t-badge badge-cav">RV-TENSION CAVEAT</span>';
+      if (tag === "REFUTED") return '<span class="t-badge badge-ref">REFUTED</span>';
+      return '<span class="t-badge badge-unc">SED UNCONSTRAINED</span>';
+    }
+
+    function solveKepler(M, e) {
+      let E = M;
+      for (let k = 0; k < 10; k++) {
+        E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+      }
+      return E;
+    }
+
+    // Exact Campbell orbital position in 3D observer frame:
+    // +X = East, +Y = North (sky plane is XY), +Z = away from observer (line-of-sight radial velocity axis)
+    function campbellPosition3D(aAu, e, incDeg, omDeg, OmDeg, phi) {
+      const M = 2 * Math.PI * phi;
+      const E = solveKepler(M, e);
+      const xOrb = aAu * (Math.cos(E) - e);
+      const yOrb = aAu * Math.sqrt(Math.max(1 - e * e, 1e-8)) * Math.sin(E);
+
+      const inc = incDeg * Math.PI / 180;
+      const om = omDeg * Math.PI / 180;
+      const Om = OmDeg * Math.PI / 180;
+
+      const cosO = Math.cos(Om), sinO = Math.sin(Om);
+      const cosw = Math.cos(om), sinw = Math.sin(om);
+      const cosi = Math.cos(inc), sini = Math.sin(inc);
+
+      // Standard Thiele-Innes / Campbell basis vectors (North=Y, East=X, LOS=Z)
+      const Px = cosw * sinO + sinw * cosO * cosi;
+      const Py = cosw * cosO - sinw * sinO * cosi;
+      const Pz = sinw * sini;
+
+      const Qx = -sinw * sinO + cosw * cosO * cosi;
+      const Qy = -sinw * cosO - cosw * sinO * cosi;
+      const Qz = cosw * sini;
+
+      const east = Px * xOrb + Qx * yOrb;
+      const north = Py * xOrb + Qy * yOrb;
+      const los = Pz * xOrb + Qz * yOrb;
+
+      // Also true anomaly for exact Keplerian RV
+      const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2));
+      const vrUnit = Math.cos(nu + om) + e * Math.cos(om);
+
+      return { east, north, los, nu, vrUnit };
+    }
+
+    // Simple smooth spherical drag/zoom camera controller (zero external OrbitControls dependency risk)
+    function attachSphericalControls(domEl, camera, state) {
+      let dragging = false;
+      let prevX = 0, prevY = 0;
+
+      function updateCam() {
+        const r = state.radius;
+        const st = Math.sin(state.phi);
+        camera.position.set(
+          state.target.x + r * st * Math.sin(state.theta),
+          state.target.y + r * Math.cos(state.phi),
+          state.target.z + r * st * Math.cos(state.theta)
+        );
+        camera.lookAt(state.target);
+      }
+
+      domEl.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        state.userInteracted = true;
+        domEl.setPointerCapture(e.pointerId);
+      });
+
+      domEl.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        state.theta -= dx * 0.0065;
+        state.phi = Math.max(0.15, Math.min(Math.PI - 0.15, state.phi - dy * 0.0065));
+        updateCam();
+      });
+
+      const endDrag = () => { dragging = false; };
+      domEl.addEventListener("pointerup", endDrag);
+      domEl.addEventListener("pointercancel", endDrag);
+
+      domEl.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        state.radius = Math.max(state.minR, Math.min(state.maxR, state.radius * (1 + e.deltaY * 0.001)));
+        updateCam();
+      }, { passive: false });
+
+      updateCam();
+      return { updateCam };
+    }
+
+    function hasWebGL() {
+      try {
+        const c = document.createElement("canvas");
+        return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // ==================== 1. 3D BINARY ORBIT LAB ====================
+    function initOrbitLab(orbits) {
+      const tabsEl = document.getElementById("orbitTabs");
+      let activeIdx = 0;
+      let playing = true;
+      let phase = 0.0;
+
+      orbits.forEach((o, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "orbit-tab" + (idx === 0 ? " active" : "");
+        btn.setAttribute("role", "tab");
+        btn.innerHTML = `${badgeHtml(o.tag)}
+          <span class="t-id">${o.label}</span>
+          <span class="t-meta">M2=${o.m2_msun.toFixed(3)} Msun · P=${o.period_d.toFixed(1)} d · e=${o.ecc.toFixed(3)}</span>`;
+        btn.addEventListener("click", () => selectOrbit(idx));
+        tabsEl.appendChild(btn);
+      });
+
+      function renderTelemetry(o) {
+        document.getElementById("hudOrbitName").textContent = `${o.label}  |  a1=${o.a1_au.toFixed(3)} AU, a2=${o.a2_au.toFixed(3)} AU, i=${o.inc_deg.toFixed(1)}°`;
+        document.getElementById("telBadge").innerHTML = badgeHtml(o.tag);
+        document.getElementById("telTitle").textContent = `Gaia DR4 ${o.source_id}`;
+        document.getElementById("telDesc").textContent = o.description;
+
+        const rvTxt = o.k1_obs_kms !== null
+          ? `${o.k1_obs_kms.toFixed(2)} ± ${o.k1_obs_err_kms.toFixed(2)} km/s`
+          : `Pred ${o.k1_pred_kms.toFixed(2)} km/s`;
+
+        const grid = document.getElementById("telGrid");
+        grid.innerHTML = `
+          <div class="tel-cell wide">
+            <span class="lbl">Companion Mass M2 (stat / ±7% M1 sys)</span>
+            <span class="val" style="color:var(--emerald);font-size:0.98rem;">
+              ${o.m2_msun.toFixed(3)} (+${o.m2_stat_plus.toFixed(3)}/−${o.m2_stat_minus.toFixed(3)} stat) (+${o.m2_sys_plus.toFixed(3)}/−${o.m2_sys_minus.toFixed(3)} sys) Msun
+            </span>
+            <span class="sub">Primary M1 = ${o.m1_msun.toFixed(3)} Msun · 5th-pct M2(stat) = ${o.m2_p05_stat.toFixed(3)} Msun</span>
+          </div>
+          <div class="tel-cell">
+            <span class="lbl">Period P &amp; Eccentricity e</span>
+            <span class="val">${o.period_d.toFixed(2)} d</span>
+            <span class="sub">e = ${o.ecc.toFixed(4)} · Rhat_max = ${o.rhat_max.toFixed(3)}</span>
+          </div>
+          <div class="tel-cell">
+            <span class="lbl">Inclination i &amp; Wobble a0</span>
+            <span class="val">${o.inc_deg.toFixed(2)}°</span>
+            <span class="sub">a0 = ${o.a0_mas.toFixed(3)} mas · d = ${o.distance_pc.toFixed(1)} pc</span>
+          </div>
+          <div class="tel-cell">
+            <span class="lbl">SPHEREx + IR ΔBIC_IR</span>
+            <span class="val" style="color:var(--amber);">+${o.delta_bic_ir.toFixed(1)}</span>
+            <span class="sub">Dark Companion Confirmed</span>
+          </div>
+          <div class="tel-cell">
+            <span class="lbl">RV Consistency Gate</span>
+            <span class="val" style="color:var(--cyan);">${rvTxt}</span>
+            <span class="sub">${o.rv_verdict}</span>
+          </div>
+          <div class="tel-cell wide">
+            <span class="lbl">15 Matched Field Controls &amp; Coordinates</span>
+            <span class="val">Target Δχ² = ${Math.round(o.target_dchi2).toLocaleString()} vs Max Ctrl ${o.controls_max_dchi2.toFixed(1)}</span>
+            <span class="sub">RA = ${o.ra_deg.toFixed(5)}°, Dec = ${o.dec_deg.toFixed(5)}°, G = ${o.g_mag.toFixed(2)} mag</span>
+          </div>
+        `;
+        document.getElementById("telNote").textContent = o.note;
+      }
+
+      const wrap = document.getElementById("orbitCanvasWrap");
+      let scene, camera, renderer, orbitGroup, starMesh, starGlow, darkMesh, darkRing, dropLine, baryLine;
+      let camCtrl, camState, sceneScale = 1.0, skyPlaneY = -1.75;
+
+      function updatePhaseReadout(o, ph) {
+        const p1 = campbellPosition3D(o.a1_au, o.ecc, o.inc_deg, o.omega_deg, o.Omega_deg, ph);
+        const k1 = o.k1_obs_kms !== null ? o.k1_obs_kms : o.k1_pred_kms;
+        const vr = k1 * p1.vrUnit;
+        const rhoMas = (Math.hypot(p1.east, p1.north) / o.distance_pc) * 1000.0;
+        document.getElementById("valPhase").textContent = ph.toFixed(3);
+        document.getElementById("valVr").textContent = `${vr >= 0 ? "+" : ""}${vr.toFixed(2)} km/s`;
+        document.getElementById("valRho").textContent = `${rhoMas.toFixed(3)} mas`;
+        document.getElementById("phaseSlider").value = ph.toFixed(3);
+
+        if (starMesh && darkMesh) {
+          // Map Campbell (east, north, los) -> Three.js (x=east, z=north, y=los) so the sky-plane projection sits neatly horizontally below!
+          const s = sceneScale;
+          const x1 = p1.east * s, y1 = p1.los * s, z1 = -p1.north * s;
+          const ratio = o.m1_msun / Math.max(o.m2_msun, 1e-4);
+          const x2 = -x1 * ratio, y2 = -y1 * ratio, z2 = -z1 * ratio;
+
+          starMesh.position.set(x1, y1, z1);
+          starGlow.position.set(x1, y1, z1);
+          darkMesh.position.set(x2, y2, z2);
+          darkRing.position.set(x2, y2, z2);
+          darkRing.lookAt(camera.position);
+
+          // Update sky-plane projection drop line from star down to sky plane (y = skyPlaneY)
+          const dPos = dropLine.geometry.attributes.position.array;
+          dPos[0] = x1; dPos[1] = y1; dPos[2] = z1;
+          dPos[3] = x1; dPos[4] = skyPlaneY; dPos[5] = z1;
+          dropLine.geometry.attributes.position.needsUpdate = true;
+
+          // Update line joining primary and dark companion through barycenter
+          const bPos = baryLine.geometry.attributes.position.array;
+          bPos[0] = x1; bPos[1] = y1; bPos[2] = z1;
+          bPos[3] = x2; bPos[4] = y2; bPos[5] = z2;
+          baryLine.geometry.attributes.position.needsUpdate = true;
+        }
+      }
+
+      function rebuildOrbitGeometry(o) {
+        if (!scene) return;
+        if (orbitGroup) scene.remove(orbitGroup);
+        orbitGroup = new THREE.Group();
+
+        const maxExtent = Math.max(o.a1_au * (1 + o.ecc), o.a2_au * (1 + o.ecc), 0.5);
+        sceneScale = 2.05 / maxExtent;
+        skyPlaneY = -1.95;
+
+        // Sky-plane translucent reference grid (what Gaia measures)
+        const planeGeo = new THREE.PlaneGeometry(5.6, 5.6);
+        const planeMat = new THREE.MeshBasicMaterial({ color: 0x0C1320, transparent: true, opacity: 0.65, side: THREE.DoubleSide });
+        const skyPlane = new THREE.Mesh(planeGeo, planeMat);
+        skyPlane.rotation.x = -Math.PI / 2;
+        skyPlane.position.y = skyPlaneY;
+        orbitGroup.add(skyPlane);
+
+        const grid = new THREE.GridHelper(5.6, 14, 0x26354B, 0x151D2B);
+        grid.position.y = skyPlaneY + 0.005;
+        orbitGroup.add(grid);
+
+        // Compute primary 3D orbit, dark companion 3D orbit, and projected sky-plane wobble ellipse
+        const pts1 = [], pts2 = [], ptsProj = [];
+        const ratio = o.m1_msun / Math.max(o.m2_msun, 1e-4);
+        const N = 160;
+        for (let i = 0; i <= N; i++) {
+          const ph = i / N;
+          const p = campbellPosition3D(o.a1_au, o.ecc, o.inc_deg, o.omega_deg, o.Omega_deg, ph);
+          const x1 = p.east * sceneScale, y1 = p.los * sceneScale, z1 = -p.north * sceneScale;
+          pts1.push(new THREE.Vector3(x1, y1, z1));
+          pts2.push(new THREE.Vector3(-x1 * ratio, -y1 * ratio, -z1 * ratio));
+          ptsProj.push(new THREE.Vector3(x1, skyPlaneY + 0.015, z1));
+        }
+
+        const line1 = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(pts1),
+          new THREE.LineBasicMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.72 })
+        );
+        const line2 = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(pts2),
+          new THREE.LineBasicMaterial({ color: 0x10B981, transparent: true, opacity: 0.72 })
+        );
+        const lineProj = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(ptsProj),
+          new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.95 })
+        );
+        orbitGroup.add(line1, line2, lineProj);
+
+        // Barycenter 3D cross
+        const bMat = new THREE.LineBasicMaterial({ color: 0x8B949E });
+        const bCross = new THREE.LineSegments(
+          new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(-0.14, 0, 0), new THREE.Vector3(0.14, 0, 0),
+            new THREE.Vector3(0, -0.14, 0), new THREE.Vector3(0, 0.14, 0),
+            new THREE.Vector3(0, 0, -0.14), new THREE.Vector3(0, 0, 0.14)
+          ]),
+          bMat
+        );
+        orbitGroup.add(bCross);
+
+        // Luminous Primary Star (colored physically by mass/spectral class)
+        const starColor = o.m1_msun > 2.0 ? 0xBAE6FD : (o.m1_msun > 0.75 ? 0xFEF08A : 0xFDBA74);
+        starMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.155, 28, 28),
+          new THREE.MeshBasicMaterial({ color: starColor })
+        );
+        starGlow = new THREE.Mesh(
+          new THREE.SphereGeometry(0.24, 24, 24),
+          new THREE.MeshBasicMaterial({ color: starColor, transparent: true, opacity: 0.18 })
+        );
+        orbitGroup.add(starMesh, starGlow);
+
+        // Dark Compact Companion (restrained obsidian core + crisp thin emerald-cyan geodesic ring)
+        const darkR = o.m2_msun > 3.0 ? 0.145 : 0.105;
+        darkMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(darkR, 24, 24),
+          new THREE.MeshBasicMaterial({ color: 0x05070B })
+        );
+        darkRing = new THREE.Mesh(
+          new THREE.RingGeometry(darkR * 1.18, darkR * 1.48, 36),
+          new THREE.MeshBasicMaterial({ color: 0x10B981, side: THREE.DoubleSide, transparent: true, opacity: 0.92 })
+        );
+        orbitGroup.add(darkMesh, darkRing);
+
+        // Projection drop line + connecting chord
+        const dGeo = new THREE.BufferGeometry();
+        dGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
+        dropLine = new THREE.Line(dGeo, new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.65 }));
+
+        const cGeo = new THREE.BufferGeometry();
+        cGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
+        baryLine = new THREE.Line(cGeo, new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.5 }));
+
+        orbitGroup.add(dropLine, baryLine);
+        scene.add(orbitGroup);
+      }
+
+      function selectOrbit(idx) {
+        activeIdx = idx;
+        tabsEl.querySelectorAll(".orbit-tab").forEach((el, i) => el.classList.toggle("active", i === idx));
+        renderTelemetry(orbits[idx]);
+        rebuildOrbitGeometry(orbits[idx]);
+        updatePhaseReadout(orbits[idx], phase);
+      }
+
+      if (hasWebGL() && window.THREE) {
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x06090F);
+        camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        wrap.appendChild(renderer.domElement);
+
+        camState = { radius: 6.4, theta: 0.68, phi: 1.08, minR: 3.2, maxR: 13.0, target: new THREE.Vector3(0, -0.45, 0), userInteracted: false };
+        camCtrl = attachSphericalControls(renderer.domElement, camera, camState);
+
+        // Subtle deterministic background starfield (Fibonacci lattice)
+        const bgPts = [];
+        const golden = Math.PI * (3 - Math.sqrt(5));
+        for (let i = 0; i < 240; i++) {
+          const y = 1 - (i / 239) * 2;
+          const r = Math.sqrt(Math.max(0, 1 - y * y));
+          const th = golden * i;
+          bgPts.push(Math.cos(th) * r * 28, y * 28, Math.sin(th) * r * 28);
+        }
+        const bgGeo = new THREE.BufferGeometry();
+        bgGeo.setAttribute("position", new THREE.Float32BufferAttribute(bgPts, 3));
+        scene.add(new THREE.Points(bgGeo, new THREE.PointsMaterial({ color: 0x475569, size: 0.11, transparent: true, opacity: 0.55 })));
+
+        window.addEventListener("resize", () => {
+          if (!wrap.clientWidth || !wrap.clientHeight) return;
+          camera.aspect = wrap.clientWidth / wrap.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        });
+
+        let lastTs = performance.now();
+        function animate(ts) {
+          requestAnimationFrame(animate);
+          const dt = Math.min((ts - lastTs) / 1000, 0.05);
+          lastTs = ts;
+          if (playing) {
+            phase = (phase + dt * 0.11) % 1.0;
+            updatePhaseReadout(orbits[activeIdx], phase);
+          }
+          if (!camState.userInteracted) {
+            camState.theta += dt * 0.04;
+            camCtrl.updateCam();
+          }
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      } else {
+        document.getElementById("orbitFallback").style.display = "flex";
+      }
+
+      // Controls wiring
+      const btnPlay = document.getElementById("btnPlayPause");
+      btnPlay.addEventListener("click", () => {
+        playing = !playing;
+        btnPlay.textContent = playing ? "Pause" : "Play";
+        btnPlay.classList.toggle("active", playing);
+      });
+
+      document.getElementById("btnResetCam").addEventListener("click", () => {
+        if (!camState) return;
+        camState.radius = 6.4;
+        camState.theta = 0.68;
+        camState.phi = 1.08;
+        camState.userInteracted = false;
+        camCtrl.updateCam();
+      });
+
+      document.getElementById("phaseSlider").addEventListener("input", (e) => {
+        playing = false;
+        btnPlay.textContent = "Play";
+        btnPlay.classList.remove("active");
+        phase = parseFloat(e.target.value);
+        updatePhaseReadout(orbits[activeIdx], phase);
+      });
+
+      selectOrbit(0);
+    }
+
+    // ==================== 2. BENCHMARK & 7-GATE FUNNEL ====================
+    function initBreakthrough(payload) {
+      const opt = payload.benchmark.opt_60;
+      const ho = payload.benchmark.holdout_40;
+      const rows = [
+        { name: "v0 Starter", oS: opt.v0.S, hS: ho.v0.S, f05: ho.v0.f05, rec: ho.v0.rec, fpr: ho.v0.fpr, cpu: `${ho.v0.cpu_s.toFixed(1)} s`, hi: false },
+        { name: "v1_cand332 (CD)", oS: opt.v1.S, hS: ho.v1.S, f05: ho.v1.f05, rec: ho.v1.rec, fpr: ho.v1.fpr, cpu: `${ho.v1.cpu_s.toFixed(1)} s`, hi: false },
+        { name: "v2_physics_clean", oS: opt.v2.S, hS: ho.v2.S, f05: ho.v2.f05, rec: ho.v2.rec, fpr: ho.v2.fpr, cpu: `${ho.v2.cpu_s.toFixed(1)} s`, hi: true }
+      ];
+
+      document.getElementById("benchTableBody").innerHTML = rows.map(r => `
+        <tr class="${r.hi ? "hi" : ""}">
+          <td>${r.name}</td>
+          <td>${r.oS.toFixed(4)}</td>
+          <td style="color:${r.hi ? "var(--emerald)" : "inherit"};">${r.hS.toFixed(4)}</td>
+          <td>${r.f05.toFixed(4)}</td>
+          <td>${(r.rec * 100).toFixed(1)}%</td>
+          <td style="color:${r.fpr === 0 ? "var(--emerald)" : "var(--crimson)"};">${(r.fpr * 100).toFixed(2)}%</td>
+          <td>${r.cpu}</td>
+        </tr>
+      `).join("");
+
+      if (window.Plotly && payload.benchmark.evolution_trajectory) {
+        const ev = payload.benchmark.evolution_trajectory;
+        Plotly.newPlot("evoPlot", [
+          {
+            x: ev.map(d => d.eval),
+            y: ev.map(d => d.score),
+            mode: "markers",
+            name: "Evaluated Candidates (N=349)",
+            marker: { color: "#64748B", size: 4, opacity: 0.55 }
+          },
+          {
+            x: ev.map(d => d.eval),
+            y: ev.map(d => d.best),
+            mode: "lines",
+            line: { shape: "hv", color: "#38BDF8", width: 2.2 },
+            name: "CD Best-So-Far (0.688 → 0.843)"
+          },
+          {
+            x: [1, 350],
+            y: [opt.v2.S, opt.v2.S],
+            mode: "lines",
+            line: { color: "#F59E0B", width: 1.5, dash: "dash" },
+            name: `v2 60% Opt (${opt.v2.S.toFixed(4)})`
+          },
+          {
+            x: [1, 350],
+            y: [ho.v2.S, ho.v2.S],
+            mode: "lines",
+            line: { color: "#10B981", width: 2.0 },
+            name: `v2 40% Sealed Holdout (${ho.v2.S.toFixed(4)})`
+          }
+        ], {
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "#05070B",
+          margin: { l: 46, r: 12, t: 10, b: 36 },
+          font: { family: "JetBrains Mono, monospace", size: 10, color: "#8B949E" },
+          xaxis: { title: "Evolutionary Evaluation #", gridcolor: "#1E2633", zeroline: false },
+          yaxis: { title: "Composite Score S", range: [0.55, 1.02], gridcolor: "#1E2633", zeroline: false },
+          legend: { orientation: "h", y: -0.28, x: 0, font: { size: 9.5 } }
+        }, { responsive: true, displayModeBar: false });
+      }
+
+      const m = payload.meta;
+      const funnelSteps = [
+        { name: "1. Gaia DR4 All-Sky Candidates Screened", count: `${m.n_screened}`, pct: 100, col: "#38BDF8", desc: "29 CL2 BH candidates (Ch 0) + 271 DR4 BH candidates (Ch A) + 268 DR4 NS/WD candidates (Ch B)." },
+        { name: "2. Deep 7-Gate Multi-Physics Audited", count: `${m.n_audited}`, pct: (m.n_audited / m.n_screened) * 100, col: "#60A5FA", desc: "Full Campbell MCMC, live Gaia RVS, epoch photometry, 20-fold LOTO + 200-bootstrap, SPHEREx DR1 + 2MASS + AllWISE SED." },
+        { name: "3. Refuted as Impostors (Scan / IR / Eclipsing / Blend)", count: `${m.n_refuted}`, pct: (m.n_refuted / m.n_screened) * 100, col: "#F43F5E", desc: "Includes 26 / 29 (89.7%) of Channel 0 CL2 BH candidates killed by IR excess, eclipsing triples, LOTO, or optical flux ratio." },
+        { name: "4. Luminous Giant Primary (SED-Unconstrained)", count: `${m.n_sed_unconstrained}`, pct: (m.n_sed_unconstrained / m.n_screened) * 100, col: "#64748B", desc: "Primary star outshines any plausible MS companion; requires multi-epoch spectroscopy rather than IR photometry alone." },
+        { name: "5. Dark Survivor with RV-Tension Caveat", count: `${m.n_rv_caveat}`, pct: 4, col: "#F59E0B", desc: "Gaia DR4 5446310318525312768 passes IR & controls but shows weak RV-amplitude tension (kept transparently separated)." },
+        { name: "6. Undefeated 7-Gate Dark Compact Survivors", count: `${m.n_dark_survivors} (${m.n_new_dr4_only} New DR4-Only)`, pct: 9, col: "#10B981", desc: "3 blind literature recoveries (Gaia-BHOI-059, J2145+2837, 1581117310088807552) + 2 brand-new DR4-only systems (6012744383779376640 & 5923703183421288064)." }
+      ];
+
+      document.getElementById("funnelList").innerHTML = funnelSteps.map(s => `
+        <div class="funnel-step">
+          <div class="funnel-row">
+            <span class="funnel-name">${s.name}</span>
+            <span class="funnel-count" style="color:${s.col};">${s.count}</span>
+          </div>
+          <div class="funnel-bar-bg">
+            <div class="funnel-bar-fill" style="width:${Math.max(s.pct, 2.5)}%;background:${s.col};"></div>
+          </div>
+          <div class="funnel-desc">${s.desc}</div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== 3. 3D ALL-SKY CELESTIAL SPHERE ====================
+    function initCelestialSphere(stars) {
+      const wrap = document.getElementById("skyCanvasWrap");
+      const top6Ids = [
+        { id: "6012744383779376640", name: "NEW: 60127443...6640", sub: "1.225 Msun · GOLD RV" },
+        { id: "5923703183421288064", name: "NEW: 59237031...8064", sub: "1.225 Msun · 1441 d" },
+        { id: "2232326539342829056", name: "Gaia-BHOI-059", sub: "8.564 Msun Dark BH" },
+        { id: "1801110822095134848", name: "J2145+2837", sub: "1.373 Msun · GOLD RV" },
+        { id: "1581117310088807552", name: "15811173...7552", sub: "1.278 Msun Recovery" },
+        { id: "5446310318525312768", name: "54463103...2768", sub: "1.406 Msun RV Caveat" }
+      ];
+
+      const starById = {};
+      stars.forEach(s => { starById[s.id] = s; });
+
+      function showStarInfo(s) {
+        if (!s) return;
+        const dbic = s.dbic !== null && s.dbic !== undefined ? (s.dbic >= 0 ? "+" : "") + s.dbic.toFixed(1) : "N/A";
+        const m2 = s.m2 !== null && s.m2 !== undefined ? `${s.m2.toFixed(3)} Msun` : "N/A";
+        const per = s.p !== null && s.p !== undefined ? `${s.p.toFixed(1)} d` : "N/A";
+        document.getElementById("skyInspector").innerHTML = `
+          <div class="tel-cell wide">
+            <span class="lbl">Gaia DR4 source_id</span>
+            <span class="val" style="color:${CAT_COLORS[s.cat] || "#E6EDF3"};">${s.id}</span>
+            <span class="sub">${s.tier} · ${s.ch}</span>
+          </div>
+          <div class="tel-cell">
+            <span class="lbl">ICRS (RA, Dec)</span>
+            <span class="val">${s.ra.toFixed(3)}°, ${s.dec.toFixed(3)}°</span>
+            <span class="sub">G = ${s.g !== null ? s.g.toFixed(2) : "—"} mag</span>
+          </div>
+          <div class="tel-cell">
+            <span class="lbl">M2 / Period</span>
+            <span class="val">${m2}</span>
+            <span class="sub">P = ${per}</span>
+          </div>
+          <div class="tel-cell">
+            <span class="lbl">SPHEREx ΔBIC_IR</span>
+            <span class="val" style="color:var(--amber);">${dbic}</span>
+          </div>
+          <div class="tel-cell">
+            <span class="lbl">RV Audit Gate</span>
+            <span class="val" style="font-size:0.74rem;">${s.rv || "SCREENED"}</span>
+          </div>
+        `;
+      }
+
+      const focusWrap = document.getElementById("skyFocusBtns");
+      let focusOnStar = () => {};
+
+      top6Ids.forEach((item, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "focus-btn" + (idx === 0 ? " active" : "");
+        b.innerHTML = `<span>${item.name}</span><span class="f-sub">${item.sub}</span>`;
+        b.addEventListener("click", () => {
+          focusWrap.querySelectorAll(".focus-btn").forEach(el => el.classList.remove("active"));
+          b.classList.add("active");
+          const s = starById[item.id];
+          showStarInfo(s);
+          focusOnStar(s);
+        });
+        focusWrap.appendChild(b);
+      });
+
+      showStarInfo(starById["6012744383779376640"] || stars[0]);
+
+      if (!hasWebGL() || !window.THREE) {
+        document.getElementById("skyFallback").style.display = "flex";
+        return;
+      }
+
+      function radecToVec3(raDeg, decDeg, R) {
+        const ra = raDeg * Math.PI / 180;
+        const dec = decDeg * Math.PI / 180;
+        return new THREE.Vector3(
+          R * Math.cos(dec) * Math.cos(ra),
+          R * Math.sin(dec),
+          -R * Math.cos(dec) * Math.sin(ra)
+        );
+      }
+
+      const R = 2.6;
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x06090F);
+      const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      wrap.appendChild(renderer.domElement);
+
+      const camState = { radius: 7.1, theta: 0.4, phi: 1.25, minR: 3.4, maxR: 13.5, target: new THREE.Vector3(0, 0, 0), userInteracted: false };
+      const camCtrl = attachSphericalControls(renderer.domElement, camera, camState);
+
+      // Celestial wireframe sphere
+      const sphereWire = new THREE.Mesh(
+        new THREE.SphereGeometry(R * 0.992, 24, 16),
+        new THREE.MeshBasicMaterial({ color: 0x162030, wireframe: true, transparent: true, opacity: 0.35 })
+      );
+      scene.add(sphereWire);
+
+      // Exact Galactic Plane (b = 0 deg) ring using J2000 NGP (ra=192.85948, dec=+27.12825)
+      const ngp = radecToVec3(192.85948, 27.12825, 1.0).normalize();
+      const tmp = Math.abs(ngp.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+      const uVec = new THREE.Vector3().crossVectors(ngp, tmp).normalize();
+      const vVec = new THREE.Vector3().crossVectors(ngp, uVec).normalize();
+      const galPts = [];
+      for (let i = 0; i <= 180; i++) {
+        const ang = (i / 180) * Math.PI * 2;
+        const p = new THREE.Vector3()
+          .addScaledVector(uVec, Math.cos(ang) * R * 1.01)
+          .addScaledVector(vVec, Math.sin(ang) * R * 1.01);
+        galPts.push(p);
+      }
+      scene.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(galPts),
+        new THREE.LineBasicMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.65 })
+      ));
+
+      // Plot all 568 stars as real Points with per-vertex color + larger highlight spheres for Top 6
+      const positions = new Float32Array(stars.length * 3);
+      const colors = new Float32Array(stars.length * 3);
+      const cTmp = new THREE.Color();
+      const starVecs = [];
+
+      stars.forEach((s, i) => {
+        const v = radecToVec3(s.ra, s.dec, R);
+        starVecs.push(v);
+        positions[i * 3] = v.x;
+        positions[i * 3 + 1] = v.y;
+        positions[i * 3 + 2] = v.z;
+        cTmp.set(CAT_COLORS[s.cat] || "#64748B");
+        colors[i * 3] = cTmp.r;
+        colors[i * 3 + 1] = cTmp.g;
+        colors[i * 3 + 2] = cTmp.b;
+      });
+
+      const ptsGeo = new THREE.BufferGeometry();
+      ptsGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      ptsGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+      const ptsCloud = new THREE.Points(
+        ptsGeo,
+        new THREE.PointsMaterial({ size: 0.11, vertexColors: true, transparent: true, opacity: 0.92 })
+      );
+      scene.add(ptsCloud);
+
+      // Highlight markers for the 6 finalists
+      top6Ids.forEach(item => {
+        const s = starById[item.id];
+        if (!s) return;
+        const v = radecToVec3(s.ra, s.dec, R * 1.015);
+        const m = new THREE.Mesh(
+          new THREE.SphereGeometry(0.075, 16, 16),
+          new THREE.MeshBasicMaterial({ color: CAT_COLORS[s.cat] })
+        );
+        m.position.copy(v);
+        scene.add(m);
+      });
+
+      // Selection reticle ring
+      const selRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.11, 0.155, 28),
+        new THREE.MeshBasicMaterial({ color: 0xE6EDF3, side: THREE.DoubleSide })
+      );
+      scene.add(selRing);
+
+      let targetGoal = null;
+      focusOnStar = (s) => {
+        if (!s) return;
+        const v = radecToVec3(s.ra, s.dec, R * 1.02);
+        selRing.position.copy(v);
+        const dir = v.clone().normalize();
+        const gTheta = Math.atan2(dir.x, dir.z);
+        const gPhi = Math.acos(Math.max(-0.98, Math.min(0.98, dir.y)));
+        targetGoal = { theta: gTheta, phi: gPhi, radius: 5.5 };
+        camState.userInteracted = true;
+      };
+
+      focusOnStar(starById["6012744383779376640"]);
+
+      // Click/hover picking via Raycaster
+      const raycaster = new THREE.Raycaster();
+      raycaster.params.Points.threshold = 0.14;
+      const mouse = new THREE.Vector2();
+
+      renderer.domElement.addEventListener("click", (e) => {
+        const rect = renderer.domElement.getBoundingClientRect();
+        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(mouse, camera);
+        const hits = raycaster.intersectObject(ptsCloud);
+        if (hits.length > 0) {
+          const idx = hits[0].index;
+          const s = stars[idx];
+          showStarInfo(s);
+          selRing.position.copy(starVecs[idx]).multiplyScalar(1.02);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (!wrap.clientWidth || !wrap.clientHeight) return;
+        camera.aspect = wrap.clientWidth / wrap.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      });
+
+      function animateSky() {
+        requestAnimationFrame(animateSky);
+        if (targetGoal) {
+          let dTh = targetGoal.theta - camState.theta;
+          while (dTh > Math.PI) dTh -= 2 * Math.PI;
+          while (dTh < -Math.PI) dTh += 2 * Math.PI;
+          camState.theta += dTh * 0.08;
+          camState.phi += (targetGoal.phi - camState.phi) * 0.08;
+          camState.radius += (targetGoal.radius - camState.radius) * 0.08;
+          camCtrl.updateCam();
+          if (Math.abs(dTh) < 0.005 && Math.abs(targetGoal.phi - camState.phi) < 0.005) {
+            targetGoal = null;
+          }
+        } else if (!camState.userInteracted) {
+          camState.theta += 0.0018;
+          camCtrl.updateCam();
+        }
+        selRing.lookAt(camera.position);
+        renderer.render(scene, camera);
+      }
+      animateSky();
+    }
+
+    // ==================== 4. INTERACTIVE SED + LIGHTBOX GALLERY ====================
+    function initSedExplorer(sed) {
+      const chks = {
+        h0: document.getElementById("chkH0"),
+        ms: document.getElementById("chkH1MS"),
+        tw: document.getElementById("chkH1Twin"),
+        wdHot: document.getElementById("chkWDHot"),
+        wdCool: document.getElementById("chkWDCool"),
+        spx12: document.getElementById("chkSpx12")
+      };
+
+      function redraw() {
+        if (!window.Plotly) return;
+        const stress = chks.spx12.checked;
+        document.getElementById("stressBanner").classList.toggle("show", stress);
+
+        const c = sed.curves;
+        const traces = [];
+
+        if (chks.ms.checked) {
+          traces.push({
+            x: c.lam_um, y: c.h1_single_ms, mode: "lines",
+            name: "Rejected 1.225 Msun MS (H1)",
+            line: { color: "#F43F5E", width: 1.6, dash: "dot" }
+          });
+        }
+        if (chks.tw.checked) {
+          traces.push({
+            x: c.lam_um, y: c.h1_twin_ms, mode: "lines",
+            name: "Rejected 0.61+0.61 Twin MS",
+            line: { color: "#FB7185", width: 1.6, dash: "dash" }
+          });
+        }
+        if (chks.wdHot.checked) {
+          traces.push({
+            x: c.lam_um, y: c.wd_18k, mode: "lines",
+            name: "Ruled-Out Hot ONe WD (18 kK)",
+            line: { color: "#C084FC", width: 1.5, dash: "dashdot" }
+          });
+          traces.push({
+            x: c.lam_um, y: c.wd_15k, mode: "lines",
+            name: "Ruled-Out Hot ONe WD (15 kK)",
+            line: { color: "#A855F7", width: 1.3, dash: "dot" }
+          });
+        }
+        if (chks.wdCool.checked) {
+          traces.push({
+            x: c.lam_um, y: c.wd_10k, mode: "lines",
+            name: "Allowed Cool ONe WD (10 kK)",
+            line: { color: "#94A3B8", width: 1.4, dash: "longdash" }
+          });
+        }
+        if (chks.h0.checked) {
+          traces.push({
+            x: c.lam_um, y: c.h0_dark, mode: "lines",
+            name: "Dark Companion H0 (ΔBIC_IR = +194.0)",
+            line: { color: "#10B981", width: 2.5 }
+          });
+        }
+
+        const gaiaWis = sed.measured.filter(d => !d.source.toLowerCase().includes("spherex"));
+        const spx = sed.measured.filter(d => d.source.toLowerCase().includes("spherex"));
+
+        traces.push({
+          x: gaiaWis.map(d => d.lam),
+          y: gaiaWis.map(d => d.flux),
+          error_y: { type: "data", array: gaiaWis.map(d => d.err), visible: true, color: "#38BDF8" },
+          text: gaiaWis.map(d => `${d.source} ${d.band}`),
+          mode: "markers",
+          name: "Gaia DR4 / 2MASS / AllWISE",
+          marker: { color: "#38BDF8", symbol: "square", size: 8 }
+        });
+
+        traces.push({
+          x: spx.map(d => d.lam),
+          y: spx.map(d => stress ? d.flux_spx12 : d.flux),
+          error_y: { type: "data", array: spx.map(d => d.err), visible: true, color: "#F59E0B" },
+          text: spx.map(d => `${d.source} ${d.band}${stress ? " (+12% stress)" : ""}`),
+          mode: "markers",
+          name: stress ? "SPHEREx DR1 (+12% Stress Shifted)" : "SPHEREx DR1 (D1–D6)",
+          marker: { color: "#F59E0B", symbol: "circle", size: 8.5 }
+        });
+
+        // SkyMapper u, v + GALEX NUV & FUV UL
+        const g = sed.galex_uv;
+        traces.push({
+          x: [g.skymapper_u.lam, g.skymapper_v.lam],
+          y: [g.skymapper_u.flux_mjy, g.skymapper_v.flux_mjy],
+          text: [`SkyMapper u = ${g.skymapper_u.ab_mag} AB`, `SkyMapper v = ${g.skymapper_v.ab_mag} AB`],
+          mode: "markers",
+          name: "SkyMapper DR4 u, v",
+          marker: { color: "#60A5FA", symbol: "diamond", size: 8 }
+        });
+
+        traces.push({
+          x: [g.nuv.lam],
+          y: [g.nuv.flux_mjy],
+          error_y: { type: "data", array: [g.nuv.err_mjy], visible: true, color: "#F59E0B" },
+          text: [`${g.nuv.name}: NUV = ${g.nuv.ab_mag} ± ${g.nuv.ab_err} AB`],
+          mode: "markers",
+          name: "GALEX AIS NUV (20.96 AB)",
+          marker: { color: "#F59E0B", symbol: "star", size: 12 }
+        });
+
+        traces.push({
+          x: [g.fuv_ul.lam],
+          y: [g.fuv_ul.flux_mjy],
+          text: [`GALEX FUV 5σ Upper Limit: > ${g.fuv_ul.ab_mag_5sig} AB (${g.fuv_ul.exptime_s} s)`],
+          mode: "markers",
+          name: "GALEX FUV Upper Limit (>20.3 AB)",
+          marker: { color: "#F59E0B", symbol: "triangle-down", size: 11 }
+        });
+
+        Plotly.react("sedPlot", traces, {
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "#05070B",
+          margin: { l: 62, r: 20, t: 18, b: 50 },
+          font: { family: "JetBrains Mono, monospace", size: 11, color: "#8B949E" },
+          xaxis: {
+            type: "log",
+            title: "Wavelength (μm)",
+            range: [Math.log10(0.12), Math.log10(5.8)],
+            tickvals: [0.15, 0.23, 0.35, 0.55, 1.0, 2.0, 3.5, 5.0],
+            ticktext: ["0.15", "0.23", "0.35", "0.55", "1.0", "2.0", "3.5", "5.0"],
+            gridcolor: "#1E2633"
+          },
+          yaxis: {
+            type: "log",
+            title: "Flux Density (mJy)",
+            range: [Math.log10(0.004), Math.log10(520)],
+            gridcolor: "#1E2633"
+          },
+          legend: { bgcolor: "rgba(13,17,23,0.85)", bordercolor: "#1E2633", borderwidth: 1, font: { size: 10 } }
+        }, { responsive: true, displaylogo: false });
+      }
+
+      Object.values(chks).forEach(el => el.addEventListener("change", redraw));
+      redraw();
+    }
+
+    function initProofGallery() {
+      const gal = document.getElementById("proofGallery");
+      let currentLb = 0;
+
+      gal.innerHTML = PROOFS.map((p, idx) => `
+        <article class="proof-card">
+          <button class="proof-thumb-btn" type="button" data-lb="${idx}" aria-label="Expand ${p.title}">
+            <img src="${p.file}" alt="${p.title}" loading="lazy" />
+          </button>
+          <div class="proof-body">
+            <div>
+              <h3>${p.title}</h3>
+              <p>${p.desc}</p>
+            </div>
+            <div class="proof-actions">
+              <button class="ctrl-btn" type="button" data-lb="${idx}">Inspect Fullscreen</button>
+              <a href="${p.file}" download>Download PNG ↓</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbTitle = document.getElementById("lbTitle");
+      const lbDl = document.getElementById("lbDownload");
+
+      function openLb(idx) {
+        currentLb = (idx + PROOFS.length) % PROOFS.length;
+        const p = PROOFS[currentLb];
+        lbImg.src = p.file;
+        lbTitle.textContent = p.title;
+        lbDl.href = p.file;
+        lb.classList.add("open");
+      }
+
+      function closeLb() { lb.classList.remove("open"); }
+
+      gal.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-lb]");
+        if (btn) openLb(parseInt(btn.getAttribute("data-lb"), 10));
+      });
+
+      document.getElementById("lbPrev").addEventListener("click", () => openLb(currentLb - 1));
+      document.getElementById("lbNext").addEventListener("click", () => openLb(currentLb + 1));
+      document.getElementById("lbClose").addEventListener("click", closeLb);
+      lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", (e) => {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeLb();
+        if (e.key === "ArrowLeft") openLb(currentLb - 1);
+        if (e.key === "ArrowRight") openLb(currentLb + 1);
+      });
+    }
+
+    // ==================== 5. 262-TARGET AUDIT LEDGER ====================
+    function initLedger(rows) {
+      let sortCol = "delta_bic_ir";
+      let sortAsc = false;
+      const searchEl = document.getElementById("ledgerSearch");
+      const chanEl = document.getElementById("ledgerChannel");
+      const badgeEl = document.getElementById("ledgerBadge");
+      const tbody = document.getElementById("ledgerBody");
+      const countEl = document.getElementById("ledgerCount");
+
+      function filtered() {
+        const q = searchEl.value.trim().toLowerCase();
+        const ch = chanEl.value;
+        const bg = badgeEl.value;
+        return rows.filter(r => {
+          if (ch !== "ALL" && r.channel !== ch) return false;
+          if (bg !== "ALL" && r.badge !== bg) return false;
+          if (q) {
+            const hay = `${r.source_id} ${r.channel} ${r.badge} ${r.final_tier} ${r.rv_verdict} ${r.phot_verdict} ${r.kill_reasons}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function render() {
+        const list = filtered().slice().sort((a, b) => {
+          const va = a[sortCol], vb = b[sortCol];
+          if (va === null || va === undefined) return 1;
+          if (vb === null || vb === undefined) return -1;
+          if (typeof va === "number" && typeof vb === "number") return sortAsc ? va - vb : vb - va;
+          return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+        });
+
+        countEl.textContent = `Showing ${list.length} / ${rows.length}`;
+        tbody.innerHTML = list.map(r => `
+          <tr>
+            <td style="color:${CAT_COLORS[r.badge] || "var(--text)"};font-weight:600;">${r.source_id}</td>
+            <td>${r.channel}</td>
+            <td>${badgeHtml(r.badge)}</td>
+            <td>${r.g_mag !== null ? r.g_mag.toFixed(2) : "—"}</td>
+            <td>${r.period_d !== null ? r.period_d.toFixed(1) : "—"}</td>
+            <td>${r.ecc !== null ? r.ecc.toFixed(3) : "—"}</td>
+            <td>${r.m2 !== null ? r.m2.toFixed(3) : "—"}</td>
+            <td style="color:${r.delta_bic_ir > 10 ? "var(--emerald)" : (r.delta_bic_ir < -10 ? "var(--crimson)" : "var(--muted)")};">
+              ${r.delta_bic_ir !== null ? (r.delta_bic_ir >= 0 ? "+" : "") + r.delta_bic_ir.toFixed(1) : "—"}
+            </td>
+            <td>${r.rv_verdict || "—"}</td>
+            <td>${r.phot_verdict || "—"}</td>
+            <td class="kill-cell" title="${r.kill_reasons || "NONE"}">${r.kill_reasons || "—"}</td>
+          </tr>
+        `).join("");
+      }
+
+      searchEl.addEventListener("input", render);
+      chanEl.addEventListener("change", render);
+      badgeEl.addEventListener("change", render);
+
+      document.querySelectorAll("table.ledger-tbl thead th[data-sort]").forEach(th => {
+        th.addEventListener("click", () => {
+          const col = th.getAttribute("data-sort");
+          if (sortCol === col) sortAsc = !sortAsc;
+          else { sortCol = col; sortAsc = false; }
+          render();
+        });
+      });
+
+      document.getElementById("btnExportCsv").addEventListener("click", () => {
+        const list = filtered();
+        const cols = ["source_id", "channel", "badge", "final_tier", "ra", "dec", "g_mag", "m1", "period_d", "ecc", "inc_deg", "m2", "delta_bic_ir", "rv_verdict", "phot_verdict", "kill_reasons"];
+        const csv = [cols.join(",")].concat(list.map(r => cols.map(c => JSON.stringify(r[c] ?? "")).join(","))).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "nihan_mass_lab_audit_filtered.csv";
+        a.click();
+      });
+
+      render();
+    }
+
+    // ==================== GSAP SCROLL CHOREOGRAPHY ====================
+    function initScrollMotion() {
+      if (!window.gsap || !window.ScrollTrigger) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray(".gsap-reveal").forEach(el => {
+        gsap.from(el, {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: el, start: "top 86%", once: true }
+        });
+      });
+    }
+
+    // ==================== BOOTSTRAP FROM REAL PAYLOAD ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      initProofGallery();
+      fetch("data/site_payload.json")
+        .then(r => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        })
+        .then(payload => {
+          initOrbitLab(payload.orbits_3d);
+          initBreakthrough(payload);
+          initCelestialSphere(payload.sky_stars);
+          initSedExplorer(payload.sed_explorer);
+          initLedger(payload.ledger);
+          initScrollMotion();
+        })
+        .catch(err => {
+          document.getElementById("hudOrbitName").textContent = "Failed to load data/site_payload.json (" + err.message + ")";
+        });
+    });
+  })();
+  </script>
+</body>
+</html>

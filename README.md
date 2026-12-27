@@ -1,6 +1,20 @@
 # `nihan-mass-lab`
 
+[![Live 3D Observatory](https://img.shields.io/badge/Live%203D%20Observatory-GitHub%20Pages-10B981?style=for-the-badge&logo=githubpages&logoColor=white)](https://namandhakad712.github.io/nihan-mass-lab/) [![Harness Lock](https://img.shields.io/badge/Harness%20SHA--256-5%2F5%20Verified-38BDF8?style=for-the-badge)](harness/harness_lock.sha256) [![Sealed Holdout](https://img.shields.io/badge/40%25%20Sealed%20Holdout-S%20%3D%200.9851%20%7C%200%25%20FPR-F59E0B?style=for-the-badge)](data/holdout_comparison.json)
+
+**Live Interactive 3D Binary Orbit Lab, 568-Star Celestial Sphere, 19-Band GALEX/SPHEREx SED Explorer & Full 262-Target Audit Ledger:** **[https://namandhakad712.github.io/nihan-mass-lab/](https://namandhakad712.github.io/nihan-mass-lab/)**
+
 Falsification-first autonomous discovery engine for identifying dormant stellar-mass black holes ($M_2 > 3.0\,M_\odot$) and neutron stars ($M_2 > 1.2\,M_\odot$) in wide binary orbits by cross-fusing **ESA Gaia DR4** epoch astrometry, radial velocities, and epoch photometry with **NASA IRSA SPHEREx DR1** ($0.75\text{--}5.0\,\mu\text{m}$), 2MASS, AllWISE, GALEX AIS, SkyMapper DR4, and eROSITA eRASS1 archival data.
+
+## Visual Proof Plates (100% Real Data)
+
+### Lead Gaia DR4-Only Discovery — `Gaia DR4 6012744383779376640`
+![Proof 01: Gaia DR4 6012744383779376640 6-Panel Multi-Wavelength Discovery Dossier](docs/assets/proofs/proof_01_lead_6012744383779376640_dossier.png)
+
+### Channel 0 CL2 Black-Hole Falsification Atlas (`26 / 29` Refuted, Sole Survivor `Gaia-BHOI-059`)
+![Proof 04: Channel 0 CL2 29-Target 7-Gate Falsification Atlas](docs/assets/proofs/proof_04_channel0_cl2_falsification_atlas.png)
+
+> All five high-DPI dark-observatory proof plates (`proof_01` through `proof_05`) are hosted in [`docs/assets/proofs/`](docs/assets/proofs/) and explorable in full-screen lightbox resolution on the [live 3D Observatory site](https://namandhakad712.github.io/nihan-mass-lab/).
 
 ## Phase 3 Breakthrough Highlights
 
@@ -51,6 +65,7 @@ We report the **first multi-physics identification, full Campbell MCMC validatio
 
 ## Repository Architecture
 
+- **`docs/`**: Live GitHub Pages 3D Observatory (`index.html`, `data/site_payload.json`, and 5 high-DPI visual proof plates in `assets/proofs/`).
 - **`src/nihan_mass_lab/`**: Production modules for Gaia DR4 TAP/DataLink access (`gaia_client.py`), SPHEREx DR1 + 2MASS + AllWISE forced spectrophotometry (`spherex_client.py`), multi-archive cross-matching (`archive_client.py`), `PhysicsCleanSolver` (`physics_solver.py`), orbital mechanics & scan-angle harmonic null competition (`orbit_solver.py`, `ir_veto.py`), and the 7-Gate Adversarial Skeptic Critic (`critic.py`).
 - **`harness/`**: Cryptographically locked (`harness_lock.sha256`) live-data benchmark suite (`benchmark_catalog.parquet`, `benchmark_epochs.npz`, `benchmark_seds.parquet`, `injection_suite.py`, `evaluate.py`).
 - **`scripts/`**: End-to-end Phase 3 execution scripts (`evaluate_holdout.py`, `run_discovery_sweep.py`, `run_critic_stage_b2_finalize.py`, `generate_dashboards.py`, `generate_skydex_bundle.py`).
