@@ -1250,15 +1250,27 @@ def run_full_critic_audit(
     p_eval = mcmc["period_d"]["median"] if mcmc.get("ok") else p_pred
     e_eval = mcmc["ecc"]["median"] if mcmc.get("ok") else max(0.05, min(0.94, e_pred))
 
-    # Gate 2: Gaia DR4 RV consistency
+    # Gate 2: Gaia DR4 RV consistency (with Wave 2B faint-star & CCF-outlier guards)
+    def _opt_f(key: str) -> float:
+        val = row.get(key, np.nan)
+        try:
+            return float(val) if val is not None else np.nan
+        except (TypeError, ValueError):
+            return np.nan
+
     rv_audit = evaluate_rv_gate(
         mcmc,
-        radial_velocity=float(row.get("radial_velocity", np.nan)),
-        radial_velocity_error=float(row.get("radial_velocity_error", np.nan)),
-        rv_nb_transits=float(row.get("rv_nb_transits", np.nan)),
-        rv_renormalised_gof=float(row.get("rv_renormalised_gof", np.nan)),
+        radial_velocity=_opt_f("radial_velocity"),
+        radial_velocity_error=_opt_f("radial_velocity_error"),
+        rv_nb_transits=_opt_f("rv_nb_transits"),
+        rv_renormalised_gof=_opt_f("rv_renormalised_gof"),
         rv_assumed_sb2=row.get("rv_assumed_sb2", False),
         rv_orbit_entry=rv_orbit_entry,
+        rv_chisq_pvalue=_opt_f("rv_chisq_pvalue"),
+        phot_g_mean_mag=gmag,
+        rv_nb_stat_transits=_opt_f("rv_nb_stat_transits"),
+        rv_nb_stat_transits_robust=_opt_f("rv_nb_stat_transits_robust"),
+        rv_std_dev_robust=_opt_f("rv_std_dev_robust"),
     )
 
     # Gate 3: Resilient Epoch Photometry eclipse / inner-binary veto (Gaia DR4 -> ZTF -> ASAS-SN)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone verification script for Wave 2B Super-Chandrasekhar UNVERIFIED_EPOCH_CANDIDATE bundle."""
+"""Standalone verification script for Wave 2C 7-Gate Epoch-Confirmed Super-Chandrasekhar discoveries."""
 import json
 from pathlib import Path
 import pandas as pd
@@ -8,23 +8,28 @@ HERE = Path(__file__).resolve().parent
 
 
 def main() -> None:
-    cat = pd.read_csv(HERE / "catalog.csv")
-    top3 = cat[cat["wave2b_tier"].isin(["UNVERIFIED_EPOCH_CANDIDATE", "HIGH_RISK_UNVERIFIED_EPOCH_CANDIDATE"])]
-    print(f"Loaded {len(cat)} novel Wave 2B dark binary candidates ({len(top3)} Super-Chandrasekhar top-3, epoch-pending) from {HERE.name}")
+    cat = pd.read_csv(HERE / "catalog.csv", dtype={"source_id": str})
+    w2c = pd.read_csv(HERE / "wave2c_epoch_verification.csv", dtype={"source_id": str})
+    print(f"Loaded {len(cat)} GOLD 7-gate epoch-confirmed discoveries from {len(w2c)} live DataLink-audited targets ({HERE.name})")
     cols = [
-        "source_id", "wave2b_tier", "m2_corr_mc_med_msun", "m2_p05_comb_msun", "period_d",
-        "astrometric_gof_al", "astro_scanangle_sig35", "rv_gate_wave2b", "tess_mad_pct", "delta_bic_uv_ir_cons",
+        "source_id", "ra_deg", "dec_deg", "m2_epoch_med_msun", "m2_epoch_p05_comb_msun",
+        "period_epoch_d", "sigma_jit_mas", "rhat_max_epoch", "dchi2_vs_scan", "ctrl_max_dchi2",
+        "loto_max_dp_frac", "loto_max_dm2_frac", "delta_bic_uv_ir_cons",
     ]
-    print("\nWave 2B Forensic Scorecard (All 3 HELD pending ESA Gaia DataLink epoch bootstrap):")
-    print(top3[cols].to_string(index=False))
+    print("\nWave 2C GOLD 7-Gate Epoch-Confirmed Super-Chandrasekhar Scorecard:")
+    print(cat[cols].to_string(index=False))
     sed = pd.read_csv(HERE / "lead_sed.csv")
-    print(f"\nCleanest SED (2244790053399892608) rows: {len(sed)} bands ({sed['lambda_um'].min():.3f}-{sed['lambda_um'].max():.3f} um)")
+    print(f"\nLead SED (2244790053399892608) rows: {len(sed)} bands ({sed['lambda_um'].min():.3f}-{sed['lambda_um'].max():.3f} um)")
     summary = json.loads((HERE / "summary.json").read_text())
-    assert len(top3) == 3, "Expected 3 top Super-Chandrasekhar candidates"
-    assert (top3["m2_p05_comb_msun"] > 1.40).all(), "All 3 must exceed 1.40 Msun at combined 5th percentile"
-    assert summary["submission_status"] == "HOLD_PENDING_GAIA_DATALINK_EPOCH_BOOTSTRAP"
-    assert (top3["rv_gate_wave2b"] != "CONFIRMED_RV_WOBBLE").all(), "No faint star may be claimed CONFIRMED_RV_WOBBLE"
-    print("\nVerified Wave 2B assertions: 0 faint-star RVS overclaims; 3/3 honestly held as UNVERIFIED_EPOCH_CANDIDATE pending DataLink.")
+    assert len(cat) == 2, "Expected exactly 2 GOLD 7-gate epoch-confirmed survivors"
+    assert set(cat["source_id"]) == {"2244790053399892608", "5400670862165771008"}
+    assert (cat["m2_epoch_p05_comb_msun"] > 1.40).all(), "Both must exceed 1.40 Msun at combined 5th percentile"
+    assert (cat["rhat_max_epoch"] < 1.05).all(), "Both must converge cleanly (Rhat < 1.05)"
+    assert (cat["boot_pass"] & cat["splithalf_pass"] & cat["loto_pass"] & cat["controls_pass"]).all()
+    assert (cat["gaia_phot_verdict"] == "PHOT_CLEAN").all()
+    assert (cat["rv_gate_wave2b"] != "CONFIRMED_RV_WOBBLE").all(), "No faint star RVS overclaims"
+    assert summary["submission_status"] == "READY_FOR_PR4_7GATE_EPOCH_CONFIRMED"
+    print("\nVerified all Wave 2C 7-gate assertions: 2/8 promoted to GOLD; 5223559089623567616 & 5 Tier-2 targets cleanly excluded.")
 
 
 if __name__ == "__main__":

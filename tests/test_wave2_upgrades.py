@@ -370,3 +370,55 @@ def test_uv_veto_flags_excess_when_fixed_m2_bstar_overshoots():
     assert res["delta_bic_uv_ir_nominal"] >= -10.0
     assert res["uv_ir_status"] == "UV_EXCESS_FLAGGED"
 
+
+def test_run_full_critic_audit_inherits_faint_star_rvs_guards():
+    """Wave 2C Catch #3: run_full_critic_audit must forward all_source_rvs quality columns into evaluate_rv_gate."""
+    from nihan_mass_lab.critic import run_full_critic_audit
+
+    rng = np.random.default_rng(4242)
+    n_tr = 45
+    t_days = np.sort(rng.uniform(-800.0, 800.0, n_tr))
+    psi = rng.uniform(0.0, 2.0 * np.pi, n_tr)
+    pif = np.cos(2.0 * np.pi * t_days / DAYS_PER_YEAR)
+    m1_true, m2_true, plx_true, P_true, e_true = 0.90, 2.0, 1.2, 180.0, 0.25
+    a_tot = ((m1_true + m2_true) * (P_true / DAYS_PER_YEAR) ** 2) ** (1.0 / 3.0)
+    a0_mas = a_tot * (m2_true / (m1_true + m2_true)) * plx_true
+    A, B, F, G = campbell_to_thiele_innes(a0_mas, math.radians(55.0), math.radians(30.0), math.radians(100.0))
+    e_anom = solve_kepler_e(2.0 * np.pi * (t_days - np.mean(t_days)) / P_true, e_true, n_iter=8)
+    x_orb = np.cos(e_anom) - e_true
+    y_orb = math.sqrt(1.0 - e_true * e_true) * np.sin(e_anom)
+    al = plx_true * pif + (A * x_orb + F * y_orb) * np.cos(psi) + (B * x_orb + G * y_orb) * np.sin(psi) + rng.normal(0.0, 0.05, n_tr)
+    err = np.full(n_tr, 0.05)
+
+    # Faint star (G=14.6) with 41% clipped CCF outliers must be flagged RV_LOW_SNR_OUTLIER_CORRUPTED
+    row = pd.Series({
+        "bench_id": "test_wave2c_rvs_wiring",
+        "source_id": 999999999999999999,
+        "ra": 166.8,
+        "dec": -36.1,
+        "phot_g_mean_mag": 14.57,
+        "parallax": plx_true,
+        "parallax_error": 0.04,
+        "bp_rp": 0.95,
+        "m1_msun": m1_true,
+        "radial_velocity": 12.0,
+        "radial_velocity_error": 15.0,
+        "rv_nb_transits": 34,
+        "rv_renormalised_gof": np.nan,
+        "rv_chisq_pvalue": 0.0,
+        "rv_nb_stat_transits": 34,
+        "rv_nb_stat_transits_robust": 20,
+        "rv_std_dev_robust": 68.1,
+    })
+    res = run_full_critic_audit(
+        row, t_days, psi, pif, al, err,
+        sed_sub=pd.DataFrame(),
+        p_pred=P_true,
+        e_pred=e_true,
+        m2_pred=m2_true,
+        dchi2_vs_scan=400.0,
+        fetch_live_controls=False,
+    )
+    assert res["rv_audit"]["rv_verdict"] == "RV_LOW_SNR_OUTLIER_CORRUPTED"
+
+
