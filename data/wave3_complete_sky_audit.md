@@ -49,5 +49,22 @@ Full metrics from `data/wave3_epoch_verification.csv` and `data/wave3_epoch_veri
 
 All 6 targets passed `boot_pass = 1`, `splithalf_pass = 1`, `gaia_phot_verdict = PHOT_CLEAN`, and `bright_blend_6arcsec = 0`, confirming that the **20-fold LOTO jackknife (`<= 25%`)** and **combined Stat+Sys $M_{2,p05} \ge 1.40\,M_\odot$** gates provide sharp, physical discrimination against single-transit leverage and massive ONe white-dwarf impostors.
 
+---
+
+## 4. Forensic Diagnostic on the Two Wave 3 SILVER Watchlist Systems (`data/wave3_silver_diagnostics.json`)
+
+Without relaxing the pre-registered `25%` 20-fold LOTO GOLD gate (**0 new Wave 3 GOLD remains strictly locked**), we executed a targeted forensic audit (`scripts/wave3_silver_diagnostics.py`) on `5486406346493956096` (`LOTO 27.72%`) and `441882251351598336` (`LOTO 27.44%`), measuring (a) exact 20-fold chronological-block LOTO anatomy, (b) `15` matched nearby Gaia DR4 single-star field controls, and (c) `36" × 36"` optical sky cutouts (`PS1_i` / `DESI_DR10` / `DSS2_red`) plus `15"` Gaia DR4 neighbor cones:
+
+| Gaia DR4 `source_id` | Worst LOTO Fold Anatomy | Max $\vert z\vert$ (All Transits) | 15 Matched Field Controls ($\Delta\chi^2_{\mathrm{scan}}$) | `36"` Cutouts & `15"` Gaia Cone | Forensic Verdict |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| **`5486406346493956096`** (`G=16.57`, `P=79.86 d`, `72 tr`) | Fold #2 (`4` tr, $t\in[-786.2,-624.1]\text{ d}$, $\phi\in[0.556,0.979]$): $e: 0.018\to 0.091$, $\varpi: 1.286\to 1.265\text{ mas}$ (`-1.6%`), $M_2\to 2.584\,M_\odot$ (`28.23%`; `27.72%` in pipeline); fold $\max\vert z\vert = 2.2\sigma$ | `2.40σ` (`RMS = 0.1565 mas`) | `n = 15`: **`224.61`** vs `ctrl_max = 20.53` (**`10.94×`**, PASS) | `DSS2_red` clean (Dec `-56.9°`, outside PS1/DESI); `1` faint star in `15"` (`7.23"`, `G=20.98`, `+4.40 mag`) | Unblended, glitch-free orbit with elevated jitter ($\sigma_{\mathrm{jit}}=0.0672\text{ mas}$) and eccentricity/scan-angle leverage; remains **SILVER Watchlist** |
+| **`441882251351598336`** (`G=17.77`, `P=1024.48 d`, `69 tr`) | Fold #4 (`4` tr, $t\in[-384.5,-259.2]\text{ d}$, non-periastron $\phi\in[0.289,0.411]$): unconstrained linear-fit $\varpi: 1.045\to 0.952\text{ mas}$ (**`-8.9%`**), inflating $M_2\propto\varpi^{-3}$ (`27.44%` in pipeline); fold $\max\vert z\vert = 1.51\sigma$ | `2.16σ` (`RMS = 0.2995 mas`) | `n = 15`: **`416.36`** vs `ctrl_max = 21.77` (**`19.13×`**, PASS) | `PS1_i` & `DSS2_red` clean circular PSF; `2` faint stars in `15"` (`8.74"`, `G=19.54`, `+1.77 mag`; `14.71"`, `G=19.38`, `+1.60 mag`) | Unblended, spotless jitter ($\sigma_{\mathrm{jit}}=0.0184\text{ mas}$, $M_{2,p05,\mathrm{iso}}=1.492\,M_\odot$); faint-star parallax-orbit leverage over `~1.8` DR4 cycles; prime **Gaia DR5 / 8–10m RV secondary watchlist** target |
+
+**Diagnostic Takeaway:** Neither SILVER system is caused by a single bad transit (`max |z| <= 2.4 sigma`) or optical blending (`0` bright neighbors within `15"`), and both beat `15` matched single-star controls by `10.9×–19.1×`. Both are genuinely limited by faint-star (`G = 16.57–17.77`) parallax-orbit scan leverage across the 66-month DR4 baseline, validating our decision to keep `0` new Wave 3 GOLD while preserving `441882251351598336` on the Gaia DR5 watchlist.
+
+---
+
 * **Visual Summary:** `docs/assets/proofs/wave3_sky_completeness_funnel.png` (`.svg`)
 * **Archival RV Hunt Audit:** `data/wave3_archival_rv_hunt.csv` (`20/20` spectroscopic archives OK, `0` archival spectra within `5"` for all 5 Wave 1/2C targets).
+* **SILVER Watchlist Forensic JSON:** `data/wave3_silver_diagnostics.json`
+

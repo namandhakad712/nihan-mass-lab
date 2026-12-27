@@ -18,14 +18,14 @@ Our 7-gate Gaia DR4 `EPOCH_ASTROMETRY` + `EPOCH_PHOTOMETRY` + NASA SPHEREx DR1 i
 
 ## 2. Target Coordinates, Ephemeris Verification & 2027 Observatory Summary
 
-All orbital ephemerides were propagated forward into **calendar year 2027 (`MJD 61406.0–61771.0`)** from `2,800` posterior draws of our 4-chain collapsed block-Gibbs Campbell MCMC fit to live Gaia DR4 `EPOCH_ASTROMETRY` (`scripts/wave3_task_b_observing_2027.py`). Periastron phase cross-checks against ESA's official `gaiadr4.nss_two_body_orbit.t_periastron` agree to **`-0.00 ± 0.68 d`** (`6012744383779376640`), **`-0.37 ± 5.36 d`** (`2244790053399892608`), and **`+3.44 ± 14.96 d`** (`5400670862165771008`). *(Note: `5923703183421288064` is nearly circular with $e = 0.019$, so its periastron angle $\omega$ is weakly constrained with $\hat{R}_{\max} = 1.074$, while its 2027 orbital velocity drift remains tightly predicted at `4.48 km/s`.)*
+All orbital ephemerides were propagated forward into **calendar year 2027 (`MJD 61406.0–61771.0`)** from `2,800` posterior draws of our 4-chain collapsed block-Gibbs Campbell MCMC fit to live Gaia DR4 `EPOCH_ASTROMETRY` (`scripts/wave3_task_b_observing_2027.py`), loading exact canonical primary masses ($M_1$) and parallax zero-points directly from `data/wave2c_epoch_verification.json` and Wave 1 `summary.json`. Periastron phase cross-checks against ESA's official `gaiadr4.nss_two_body_orbit.t_periastron` agree to **`-0.00 ± 0.68 d`** (`6012744383779376640`), **`-0.37 ± 5.36 d`** (`2244790053399892608`), and **`+3.44 ± 14.96 d`** (`5400670862165771008`). *(Note: `5923703183421288064` is nearly circular with $e = 0.019$, so its periastron angle $\omega$ is weakly constrained with $\hat{R}_{\max} = 1.074$, while its 2027 orbital velocity drift remains tightly predicted at `4.52 km/s`.)*
 
-| Gaia DR4 `source_id` | Discovery Tier | RA / Dec (ICRS J2017.5) | $G$ (mag) / $BP-RP$ (mag) | $P$ (d) | $e$ | $K_1$ (km s$^{-1}$) | 2027 RV Swing (km s$^{-1}$) | Systemic RV $\gamma_{\mathrm{Gaia}}$ (km s$^{-1}$) | Prime 2027 Facilities (Airmass < 2.0) |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`2244790053399892608`** | **Wave 2C GOLD #1** | `20h13m28.1s +64d39m59.5s` (`303.367060, +64.666533`) | `15.230` / `1.059` | `67.427 ± 0.061` | `0.201` | `35.53 ± 5.32` | **`65.17`** | `-20.82 ± 4.73` | **ARIES 3.6m DOT**, **IIA 2m HCT**, **Palomar 5m**, **Keck 10m** |
-| **`5400670862165771008`** | **Wave 2C GOLD #2** | `11h07m18.0s -36d06m52.4s` (`166.824955, -36.114552`) | `16.314` / `1.017` | `423.100 ± 1.662` | `0.321` | `24.24 ± 2.54` | **`45.71`** | Not measured by Gaia RVS | **ESO VLT 8.2m**, **Keck 10m** (Jan–May, Dec) |
-| **`5923703183421288064`** | **Wave 1 GOLD** | `17h05m41.5s -54d14m29.2s` (`256.423029, -54.241435`) | `13.839` / `1.356` | `1435.72 ± 4.56` | `0.019` | `4.00 ± 0.39` | **`4.48`** | `+39.32 ± 1.22` | **ESO VLT 8.2m** (ESPRESSO / UVES) |
-| `6012744383779376640` | Wave 1 (*Stahl 2026 indep.*) | `15h34m24.4s -36d42m46.6s` (`233.601703, -36.712937`) | `13.037` / `1.240` | `344.893 ± 0.119` | `0.408` | `20.52 ± 0.21` | **`41.00`** | `+16.55` (DR4 NSS) | **ESO VLT 8.2m**, **Keck 10m** (Feb–Jul) |
+| Gaia DR4 `source_id` | Discovery Tier | RA / Dec (ICRS J2017.5) | $G$ / $BP-RP$ (mag) | Canonical $M_1$ / $M_2$ ($M_\odot$) | $P$ (d) | $e$ | $K_1$ (km s$^{-1}$) | 2027 RV Swing (km s$^{-1}$) | Systemic RV $\gamma_{\mathrm{Gaia}}$ (km s$^{-1}$) | Prime 2027 Facilities (Airmass < 2.0) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`2244790053399892608`** | **Wave 2C GOLD #1** | `20h13m28.1s +64d39m59.5s` (`303.367060, +64.666533`) | `15.230` / `1.059` | `0.922` / **`1.954`** | `67.427 ± 0.061` | `0.201` | `35.53 ± 5.32` | **`65.17`** | `-20.82 ± 4.73` | **ARIES 3.6m DOT**, **IIA 2m HCT**, **Palomar 5m**, **Keck 10m** |
+| **`5400670862165771008`** | **Wave 2C GOLD #2** | `11h07m18.0s -36d06m52.4s` (`166.824955, -36.114552`) | `16.314` / `1.017` | `0.759` / **`1.797`** | `423.100 ± 1.662` | `0.321` | `24.24 ± 2.54` | **`45.71`** | Not measured by Gaia RVS | **ESO VLT 8.2m**, **Keck 10m** (Jan–May, Dec) |
+| **`5923703183421288064`** | **Wave 1 GOLD** | `17h05m41.5s -54d14m29.2s` (`256.423029, -54.241435`) | `13.839` / `1.356` | `0.807` / **`1.225`** | `1435.72 ± 4.56` | `0.019` | `4.03 ± 0.40` | **`4.52`** | `+39.32 ± 1.22` | **ESO VLT 8.2m** (ESPRESSO / UVES) |
+| `6012744383779376640` | Wave 1 (*Stahl 2026 indep.*) | `15h34m24.4s -36d42m46.6s` (`233.601703, -36.712937`) | `13.037` / `1.240` | `0.634` / **`1.225`** | `344.893 ± 0.119` | `0.408` | `20.63 ± 0.21` | **`41.22`** | `+16.55` (DR4 NSS) | **ESO VLT 8.2m**, **Keck 10m** (Feb–Jul) |
 
 ---
 
@@ -45,7 +45,7 @@ All orbital ephemerides were propagated forward into **calendar year 2027 (`MJD 
 Full machine-readable schedule: `observing/ephemeris_2027.csv`. Below are the **highest-value dark-time observable quadrature windows in 2027** (Branch A uses $\omega$; Branch B uses $\omega + \pi$; the quadrature date and total peak-to-peak swing $2K_1$ are invariant under this reflection):
 
 ### Priority 1 — `Gaia DR4 2244790053399892608` (ARIES 3.6m DOT / IIA 2m HCT / Palomar / Keck)
-* **Why Priority 1:** Short `67.43 d` period yields **9 observable dark-time quadratures** between March and December 2027 (`11` total in 2027) with a massive **`65.17 km/s`** peak-to-peak swing (`Branch A: +41.76 / -29.03 km/s`; `Branch B: -41.76 / +29.03 km/s`) at `G = 15.23`.
+* **Why Priority 1:** Short `67.43 d` period (`M1 = 0.922 Msun`, canonical `M2 = 1.954 Msun`, `M2,p05,comb = 1.646 Msun`, `M2,p05,iso = 1.599 Msun`) yields **9 observable dark-time quadratures** between March and December 2027 (`11` total in 2027) with a massive **`65.17 km/s`** peak-to-peak swing (`Branch A: +41.8 / -29.0 km/s`; `Branch B: -41.8 / +29.0 km/s`) at `G = 15.23`.
 * **Recommended 3-Epoch Strategy (Total on-sky integration ~1.5–2.0 hr on a 3.6m–5m class telescope):**
   * **Epoch 1 (Quadrature $Q^+$):** **2027-05-24 ± 3.7 d** (`MJD 61549.84`) or **2027-07-31 ± 3.7 d** (`MJD 61617.26`) — peak dark-time altitude (`am ~ 1.18–1.23` at DOT/HCT/Palomar).
   * **Epoch 1b (24–36 hr after Epoch 1):** Take a second spectrum ~1.4 days later (half the `2.795 d` TESS period) to **immediately rule out or detect any inner `2.795 d` RS CVn / BY Dra triple** on the primary!
@@ -55,19 +55,21 @@ Full machine-readable schedule: `observing/ephemeris_2027.csv`. Below are the **
   * `Q-`: `2027-04-21` (±5.1 d, all 4), `2027-06-27` (±5.1 d, all 4), `2027-09-03` (±5.2 d, all 4), `2027-11-09` (±5.2 d, all 4).
 
 ### Priority 2 — `Gaia DR4 5400670862165771008` (ESO VLT 8.2m UVES / X-Shooter or Magellan MagE / MIKE)
-* **Why Priority 2:** Clean 7-gate Super-Chandrasekhar candidate (`M2 = 1.91 Msun`, $P = 423.10\text{ d}$, `45.71 km/s` swing) at `G = 16.31`, passing straight overhead at Paranal (`am = 1.02`, `9.0 h/night`).
+* **Why Priority 2:** Clean 7-gate Super-Chandrasekhar candidate (`M1 = 0.759 Msun`, canonical `M2 = 1.797 Msun`, `M2,p05,comb = 1.416 Msun`, `M2,p05,iso = 1.381 Msun` at conservative `+0.0575 mas` ZP; $P = 423.10\text{ d}$, `45.71 km/s` swing) at `G = 16.31`, passing straight overhead at Paranal (`am = 1.02`, `9.0 h/night`).
+* **Acquisition & Slit-Angle Instruction (CRITICAL):** **Orient spectrograph slit East–West ($\mathrm{PA} = 90^\circ$) on `5400670862165771008`** to keep the `+3.26 mag` red field neighbor located `5.05"` due North (visibly elongating the northern PSF edge inside the `10"` circle on `observing/finder_charts_2027.png`) completely off the slit.
 * **Recommended 2-Epoch Strategy (Total on-sky ~1.0 hr on VLT X-Shooter / UVES or Magellan MagE):**
-  * **Epoch 1 (Near $Q^-$):** **2027-06-17 ± 18.1 d** (`MJD 61573.53`, `v_orb = -19.33 / +19.33 km/s`) — directly observable from VLT (window closes `2027-07-12`).
+  * **Epoch 1 (Near $Q^-$):** **2027-06-17 ± 18.1 d** (`MJD 61573.53`, `v_orb = -19.3 / +19.3 km/s`) — directly observable from VLT (window closes `2027-07-12`).
   * **Epoch 2 (Rising toward/past $Q^+$):** **2027-11-25 to 2027-12-15** (right after VLT re-acquisition on `2027-11-24`, immediately following the `2027-11-10 ± 18.5 d` daytime-conjunction $Q^+$ peak, still within `~23–27 km/s` of peak velocity -> yields `> 40 km/s` baseline RV swing relative to June!).
 
 ### Priority 3 — `Gaia DR4 5923703183421288064` (ESO VLT 8.2m ESPRESSO / UVES or Magellan MIKE)
-* **Why Priority 3:** Bright `G = 13.84` K-dwarf in a wide circular `1435.7 d` orbit (`K1 = 4.00 ± 0.39 km/s`), requiring high-resolution echelle spectroscopy ($R \ge 30{,}000$, $\sigma_{\mathrm{RV}} \le 0.1\text{ km s}^{-1}$) to track its smooth `4.48 km/s` velocity ramp across 2027.
+* **Why Priority 3:** Bright `G = 13.84` K-dwarf (`M1 = 0.807 Msun`, canonical `M2 = 1.225 Msun`, `M2,p05,comb = 1.159 Msun`) in a wide circular `1435.7 d` orbit (`K1 = 4.03 ± 0.40 km/s`), requiring high-resolution echelle spectroscopy ($R \ge 30{,}000$, $\sigma_{\mathrm{RV}} \le 0.1\text{ km s}^{-1}$) to track its smooth `4.52 km/s` velocity ramp across 2027.
 * **Recommended 2-Epoch Strategy (VLT window `2027-02-07` to `2027-10-05`, min am `1.15`):**
   * **Epoch 1:** Late February 2027 (`2027-02-15` to `2027-03-01`) near window opening.
   * **Epoch 2:** Late September 2027 (`2027-09-15` to `2027-10-01`) near window closing — spans ~7 months and captures **`~3.0 km/s`** monotonic acceleration (`> 30 sigma` on ESPRESSO/UVES/MIKE).
 
 ### Reference Target — `Gaia DR4 6012744383779376640` (*Independently identified by Stahl 2026, Zenodo 24910217*)
-* **Observable `Q-` Quadrature:** **2027-04-05 ± 2.1 d** (`MJD 61501.00`, `v_orb = -13.86 / +13.86 km/s`) — observable from both **ESO VLT** (`am 1.02`) and **Keck 10m** (`am 1.82`). `Q+` (`2027-11-21 ± 1.5 d`) falls in daytime conjunction; pairing `2027-04-05` with late August / early September 2027 (`VLT`) captures `> 25 km/s` velocity change.
+* **Canonical Parameters:** `M1 = 0.634 Msun`, `M2 = 1.225 Msun` (`M2,p05,comb = 1.165 Msun`), `P = 344.893 ± 0.119 d`, `K1 = 20.63 ± 0.21 km/s`.
+* **Observable `Q-` Quadrature:** **2027-04-05 ± 2.1 d** (`MJD 61501.00`, `v_orb = -13.9 / +13.9 km/s`) — observable from both **ESO VLT** (`am 1.02`) and **Keck 10m** (`am 1.82`). `Q+` (`2027-11-21 ± 1.5 d`) falls in daytime conjunction; pairing `2027-04-05` with late August / early September 2027 (`VLT`) captures `> 25 km/s` velocity change.
 
 ---
 

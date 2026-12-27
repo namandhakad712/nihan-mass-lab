@@ -94,18 +94,45 @@ OBSERVATORIES = {
     },
 }
 
+def _load_canonical_params() -> Dict[int, Dict[str, float]]:
+    """Load canonical (m1_msun, plx_zp_mas, m2_pub_msun) from Wave 2C and Wave 1 published JSONs."""
+    out: Dict[int, Dict[str, float]] = {}
+    w2c_path = ROOT / "data" / "wave2c_epoch_verification.json"
+    w2c = json.loads(w2c_path.read_text(encoding="utf-8"))
+    for sid_s in ("2244790053399892608", "5400670862165771008"):
+        rec = w2c["targets"][sid_s]
+        out[int(sid_s)] = {
+            "m1_msun": float(rec["m1_msun"]),
+            "plx_zp_mas": float(rec["plx_zp_mas"]),
+            "m2_pub_msun": float(rec["mcmc_epoch"]["m2_msun"]["median"]),
+            "m2_pub_p05_comb": float(rec["mcmc_epoch"]["m2_p05_combined"]),
+        }
+    w1_path = ROOT / "findings" / "code" / "gaia-dr4-spherex-6012744383779376640-compact-binaries" / "summary.json"
+    w1 = json.loads(w1_path.read_text(encoding="utf-8"))
+    for cand in w1["candidates"]:
+        sid = int(cand["source_id"])
+        out[sid] = {
+            "m1_msun": float(cand["m1_msun"]),
+            "plx_zp_mas": 0.0,  # Wave 1 published summary used raw Gaia DR4 parallax (ZP = 0.0 mas)
+            "m2_pub_msun": float(cand["m2_med_msun"]),
+            "m2_pub_p05_comb": float(cand["m2_p05_combined_msun"]),
+        }
+    return out
+
+
+CANONICAL = _load_canonical_params()
+
 TARGETS_CFG = [
     {
         "source_id": 2244790053399892608,
         "short_name": "Gaia DR4 224479...2608",
         "wave": "Wave 2C GOLD #1",
         "astro_path": SCRATCH / "cache" / "astro_2244790053399892608.npz",
-        "m1_msun": 0.922,
-        "plx_zp_mas": 0.0571,
+        "m1_msun": CANONICAL[2244790053399892608]["m1_msun"],
+        "plx_zp_mas": CANONICAL[2244790053399892608]["plx_zp_mas"],
+        "m2_pub_msun": CANONICAL[2244790053399892608]["m2_pub_msun"],
         "p_init": 67.447069,
         "e_init": 0.197271,
-        "gamma_kms": -20.82,
-        "gamma_err_kms": 4.73,
         "priority_note": "Primary Northern-sky Super-Chandrasekhar NS candidate (ARIES DOT / IIA HCT / Keck prime target; 2.795 d TESS spot test)",
     },
     {
@@ -113,25 +140,23 @@ TARGETS_CFG = [
         "short_name": "Gaia DR4 540067...1008",
         "wave": "Wave 2C GOLD #2",
         "astro_path": SCRATCH / "cache" / "astro_5400670862165771008.npz",
-        "m1_msun": 0.946,
-        "plx_zp_mas": 0.0575,
+        "m1_msun": CANONICAL[5400670862165771008]["m1_msun"],
+        "plx_zp_mas": CANONICAL[5400670862165771008]["plx_zp_mas"],
+        "m2_pub_msun": CANONICAL[5400670862165771008]["m2_pub_msun"],
         "p_init": 422.767814,
         "e_init": 0.360885,
-        "gamma_kms": float("nan"),
-        "gamma_err_kms": float("nan"),
-        "priority_note": "Southern-sky Super-Chandrasekhar compact binary (VLT/Magellan prime target; low-altitude southern horizon from DOT/HCT)",
+        "priority_note": "Southern-sky Super-Chandrasekhar compact binary (VLT/Magellan prime target; orient slit PA=90 deg E-W to exclude +3.26 mag red star 5.05 arcsec N)",
     },
     {
         "source_id": 5923703183421288064,
         "short_name": "Gaia DR4 592370...8064",
         "wave": "Wave 1 GOLD",
         "astro_path": SCRATCH / "cache" / "astro_5923703183421288064.npz",
-        "m1_msun": 0.653,
-        "plx_zp_mas": 0.0300,
+        "m1_msun": CANONICAL[5923703183421288064]["m1_msun"],
+        "plx_zp_mas": CANONICAL[5923703183421288064]["plx_zp_mas"],
+        "m2_pub_msun": CANONICAL[5923703183421288064]["m2_pub_msun"],
         "p_init": 1441.630920,
         "e_init": 0.017571,
-        "gamma_kms": 39.32,
-        "gamma_err_kms": 1.22,
         "priority_note": "Bright (G=13.84) wide-orbit K-dwarf dark companion (VLT/Magellan ESPRESSO/MIKE target; K1~4 km/s)",
     },
     {
@@ -139,13 +164,12 @@ TARGETS_CFG = [
         "short_name": "Gaia DR4 601274...6640",
         "wave": "Wave 1 (Stahl 2026 indep.)",
         "astro_path": SCRATCH / "cache" / "astro_6012744383779376640.npz",
-        "m1_msun": 1.076,
-        "plx_zp_mas": 0.0300,
+        "m1_msun": CANONICAL[6012744383779376640]["m1_msun"],
+        "plx_zp_mas": CANONICAL[6012744383779376640]["plx_zp_mas"],
+        "m2_pub_msun": CANONICAL[6012744383779376640]["m2_pub_msun"],
         "p_init": 344.918,
-        "e_init": 0.431,
-        "gamma_kms": -19.50,
-        "gamma_err_kms": 5.00,
-        "priority_note": "Bright (G=13.04) lower-mass-gap candidate (independently identified by Stahl 2026, Zenodo 24910217; VLT/Magellan)",
+        "e_init": 0.4071,
+        "priority_note": "Bright (G=13.04) massive WD/NS candidate (independently identified by Stahl 2026, Zenodo 24910217; VLT/Magellan)",
     },
 ]
 
@@ -516,7 +540,11 @@ def fetch_finder_cutout_and_guide_stars(ra_deg: float, dec_deg: float, source_id
             print(f"  HiPS2FITS attempt {attempt+1} failed for {source_id}: {exc}")
             time.sleep(2.0)
 
-    # Fetch nearby Gaia DR4 stars within 55" for accurate offset guide-star annotation
+    # Fetch nearby Gaia DR4 stars within 55" for accurate offset guide-star annotation (cached locally)
+    gcache = SCRATCH / "cache" / f"guides_{source_id}.csv"
+    if gcache.exists() and gcache.stat().st_size > 20:
+        gdf = pd.read_csv(gcache)
+        return img_arr, gdf
     adql = f"""
     SELECT TOP 12 source_id, ra, dec, phot_g_mean_mag, bp_rp,
            DISTANCE(POINT('ICRS', {ra_deg:.6f}, {dec_deg:.6f}), POINT('ICRS', ra, dec))*3600.0 AS sep_arcsec
@@ -526,7 +554,9 @@ def fetch_finder_cutout_and_guide_stars(ra_deg: float, dec_deg: float, source_id
     ORDER BY phot_g_mean_mag ASC
     """
     try:
-        gdf = tap_query(adql, timeout=45, max_retries=4)
+        gdf = tap_query(adql, timeout=45, max_retries=6)
+        if len(gdf) > 0:
+            gdf.to_csv(gcache, index=False)
     except Exception as exc:
         print(f"  Guide star query failed for {source_id}: {exc}")
         gdf = pd.DataFrame()
@@ -832,6 +862,8 @@ def main() -> None:
         astro = load_or_fetch_astro(cfg)
         t_ref = float(astro["t_ref_tcb_days"])
 
+        plx_prior = float(row["nss_parallax"]) if pd.notna(row.get("nss_parallax")) else float(row["parallax"])
+        plx_err_prior = float(row["nss_parallax_error"]) if pd.notna(row.get("nss_parallax_error")) else float(row["parallax_error"])
         mcmc = run_mcmc_with_draws(
             t_days=np.asarray(astro["transit_t_days"], dtype=np.float64),
             psi_rad=np.asarray(astro["transit_scan_rad"], dtype=np.float64),
@@ -839,8 +871,8 @@ def main() -> None:
             al_mas=np.asarray(astro["transit_al_mas"], dtype=np.float64),
             err_mas=np.asarray(astro["transit_err_mas"], dtype=np.float64),
             m1_msun=cfg["m1_msun"],
-            parallax_cat=float(row["parallax"]),
-            parallax_err_cat=float(row["parallax_error"]),
+            parallax_cat=plx_prior,
+            parallax_err_cat=plx_err_prior,
             p_init=float(row["period"]),
             e_init=float(row["eccentricity"]),
             plx_zp_mas=cfg["plx_zp_mas"],
@@ -856,7 +888,8 @@ def main() -> None:
         K1_med = float(np.median(dr["k1"]))
         K1_sig = float(np.percentile(dr["k1"], 84) - np.percentile(dr["k1"], 16)) / 2.0
         m2_med = float(np.median(dr["m2"]))
-        print(f"  MCMC OK: n={mcmc['n_draws']}, Rhat={mcmc['rhat_max']:.4f}, P={P_med:.3f}+/-{P_sig:.3f}d, e={e_med:.3f}, K1={K1_med:.2f}+/-{K1_sig:.2f} km/s, M2={m2_med:.3f} Msun")
+        m2_pub = float(cfg["m2_pub_msun"])
+        print(f"  MCMC OK: n={mcmc['n_draws']}, Rhat={mcmc['rhat_max']:.4f}, P={P_med:.3f}+/-{P_sig:.3f}d, e={e_med:.3f}, K1={K1_med:.2f}+/-{K1_sig:.2f} km/s, M1={cfg['m1_msun']:.4f}, M2_pub={m2_pub:.3f} (ephem_fit={m2_med:.3f}) Msun")
 
         ephem = compute_2027_rv_and_quadratures(
             dr, t_ref, mcmc["t_mean_rel_d"], float(row["t_periastron"]), float(row["period"])
@@ -906,10 +939,13 @@ def main() -> None:
                 "dec_deg": round(float(row["dec"]), 6),
                 "phot_g_mean_mag": round(float(row["phot_g_mean_mag"]), 3),
                 "bp_rp": round(float(row["bp_rp"]), 3),
+                "m1_msun": round(float(cfg["m1_msun"]), 4),
+                "plx_zp_mas": round(float(cfg["plx_zp_mas"]), 4),
                 "period_d_med": round(P_med, 4),
                 "period_d_sig": round(P_sig, 4),
                 "ecc_med": round(e_med, 4),
-                "m2_med_msun": round(m2_med, 3),
+                "m2_med_msun": round(m2_pub, 3),
+                "m2_ephem_mcmc_msun": round(m2_med, 3),
                 "k1_kms_med": round(K1_med, 2),
                 "k1_kms_sig": round(K1_sig, 2),
                 "gamma_gaia_kms": round(float(row["radial_velocity"]), 2) if pd.notna(row["radial_velocity"]) else None,
@@ -934,6 +970,9 @@ def main() -> None:
             "dec_deg": float(row["dec"]),
             "phot_g_mean_mag": float(row["phot_g_mean_mag"]),
             "bp_rp": float(row["bp_rp"]),
+            "m1_msun": float(cfg["m1_msun"]),
+            "plx_zp_mas": float(cfg["plx_zp_mas"]),
+            "m2_pub_msun": m2_pub,
             "gamma_gaia_kms": float(row["radial_velocity"]) if pd.notna(row["radial_velocity"]) else None,
             "gamma_gaia_err_kms": float(row["radial_velocity_error"]) if pd.notna(row["radial_velocity_error"]) else None,
             "P_med": P_med,
@@ -963,15 +1002,19 @@ def main() -> None:
             "ra_deg": round(res["ra_deg"], 6),
             "dec_deg": round(res["dec_deg"], 6),
             "phot_g_mean_mag": round(res["phot_g_mean_mag"], 3),
+            "m1_msun": round(res["m1_msun"], 4),
+            "plx_zp_mas": round(res["plx_zp_mas"], 4),
             "P_med_d": round(res["P_med"], 4),
             "P_sig_d": round(res["P_sig"], 4),
             "e_med": round(res["e_med"], 4),
             "K1_med_kms": round(res["K1_med"], 2),
             "K1_sig_kms": round(res["K1_sig"], 2),
-            "m2_med_msun": round(res["m2_med"], 3),
+            "m2_med_msun": round(res["m2_pub_msun"], 3),
+            "m2_ephem_mcmc_msun": round(res["m2_med"], 3),
             "rhat_max": round(res["rhat_max"], 4),
             "tp_phase_diff_vs_nss_d": round(res["ephem"]["tp_phase_diff_med_d"], 2),
             "span_2027_kms": round(res["ephem"]["span_2027_kms"], 2),
+            "priority_note": res["priority_note"],
             "quadratures_2027": res["ephem"]["quadratures_2027"],
             "visibility": {
                 ok: {k: v for k, v in vv.items() if k not in ("sample_mjds", "hours_dark_am_lt2")}
