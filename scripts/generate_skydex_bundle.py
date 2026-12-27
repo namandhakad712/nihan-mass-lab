@@ -253,7 +253,7 @@ viewer_data:
     y_label: "Flux Density [mJy]"
     x_log: true
     series:
-      - name: "Measured SED (Gaia + SPHEREx DR1 + 2MASS + AllWISE)"
+      - label: "Measured SED (Gaia + SPHEREx DR1 + 2MASS + AllWISE)"
         points: {json.dumps(sed_points)}
 reproduce:
   command: "python3 findings/code/{slug}/analyze.py"
@@ -390,7 +390,7 @@ viewer_data:
     y_label: "SPHEREx+IR Delta BIC_IR (clipped [-150, 400])"
     y_ref: 10.0
     series:
-      - name: "Gaia DR4 Channel 0 CL2 BH Candidates (N=29)"
+      - label: "Gaia DR4 Channel 0 CL2 BH Candidates (N=29)"
         points: {json.dumps(pts_ch0)}
 reproduce:
   command: "python3 findings/code/{slug2}/analyze.py"
