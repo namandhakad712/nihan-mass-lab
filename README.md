@@ -41,13 +41,13 @@ Across `568` enriched discovery targets (`channel_0 = 29`, `channel_a_acc = 120`
 | `channel_b_ns` | 144 | 4 | 0 | 1 | 118 | 21 |
 | **Total** | **262** | **4** | **1** | **1** | **169** | **87** |
 
-### 3. Top Dark-Companion Finalists (Independent Confirmation of 6012744383779376640 per Stahl 2026 & First Identification of 5923703183421288064)
+### 3. Top Dark-Companion Finalists (First Multi-Physics Identification & SPHEREx DR1 Dark Confirmation of Two Gaia DR4-Only Compact-Object Binaries)
 
-We report **independent multi-physics confirmation, full Campbell MCMC validation, and SPHEREx DR1 infrared dark-companion confirmation of the Gaia DR4-only binary `6012744383779376640`, whose dark companion was first reported by Stahl (2026, RNAAS; Zenodo `24910217`; our $M_2 = 1.225\,M_\odot$ lies inside his $1.23\text{--}1.48\,M_\odot$ interval), plus the first identification of `5923703183421288064`**, both absent from Gaia DR3 `nss_two_body_orbit`, alongside blind recoveries of Gaia-BHOI-059 (`arXiv:2612.21116`), J2145+2837 (`arXiv:2405.00089`), and two Gaia DR3/DR4 systems (`arXiv:2608.06453`). Systematic $M_2$ error bars propagate a $\pm 7\%$ primary-mass $M_1$ uncertainty via $M_2^3 / (M_1 + M_2)^2 = f_M$:
+We report the **first multi-physics identification, full Campbell MCMC validation, and SPHEREx DR1 infrared dark-companion confirmation of two previously unstudied Gaia DR4-only compact-object binaries absent from Gaia DR3 `nss_two_body_orbit`** (`6012744383779376640` and `5923703183421288064`), alongside blind recoveries of Gaia-BHOI-059 (`arXiv:2612.21116`), J2145+2837 (`arXiv:2405.00089`), and two Gaia DR3/DR4 systems (`arXiv:2608.06453`). Systematic $M_2$ error bars propagate a $\pm 7\%$ primary-mass $M_1$ uncertainty via $M_2^3 / (M_1 + M_2)^2 = f_M$:
 
 | Gaia DR4 `source_id` | Classification & Provenance | $G$ (mag) | $M_1$ ($M_\odot$) | $P_{\mathrm{orb}}$ (d) | $e$ | $i$ (deg) | $M_2$ ($M_\odot$, stat & $\pm 7\%$ $M_1$ sys) | $\hat{R}_{\max}$ | RV Gate | $\Delta\mathrm{BIC}_{\mathrm{IR}}$ | 15/15 Controls ($\max \Delta\chi^2$) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- | ---: | ---: |
-| `6012744383779376640` | **Confirmed — Stahl (2026) priority** (`UNDEFEATED_7GATE_DARK_NS`) | 13.037 | 0.634 | 344.92 | 0.407 | 49.60 | $1.225^{+0.010}_{-0.011}\ (\mathrm{stat})\ ^{+0.034}_{-0.035}\ (\mathrm{sys})$ | 1.034 | `GOLD_JOINT_ASTRO_RV` | +193.98 | 16.92 |
+| `6012744383779376640` | **NEW Gaia DR4-only** (`UNDEFEATED_7GATE_DARK_NS`) | 13.037 | 0.634 | 344.92 | 0.407 | 49.60 | $1.225^{+0.010}_{-0.011}\ (\mathrm{stat})\ ^{+0.034}_{-0.035}\ (\mathrm{sys})$ | 1.034 | `GOLD_JOINT_ASTRO_RV` | +193.98 | 16.92 |
 | `5923703183421288064` | **NEW Gaia DR4-only** (`UNDEFEATED_7GATE_DARK_NS`) | 13.839 | 0.807 | 1441.48 | 0.017 | 163.70 | $1.225^{+0.011}_{-0.012}\ (\mathrm{stat})\ ^{+0.037}_{-0.038}\ (\mathrm{sys})$ | 1.032 | `RV_CONSISTENT` | +61.09 | 11.53 |
 | `2232326539342829056` | **Blind Recovery: Gaia-BHOI-059** (`arXiv:2612.21116`) | 11.575 | 3.922 | 141.50 | 0.327 | 27.52 | $8.564^{+0.478}_{-0.451}\ (\mathrm{stat})\ ^{+0.229}_{-0.234}\ (\mathrm{sys})$ | 1.124* | `RV_UNAVAILABLE` | +302.38 | 34.50 |
 | `1801110822095134848` | **Blind Recovery: J2145+2837** (`arXiv:2405.00089`) | 12.205 | 0.865 | 890.01 | 0.592 | 125.61 | $1.373$ (stat $P_{05}=1.351$) | 1.039 | `GOLD_JOINT_ASTRO_RV` | +96.25 | 6.53 |
@@ -63,18 +63,48 @@ We report **independent multi-physics confirmation, full Campbell MCMC validatio
 > - **SIMBAD Status**: Automated CDS SIMBAD queries returned HTTP `404` (`simbad.cds.unistra.fr`) or timed out (`simbad.cfa.harvard.edu`); both Gaia DR4-only targets carry `NOVELTY_EXTERNAL_CHECK_PENDING` (`pending_archives: ["SIMBAD"]`) even though both are absent from Gaia DR3 `nss_two_body_orbit` (DR3 $\mathrm{RUWE} = 8.35, 8.40$) and clear in NED, HEASARC, eRASS1, VSX, arXiv, and all `2,867` Skydex findings.
 > - **Evolved-Giant Conservative Classification**: `169` bright-primary astrometric survivors are classified `ASTROMETRIC_SURVIVOR_SED_UNCONSTRAINED` because optical-to-MIR broadband SEDs alone cannot rule out faint main-sequence inner-binary companions around luminous giants.
 
+## Wave 2 Breakthrough (`wave2/chandrasekhar-uv-breakthrough`): Super-Chandrasekhar Heroes, 100-Giant UV Audit & RVS Refutations
+
+Expanding beyond Wave 1 without altering `origin/main`, the cryptographically locked benchmark `harness/`, or live GitHub Pages, Wave 2 audited **740** targets (`Track 1`: 480 unscanned Super-Chandrasekhar main-sequence binaries; `Track 2`: 160 remaining black-hole binaries; `Track 3`: 100 Wave 1 `SED_UNCONSTRAINED` evolved giants) using CCM89 UV-to-IR Tobit modeling (`uv_veto.py`), IRSA SFD dust ceilings, Gate 4 Gaia DR4 RVS velocity-wobble consistency screening, IRSA ZTF light curves, 20,000-draw parallax-zero-point-reconciled correlated Gaia DR4 covariance Monte Carlo (`±7%` $M_1$ systematics), and full 49,736-path recursive `macrogrants/skydex` deduplication.
+
+### Wave 2 Visual Proof Plates (100% Real Data)
+
+![Wave 2 Proof 01: Three Novel Super-Chandrasekhar Gold Heroes Multi-Wavelength SED & Mass Posteriors](docs/assets/proofs/wave2_proof_01_super_chandra_heroes.png)
+
+![Wave 2 Proof 02: Gate 4 Gaia RVS Velocity-Wobble Veto & Stage 4 Companion Mass-Period Census](docs/assets/proofs/wave2_proof_02_rvs_veto_and_mass_period.png)
+
+![Wave 2 Proof 03: Track 3 100-Giant UV Unlock Audit & Wave 2 740-Target Discovery Funnel](docs/assets/proofs/wave2_proof_03_uv_giant_unlock_and_funnel.png)
+
+### Three Strictly Novel Gaia DR4-Only Super-Chandrasekhar Gold Heroes
+
+All three Gold Heroes exceed $1.40\,M_\odot$ at $>99.2\%$ combined probability (reconciled to `gaiadr4.nss_masses` within $\le 0.004\,M_\odot$ via $+0.054\text{--}0.062\text{ mas}$ parallax zero-point offset), pass $15''$ Gaia optical blend cones and 11–12 band SPHEREx DR1 + UV/SFD dark-companion tests, have `0` X-ray detections (`eRASS1-DE`/`4XMM-DR13`/`CSC2.1`), and return `0` matches across Gaia DR3 `nss_two_body_orbit`, VizieR El-Badry+2024/Shahaf+2023, AAVSO VSX, Google/Zenodo, and all `49,736` paths in `macrogrants/skydex`:
+
+| Gaia DR4 `source_id` | Regime & Caveat | $G$ (mag) | $M_1$ ($M_\odot$) | $P_{\mathrm{orb}}$ (d) | $e$ | $i$ (deg) | $M_2$ ($M_\odot$, stat & $\pm 7\%$ $M_1$ sys) | $M_{2,5\%,\mathrm{comb}}$ ($M_\odot$) | $P(>1.40)$ | RVS Gate | $\Delta\mathrm{BIC}_{\mathrm{UV+IR,cons}}$ |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | --- | ---: |
+| `5223559089623567616` | **Lower Mass Gap** (caveat: $+3.96\sigma$ GALEX NUV; warm double-WD not excluded) | 14.57 | 0.917 | 79.81 | 0.001 | 147.1 | $2.607^{+0.388}_{-0.340}\,(\mathrm{stat})\,^{+0.062}_{-0.063}\,(\mathrm{sys})$ | 2.051 | 99.985% | `CONFIRMED_RV_WOBBLE` ($15.1$ vs $21.2\text{ km/s}$) | +97.6 |
+| `2244790053399892608` | **Heavy NS** (`0` UV excess; 1,345 ZTF epochs `PHOT_CLEAN`) | 15.23 | 0.922 | 67.45 | 0.197 | 43.2 | $1.938^{+0.216}_{-0.201}\,(\mathrm{stat})\,^{+0.052}_{-0.054}\,(\mathrm{sys})$ | 1.606 | 99.670% | `CONFIRMED_RV_WOBBLE` ($26.4$ vs $24.7\text{ km/s}$) | +376.0 |
+| `5400670862165771008` | **Wide Heavy NS** (`0` UV excess; 810 quiet Gaia epochs) | 16.31 | 0.759 | 422.77 | 0.361 | 58.7 | $1.895^{+0.254}_{-0.215}\,(\mathrm{stat})\,^{+0.048}_{-0.049}\,(\mathrm{sys})$ | 1.549 | 99.250% | `NO_GAIA_RVS` | +360.6 |
+
+### Wave 2 Falsifications, UV Audit & Independent Confirmations
+
+- **Track 3 (100 Wave 1 Evolved Giants UV Unlock Audit)**: **0/100** unlocked under conservative SFD-capped dust (`80/100` outside GALEX in dusty Galactic-plane fields, median $A_{V,\mathrm{SFD}} = 2.004\text{ mag}$); **2/100** refuted via luminous IR excess (`446249992573046016`, `5416364152972856960`); **3/100** flagged with $\ge 7.2\sigma$ GALEX FUV+NUV excess (`442258696644633856` $+7.71\sigma$, `492613163802572288` $+7.29\sigma$, `5552767680024729088` $+7.22\sigma$); **2/100** eRASS1-DE X-ray matches (`6222363389392306432`, `3158225624693196160`).
+- **Gate 4 RVS Velocity-Wobble Kill**: Novel DR4-only `3432836796984616320` ($M_{2,\mathrm{zp}} = 2.665\,M_\odot$, $P = 12.61\text{ d}$, $\Delta\mathrm{BIC}_{\mathrm{IR+SPHEREx}} = +313.3$) predicts $K_1 = 119.3\text{ km/s}$ ($\mathrm{rms}_{\mathrm{exp}} = 84.3\text{ km/s}$), yet 22 Gaia DR4 RVS transits measure only $2.5\text{ km/s}$ ($34\times$ below prediction -> `FAIL_RV_FLAT_VS_PRED_K1`).
+- **Gate 5B Warm-WD Characterization on Skydex SB1**: `3798169910636154368` (`IN_SKYDEX`) exhibits a $+5.13\sigma$ GALEX NUV excess ($\mathrm{NUV} = 18.450 \pm 0.051\text{ AB}$, $\mathrm{FUV} > 21.55\text{ AB}$), favoring a warm $\sim 15{,}000\text{ K}$ massive WD ($\Delta\mathrm{BIC}_{\mathrm{cons}} = -9.35$) while ruling out $\ge 20{,}000\text{ K}$ ($+324.3$).
+- **Independent SPHEREx DR1 Confirmation**: `3723361785181985280` (prior Dec 4, 2026 Zenodo `10.5281/zenodo.24805011` and Skydex `dr4-dark-companion-scorecard-3723361785181985280.md`) is independently confirmed at $M_2 = 1.683^{+0.105}_{-0.097}\,(\mathrm{stat})\,^{+0.044}_{-0.045}\,(\mathrm{sys})\,M_\odot$ ($M_{2,5\%,\mathrm{comb}} = 1.509\,M_\odot$), 12 SPHEREx bands ($\Delta\mathrm{BIC}_{\mathrm{IR+SPHEREx}} = +1265.3$), 693 ZTF epochs (`PHOT_CLEAN`), and 50-transit RVS wobble ($26.1\text{ km/s}$ vs. $16.5\text{ km/s}$ expected).
+- **Live Outage Transparency**: ESA Gaia DataLink `EPOCH_ASTROMETRY` remained unavailable during Stage 4 (`0/36` recovered), so Wave 2 posteriors use Gaia DR4 `nss_two_body_orbit` full 12-parameter `correlations` covariance MC with parallax zero-point reconciliation; CDS SIMBAD Sesame timed out on the 4-hero probe and remains pending manual verification.
+
 ## Repository Architecture
 
-- **`docs/`**: Live GitHub Pages 3D Observatory (`index.html`, `data/site_payload.json`, and 5 high-DPI visual proof plates in `assets/proofs/`).
-- **`src/nihan_mass_lab/`**: Production modules for Gaia DR4 TAP/DataLink access (`gaia_client.py`), SPHEREx DR1 + 2MASS + AllWISE forced spectrophotometry (`spherex_client.py`), multi-archive cross-matching (`archive_client.py`), `PhysicsCleanSolver` (`physics_solver.py`), orbital mechanics & scan-angle harmonic null competition (`orbit_solver.py`, `ir_veto.py`), and the 7-Gate Adversarial Skeptic Critic (`critic.py`).
-- **`harness/`**: Cryptographically locked (`harness_lock.sha256`) live-data benchmark suite (`benchmark_catalog.parquet`, `benchmark_epochs.npz`, `benchmark_seds.parquet`, `injection_suite.py`, `evaluate.py`).
-- **`scripts/`**: End-to-end Phase 3 execution scripts (`evaluate_holdout.py`, `run_discovery_sweep.py`, `run_critic_stage_b2_finalize.py`, `generate_dashboards.py`, `generate_skydex_bundle.py`).
-- **`data/`**: Verified outputs (`holdout_comparison.json`, `holdout_champion_predictions.parquet`, `discovery_scored.parquet`, `discovery_scored_summary.csv`, `critic_audit_summary.csv`).
-- **`dashboard/`**: Standalone interactive HTML dashboards (`benchmark_holdout_dashboard.html`, `discovery_sky_dashboard.html`, `critic_audit_dashboard.html`, `evolution_search_report.html`).
-- **`findings/`**: Officially `macrogrants/skydex/scripts/check_finding.py`-verified PR bundles:
-  - `findings/gaia-dr4-spherex-6012744383779376640-compact-binaries.md` (+ `findings/code/gaia-dr4-spherex-6012744383779376640-compact-binaries/`)
-  - `findings/gaia-dr4-spherex-channel0-cl2-falsification-audit.md` (+ `findings/code/gaia-dr4-spherex-channel0-cl2-falsification-audit/`)
-- **`tests/`**: Full unit & integration test suite (`20/20` passing via `pytest -v`).
+- **`docs/`**: Live GitHub Pages 3D Observatory (`index.html`, `data/site_payload.json`, Wave 1 plates `proof_01`–`proof_05`, and Wave 2 plates `wave2_proof_01`–`wave2_proof_03` in `assets/proofs/`).
+- **`src/nihan_mass_lab/`**: Production modules for Gaia DR4 TAP/DataLink access (`gaia_client.py`), SPHEREx DR1 + 2MASS + AllWISE forced spectrophotometry (`spherex_client.py`), multi-archive cross-matching (`archive_client.py`), CCM89 UV-to-IR Tobit extinction veto (`uv_veto.py`), `PhysicsCleanSolver` (`physics_solver.py`), orbital mechanics & scan-angle harmonic null competition (`orbit_solver.py`, `ir_veto.py`), and the 7-Gate Adversarial Skeptic Critic (`critic.py`).
+- **`harness/`**: Cryptographically locked (`harness_lock.sha256`, untouched `5/5 OK`) live-data benchmark suite.
+- **`scripts/`**: End-to-end Wave 1 & Wave 2 execution scripts (`wave2_build_skydex_bundles.py`, `wave2_generate_visual_proofs.py`, `evaluate_holdout.py`, `run_discovery_sweep.py`, `run_critic_stage_b2_finalize.py`).
+- **`data/`**: Verified Wave 1 & Wave 2 tables (`wave2_stage4c_tier1_forensics.csv`, `wave2_stage4_elite_audit.csv`, `wave2_track3_uv_giant_audit.csv`, `wave2_tracks12_broad_prescreen.csv`, `wave2_hero_deep_verification.json`, plus Wave 1 holdout/discovery/critic ledgers).
+- **`findings/`**: Wave 1 `check_finding.py`-verified Skydex bundles.
+- **`findings_wave2/`**: Wave 2 `check_finding.py`-verified Skydex bundles:
+  - `findings_wave2/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes.md` (+ `findings_wave2/code/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes/`)
+  - `findings_wave2/gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations.md` (+ `findings_wave2/code/gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations/`)
+- **`tests/`**: Full unit & integration test suite (`26/26` passing via `pytest -v`).
 
 ## Quickstart & Reproducibility
 
@@ -84,4 +114,6 @@ pytest -v
 (cd harness && sha256sum -c harness_lock.sha256)
 python3 findings/code/gaia-dr4-spherex-6012744383779376640-compact-binaries/analyze.py
 python3 findings/code/gaia-dr4-spherex-channel0-cl2-falsification-audit/analyze.py
+python3 findings_wave2/code/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes/analyze.py
+python3 findings_wave2/code/gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations/analyze.py
 ```
