@@ -266,3 +266,107 @@ def test_ztf_parser_and_known_literature_catalogs():
     assert len(df_uv) == 2
     assert bool(df_uv.loc[df_uv["band"] == "GALEX_FUV", "is_upper_limit"].iloc[0]) is True
     assert bool(df_uv.loc[df_uv["band"] == "GALEX_NUV", "is_upper_limit"].iloc[0]) is False
+
+
+def test_evaluate_rv_gate_faint_star_photon_noise_and_outlier_guards():
+    """Wave 2B Catch #1/#4: Faint stars without proven rv_chisq_pvalue/GoF must NOT be RV_CONFIRMED_WOBBLE."""
+    from nihan_mass_lab.critic import evaluate_rv_gate
+
+    mcmc_stub = {
+        "ok": True,
+        "K1_pred_kms": {"p05": 25.0, "p16": 28.0, "median": 35.0, "p84": 42.0, "p95": 48.0},
+        "period_d": {"median": 67.45},
+        "ecc": {"median": 0.20},
+    }
+    # 1. Faint star (Hero 2-like: G=15.23, NaN rv_gof & NaN rv_chisq_pvalue) -> RV_PHOTON_NOISE_UNCONSTRAINED
+    r_faint = evaluate_rv_gate(
+        mcmc_stub,
+        radial_velocity=-20.8,
+        radial_velocity_error=4.73,
+        rv_nb_transits=49,
+        rv_renormalised_gof=np.nan,
+        rv_chisq_pvalue=np.nan,
+        phot_g_mean_mag=15.23,
+    )
+    assert r_faint["rv_verdict"] == "RV_PHOTON_NOISE_UNCONSTRAINED"
+    assert r_faint["rv_pass"] is True
+
+    # 2. Low-S/N CCF outlier-corrupted star (Hero 1-like: 20/34 robust transits, std_rob=68.1 km/s)
+    r_out = evaluate_rv_gate(
+        mcmc_stub,
+        radial_velocity=10.7,
+        radial_velocity_error=3.25,
+        rv_nb_transits=34,
+        rv_renormalised_gof=np.nan,
+        rv_chisq_pvalue=0.0,
+        phot_g_mean_mag=14.57,
+        rv_nb_stat_transits=34,
+        rv_nb_stat_transits_robust=20,
+        rv_std_dev_robust=68.1,
+    )
+    assert r_out["rv_verdict"] == "RV_LOW_SNR_OUTLIER_CORRUPTED"
+    assert r_out["rv_pass"] is True
+
+    # 3. Clean statistically significant RVS wobble (G=13.3, 36/37 robust transits, pval=0.0)
+    r_conf = evaluate_rv_gate(
+        mcmc_stub,
+        radial_velocity=112.6,
+        radial_velocity_error=2.53,
+        rv_nb_transits=37,
+        rv_renormalised_gof=np.nan,
+        rv_chisq_pvalue=0.0,
+        phot_g_mean_mag=13.31,
+        rv_nb_stat_transits=37,
+        rv_nb_stat_transits_robust=36,
+        rv_std_dev_robust=35.1,
+    )
+    assert r_conf["rv_verdict"] == "RV_CONFIRMED_WOBBLE"
+    assert r_conf["rv_pass"] is True
+
+    # 4. Bulletproof bright flat RVS kill (3432836796984616320-like: K1_pred=119.3, obs=2.5, pval=0.72, GoF=-0.86)
+    mcmc_flat = {
+        "ok": True,
+        "K1_pred_kms": {"p05": 100.0, "p16": 110.0, "median": 119.3, "p84": 130.0, "p95": 140.0},
+        "period_d": {"median": 12.61},
+        "ecc": {"median": 0.51},
+    }
+    r_kill = evaluate_rv_gate(
+        mcmc_flat,
+        radial_velocity=16.8,
+        radial_velocity_error=0.674,
+        rv_nb_transits=22,
+        rv_renormalised_gof=-0.863,
+        rv_chisq_pvalue=0.722,
+        phot_g_mean_mag=12.36,
+    )
+    assert r_kill["rv_verdict"] == "REFUTED_RV_INCONSISTENT"
+    assert r_kill["rv_pass"] is False
+
+
+def test_uv_veto_flags_excess_when_fixed_m2_bstar_overshoots():
+    """Wave 2B Catch #5: Cool giant with >=5-sigma GALEX UV excess must be UV_EXCESS_FLAGGED even if M2 B-star overshoots."""
+    # Build a 4500 K giant at 800 pc with a moderate 1.6 Msun A/F UV emitter, while testing against M2=6.0 Msun
+    sed = _make_giant_sed(
+        teff_giant=4500.0,
+        r_giant=12.0,
+        dist_pc=800.0,
+        av_true=0.35,
+        comp_mass_luminous=1.6,
+    )
+    res = compute_uv_ir_veto(
+        sed,
+        m2_msun=6.0,
+        m1_msun=1.5,
+        parallax_mas=1000.0 / 800.0,
+        parallax_err_mas=0.03,
+        bp_rp=1.45,
+        g_mag=10.0,
+        ag_gspphot=0.30,
+        av_sfd_max=1.5,
+    )
+    assert res["uv_excess_sigma"] >= 5.0
+    assert res["uv_ir_status"] in ("UV_EXCESS_FLAGGED", "REFUTED_HOT_UV_COMPANION")
+    # Specifically force an overshoot scenario (delta_bic_uv_ir_nominal >= -10) -> must be UV_EXCESS_FLAGGED!
+    assert res["delta_bic_uv_ir_nominal"] >= -10.0
+    assert res["uv_ir_status"] == "UV_EXCESS_FLAGGED"
+

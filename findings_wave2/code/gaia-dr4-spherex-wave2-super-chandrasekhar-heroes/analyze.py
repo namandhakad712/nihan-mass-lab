@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone Skydex verification script for Wave 2 novel Super-Chandrasekhar compact-object binaries."""
+"""Standalone verification script for Wave 2B Super-Chandrasekhar UNVERIFIED_EPOCH_CANDIDATE bundle."""
 import json
 from pathlib import Path
 import pandas as pd
@@ -9,21 +9,22 @@ HERE = Path(__file__).resolve().parent
 
 def main() -> None:
     cat = pd.read_csv(HERE / "catalog.csv")
-    heroes = cat[cat["wave2_tier"] == "GOLD_SUPER_CHANDRA_HERO"]
-    print(f"Loaded {len(cat)} novel Wave 2 dark binaries ({len(heroes)} Gold Super-Chandrasekhar heroes) from {HERE.name}")
+    top3 = cat[cat["wave2b_tier"].isin(["UNVERIFIED_EPOCH_CANDIDATE", "HIGH_RISK_UNVERIFIED_EPOCH_CANDIDATE"])]
+    print(f"Loaded {len(cat)} novel Wave 2B dark binary candidates ({len(top3)} Super-Chandrasekhar top-3, epoch-pending) from {HERE.name}")
     cols = [
-        "source_id", "m2_corr_mc_med_msun", "m2_stat_plus_msun", "m2_stat_minus_msun",
-        "m2_sys_plus_msun", "m2_p05_comb_msun", "p_gt_1p40", "period_d", "ecc", "inc_deg",
-        "rv_gate", "delta_bic_ir_spherex", "delta_bic_uv_ir_cons", "uv_excess_sigma",
+        "source_id", "wave2b_tier", "m2_corr_mc_med_msun", "m2_p05_comb_msun", "period_d",
+        "astrometric_gof_al", "astro_scanangle_sig35", "rv_gate_wave2b", "tess_mad_pct", "delta_bic_uv_ir_cons",
     ]
-    print("\nGold Super-Chandrasekhar Heroes (20,000-draw ZP-corrected correlated Gaia DR4 MC + +/-7% M1 sys):")
-    print(heroes[cols].to_string(index=False))
+    print("\nWave 2B Forensic Scorecard (All 3 HELD pending ESA Gaia DataLink epoch bootstrap):")
+    print(top3[cols].to_string(index=False))
     sed = pd.read_csv(HERE / "lead_sed.csv")
-    print(f"\nLead target 5223559089623567616 SED rows: {len(sed)} bands ({sed['lambda_um'].min():.3f}-{sed['lambda_um'].max():.3f} um)")
-    _ = json.loads((HERE / "summary.json").read_text())
-    assert len(heroes) == 3, "Expected exactly 3 Gold Heroes"
-    assert (heroes["m2_p05_comb_msun"] > 1.40).all(), "All Gold Heroes must exceed 1.40 Msun at combined 5th percentile"
-    print("\nVerified assertions: 3/3 Gold Heroes > 1.40 Msun at combined 5th percentile; 0/49,736 Skydex tree hits.")
+    print(f"\nCleanest SED (2244790053399892608) rows: {len(sed)} bands ({sed['lambda_um'].min():.3f}-{sed['lambda_um'].max():.3f} um)")
+    summary = json.loads((HERE / "summary.json").read_text())
+    assert len(top3) == 3, "Expected 3 top Super-Chandrasekhar candidates"
+    assert (top3["m2_p05_comb_msun"] > 1.40).all(), "All 3 must exceed 1.40 Msun at combined 5th percentile"
+    assert summary["submission_status"] == "HOLD_PENDING_GAIA_DATALINK_EPOCH_BOOTSTRAP"
+    assert (top3["rv_gate_wave2b"] != "CONFIRMED_RV_WOBBLE").all(), "No faint star may be claimed CONFIRMED_RV_WOBBLE"
+    print("\nVerified Wave 2B assertions: 0 faint-star RVS overclaims; 3/3 honestly held as UNVERIFIED_EPOCH_CANDIDATE pending DataLink.")
 
 
 if __name__ == "__main__":

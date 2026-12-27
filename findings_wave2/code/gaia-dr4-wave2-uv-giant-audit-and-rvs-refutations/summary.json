@@ -3,7 +3,8 @@
   "track3_giant_uv_audit": {
     "n_audited": 100,
     "n_unlocked_dark_uv_ir": 0,
-    "n_unconstrained": 98,
+    "n_uv_excess_flagged": 3,
+    "n_unconstrained": 95,
     "n_refuted_ir_excess": 2,
     "ir_refuted_ids": [
       446249992573046016,
@@ -15,9 +16,10 @@
       0.048,
       41.807
     ],
-    "high_uv_excess_ge5sig": [
+    "uv_excess_flagged_targets": [
       {
         "source_id": 442258696644633856,
+        "uv_ir_status": "UV_EXCESS_FLAGGED",
         "m2_med_msun": 4.027,
         "uv_excess_sigma": 7.71,
         "galex_fuv_mag": 17.559,
@@ -26,6 +28,7 @@
       },
       {
         "source_id": 5552767680024729088,
+        "uv_ir_status": "UV_EXCESS_FLAGGED",
         "m2_med_msun": 1.593,
         "uv_excess_sigma": 7.22,
         "galex_fuv_mag": 17.446,
@@ -34,6 +37,7 @@
       },
       {
         "source_id": 492613163802572288,
+        "uv_ir_status": "UV_EXCESS_FLAGGED",
         "m2_med_msun": 1.556,
         "uv_excess_sigma": 7.29,
         "galex_fuv_mag": 16.366,
@@ -56,21 +60,35 @@
   },
   "gate4_rvs_refutation": {
     "source_id": 3432836796984616320,
+    "grvs_mag": 11.665,
+    "rv_expected_snr": 27.45,
+    "rv_nb_stat_transits": 22,
+    "rv_nb_stat_transits_robust": 22,
+    "rv_chisq_pvalue": 0.7222,
+    "rv_renormalised_gof": -0.863,
+    "rv_uwe": 0.895,
+    "rv_std_dev_kms": 3.52,
+    "rv_mean_of_errors_kms": 3.22,
     "m2_zp_msun": 2.665,
     "period_d": 12.61,
     "ecc": 0.507,
     "inc_deg": 92.0,
     "k1_pred_kms": 119.3,
     "rv_exp_rms_kms": 84.3,
-    "rv_obs_rms_kms": 2.5,
-    "rv_nb_transits": 22,
-    "ratio_obs_to_exp": 0.0297,
     "delta_bic_ir_spherex": 313.3,
-    "verdict": "FAIL_RV_FLAT_VS_PRED_K1"
+    "verdict": "REFUTED_RV_INCONSISTENT"
   },
   "gate5b_uv_hot_wd_characterization": {
     "source_id": 3798169910636154368,
     "skydex_match": "findings/assets/gaia-dr4-3798169910636154368-host-weighs-0p62-not-0p86",
+    "grvs_mag": 12.466,
+    "rv_expected_snr": 17.59,
+    "rv_chisq_pvalue": 0.0,
+    "rv_uwe": 6.241,
+    "rvs_two_body_orbit_k1_kms": 50.5,
+    "rvs_two_body_orbit_k1_err_kms": 2.75,
+    "rvs_two_body_orbit_period_d": 48.614,
+    "rv_gate_wave2b": "GOLD_JOINT_ASTRO_RV_CONFIRMED",
     "galex_nuv_ab": 18.45,
     "galex_nuv_err": 0.051,
     "galex_fuv_ul_ab": 21.554,
@@ -92,12 +110,15 @@
       0.045
     ],
     "m2_p05_comb_msun": 1.509,
+    "astrometric_gof_al": 0.633,
+    "astro_scanangle_sig35": 2.719,
+    "ipd_frac_multi_peak": 0,
     "n_spherex_points": 12,
     "delta_bic_ir_spherex": 1265.3,
     "delta_bic_uv_ir_cons": 1263.0,
     "ztf_epochs": 693,
-    "rv_obs_rms_kms": 26.1,
-    "rv_exp_rms_kms": 16.5,
-    "rv_nb_transits": 50
+    "rv_gate_wave2b": "RV_PHOTON_NOISE_UNCONSTRAINED",
+    "grvs_mag": 14.532,
+    "rv_chisq_pvalue": null
   }
 }

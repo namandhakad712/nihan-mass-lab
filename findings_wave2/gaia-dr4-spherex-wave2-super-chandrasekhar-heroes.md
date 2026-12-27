@@ -1,10 +1,10 @@
 ---
 id: gaia-dr4-spherex-wave2-super-chandrasekhar-heroes
-name: "Gaia DR4 5223559089623567616"
+name: "Gaia DR4 2244790053399892608 (Wave 2B Unverified Epoch Candidates)"
 batch_count: 3
-short_description: "Three novel Gaia DR4 + SPHEREx DR1 Super-Chandrasekhar dark binaries (1.90-2.61 Msun)"
-claim: "First multi-physics identification, parallax-zero-point-reconciled correlated-covariance Campbell Monte Carlo validation, and SPHEREx DR1 + UV/SFD dark-companion confirmation of three previously unstudied Gaia DR4-only Super-Chandrasekhar compact-object binaries (Gaia DR4 5223559089623567616 at 2.607 Msun, 2244790053399892608 at 1.938 Msun, and 5400670862165771008 at 1.895 Msun), all exceeding 1.40 Msun at >99.2% combined probability and absent from Gaia DR3 nss_two_body_orbit and all 49,736 Skydex repository paths."
-claim_type: new discovery
+short_description: "HOLD: Three novel Gaia DR4+SPHEREx Super-Chandrasekhar candidates (1.90-2.61 Msun), pending epoch bootstrap"
+claim: "UNVERIFIED_EPOCH_CANDIDATE (Pending Gaia DataLink Bootstrap & LOTO): Multi-physics screening of 640 Gaia DR4 astrometric binaries fused with SPHEREx DR1, GALEX/SkyMapper, MAST TESS, archival 36-arcsec cutouts, and live Gaia DR4 all_source_rvs forensics identifies three strictly novel Gaia DR4-only Super-Chandrasekhar dark-companion candidates (5400670862165771008 at 1.895 Msun, P=422.77 d; 2244790053399892608 at 1.938 Msun, P=67.45 d; and high-risk 5223559089623567616 at 2.607 Msun, P=79.81 d, GOF=7.925), all held from discovery claims until ESA Gaia DataLink epoch astrometry recovers."
+claim_type: candidate
 kind: compact-object-binary
 uat:
   - "Neutron stars"
@@ -20,26 +20,26 @@ images:
   survey: auto
   blink_surveys: ["dss2", "ps1", "legacy", "unwise"]
 coords:
-  ra_deg: 131.353538
-  dec_deg: -68.596543
+  ra_deg: 300.642667
+  dec_deg: 62.668728
   epoch_mjd: 57388.0
 identifiers:
-  - "Gaia DR4 5223559089623567616"
-  - "Gaia DR4 2244790053399892608"
   - "Gaia DR4 5400670862165771008"
+  - "Gaia DR4 2244790053399892608"
+  - "Gaia DR4 5223559089623567616"
 summary_rows:
-  - label: "Lead Hero M2 (522355...616)"
-    value: "2.607 Msun"
-    dim: "+0.388/-0.340 (stat) +0.062/-0.063 (sys); p05=2.051 Msun, P=79.81 d"
-  - label: "Hero 2 M2 (224479...608)"
-    value: "1.938 Msun"
-    dim: "+0.216/-0.201 (stat) +0.052/-0.054 (sys); p05=1.606 Msun, P=67.45 d"
-  - label: "Hero 3 M2 (540067...008)"
-    value: "1.895 Msun"
-    dim: "+0.254/-0.215 (stat) +0.048/-0.049 (sys); p05=1.549 Msun, P=422.77 d"
-  - label: "SPHEREx+UV Dark Veto"
-    value: "dBIC = +97.6 to +376.0"
-    dim: "11-12 SPHEREx bands each; 0 X-ray; 0/49,736 Skydex hits"
+  - label: "Cleanest Orbit (540067...008)"
+    value: "1.895 Msun (HOLD)"
+    dim: "P=422.77 d, GOF=-1.13, scan35=0.0, TESS flat 0.38%, dBIC=+360.6, no RVS"
+  - label: "Cleanest SED (224479...608)"
+    value: "1.938 Msun (HOLD)"
+    dim: "P=67.45 d (63d zone!), GOF=0.92, scan35=0.0, dBIC=+376.0, faint RVS p=NaN"
+  - label: "High-Risk (522355...616)"
+    value: "2.607 Msun (HIGH-RISK)"
+    dim: "P=79.81 d, GOF=7.925, RVS 14/34 CCF outliers, +3.96sig NUV, e=0.001"
+  - label: "Epoch Verification Gate"
+    value: "PENDING DATALINK"
+    dim: "ESA DataLink HTTP 500 & Gaia@AIP HTTP 503; 0/3 bootstrapped yet"
 viewer_data:
   plot:
     mode: spectrum
@@ -47,45 +47,45 @@ viewer_data:
     y_label: "Flux Density [mJy]"
     x_log: true
     series:
-      - label: "Measured SED (GALEX + SkyMapper + Gaia + SPHEREx DR1 + 2MASS + AllWISE)"
-        points: [[0.2271, 0.05743, 0.0061], [0.35, 1.0811, 0.05974], [0.384, 1.45823, 0.08058], [0.511, 3.7386, 0.06887], [0.6218, 4.79847, 0.08839], [0.7769, 6.3736, 0.11741], [1.00348, 7.17898, 0.10034], [1.08494, 7.57514, 0.11178], [1.10002, 6.58302, 0.09504], [1.235, 7.66458, 0.13413], [1.46381, 6.77224, 0.09134], [1.662, 6.98072, 0.12859], [2.04068, 4.71672, 0.07903], [2.09379, 4.74111, 0.07698], [2.159, 4.72422, 0.12618], [3.353, 2.23183, 0.04933], [3.39931, 2.1566, 0.05083], [3.71218, 1.93253, 0.04915], [3.82032, 1.89519, 0.10221], [4.24228, 1.46434, 0.09996], [4.603, 1.21178, 0.02567], [4.74164, 1.07661, 0.1281], [4.81393, 0.82095, 0.13265]]
+      - label: "Measured SED for Gaia DR4 2244790053399892608 (GALEX + Gaia + SPHEREx DR1 + 2MASS + AllWISE)"
+        points: [[0.2271, 0.01065, 0.00165], [0.511, 1.92374, 0.03544], [0.6218, 2.6128, 0.04813], [0.73639, 3.28195, 0.07328], [0.7769, 3.67155, 0.06763], [1.11808, 4.36091, 0.08144], [1.17188, 4.15757, 0.08005], [1.19856, 4.34408, 0.07943], [1.235, 4.58446, 0.09289], [1.662, 3.91471, 0.09375], [1.76151, 3.4671, 0.07271], [1.82547, 3.43872, 0.07121], [2.159, 2.67135, 0.11072], [2.40879, 2.31091, 0.13576], [3.353, 1.33125, 0.02943], [3.91071, 0.89505, 0.09423], [3.94149, 0.83311, 0.08329], [4.52055, 0.76526, 0.10902], [4.57621, 0.83021, 0.11102], [4.603, 0.7295, 0.01747]]
 reproduce:
   command: "python3 findings_wave2/code/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes/analyze.py"
   files:
     - path: findings_wave2/code/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes/analyze.py
-      label: Verification script for Wave 2 novel Super-Chandrasekhar dark compact-object binaries
+      label: Verification script for Wave 2B UNVERIFIED_EPOCH_CANDIDATE forensic bundle
     - path: findings_wave2/code/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes/catalog.csv
-      label: Correlated ZP-corrected MC, RVS, ZTF, SPHEREx, and UV/SFD catalog for 3 Gold Heroes and 10 Tier 2 boundary survivors
+      label: Complete Wave 2B catalog with correlated ZP-corrected MC, all_source_rvs, astro_scanangle_sig35, TESS, cutout, and SPHEREx/UV columns
     - path: findings_wave2/code/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes/lead_sed.csv
-      label: Measured UV-to-MIR spectrophotometry for Gaia DR4 5223559089623567616
+      label: Measured UV-to-MIR spectrophotometry for Gaia DR4 2244790053399892608
     - path: findings_wave2/code/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes/summary.json
-      label: Machine-readable Wave 2 hero posteriors, novelty checks, and caveats
-  data_inputs: "ESA Gaia DR4 nss_two_body_orbit + nss_masses + gaia_source + vari_classifier_result + NASA IRSA SPHEREx DR1 SIA2 + 2MASS + AllWISE + GALEX AIS + SkyMapper DR4 + IRSA SFD + IRSA ZTF + eRASS1-DE + 4XMM-DR13 + CSC2.1"
+      label: Machine-readable Wave 2B forensic scorecard, novelty audit, and hold caveats
+  data_inputs: "ESA Gaia DR4 nss_two_body_orbit + nss_masses + gaia_source + all_source_rvs + rvs_two_body_orbit + NASA IRSA SPHEREx DR1 + 2MASS + AllWISE + GALEX AIS + SkyMapper DR4 + IRSA SFD + IRSA ZTF + MAST TESS (TASOC/ELEANOR) + Pan-STARRS DR1 / DESI DR10 / SkyMapper cutouts + eRASS1-DE + 4XMM-DR13 + CSC2.1"
 credit:
-  observed_by: "ESA Gaia DR4, NASA IRSA SPHEREx DR1, 2MASS, AllWISE, GALEX AIS, SkyMapper DR4, ZTF, eROSITA eRASS1, XMM-Newton, Chandra"
-  measured_by: "nihan-mass-lab Wave 2 Super-Chandrasekhar UV+SPHEREx+RVS pipeline"
+  observed_by: "ESA Gaia DR4, NASA IRSA SPHEREx DR1, TESS, Pan-STARRS DR1, DESI Legacy Survey DR10, 2MASS, AllWISE, GALEX AIS, SkyMapper DR4, ZTF, eROSITA eRASS1, XMM-Newton, Chandra"
+  measured_by: "nihan-mass-lab Wave 2B forensic verification pipeline"
   found_by: "Naman Dhakad (@namandhakad712)"
 data:
-  survey: "ESA Gaia DR4 + NASA SPHEREx DR1"
+  survey: "ESA Gaia DR4 + NASA SPHEREx DR1 + TESS"
   release: "DR4 + DR1"
   usage_rules: "Public archival data; open community analysis"
 known_check:
   date: "2026-12-27"
-  sources: ["macrogrants/skydex full recursive git tree (49,736 paths, truncated=False; 0 hits)", "Gaia DR3 nss_two_body_orbit / VizieR I/357/tbooc (0 hits)", "VizieR El-Badry+2024 J/other/OJAp/7.58 & Shahaf+2023 J/MNRAS/518/1057 (0 hits)", "Gaia DR4 vari_compact_companion & nss_multiplicity (0 hits)", "AAVSO VSX (0 hits)", "eRASS1-DE / 4XMM-DR13 / CSC2.1 (0 X-ray hits)", "Google & Zenodo search (0 hits for all 3 heroes)", "CDS SIMBAD (TAP 404 / Sesame read timeout - pending manual verification)"]
-  result: "All three Gold Heroes are absent from Gaia DR3 nss_two_body_orbit, VizieR published compact-binary catalogs, AAVSO VSX, X-ray archives, web/Zenodo searches, and all 49,736 paths in macrogrants/skydex; CDS SIMBAD timed out and remains pending manual confirmation."
-reported_to: "not yet"
+  sources: ["macrogrants/skydex full recursive git tree (49,736 paths, truncated=False; 0 hits)", "Gaia DR3 nss_two_body_orbit / VizieR I/357/tbooc (0 hits)", "VizieR El-Badry+2024 & Shahaf+2023 (0 hits)", "Gaia DR4 vari_compact_companion & nss_multiplicity (0 hits)", "AAVSO VSX (0 hits)", "eRASS1-DE / 4XMM-DR13 / CSC2.1 (0 X-ray hits)", "Google, arXiv, & Zenodo search (0 hits for all 3 candidates)", "CDS SIMBAD (TAP 404 / Sesame read timeout - pending manual verification)"]
+  result: "All three candidates have 0 prior literature or Skydex hits, but remain HELD as UNVERIFIED_EPOCH_CANDIDATE pending ESA Gaia DataLink recovery (live HTTP 500; Gaia@AIP HTTP 503) for epoch-astrometry bootstrap and LOTO."
+reported_to: "not yet (held pending Gaia DataLink epoch verification)"
 ---
 
 ## Plain-language summary
-From a Wave 2 scan of 640 previously unaudited Gaia DR4 astrometric binaries fused with NASA SPHEREx DR1 spectrophotometry, GALEX/SkyMapper UV-blue photometry, IRSA SFD dust ceilings, Gaia DR4 RVS velocity-wobble checks, and IRSA ZTF light curves, we identify three strictly novel Gaia DR4-only Super-Chandrasekhar dark compact-object binaries exceeding $1.40\,M_\odot$ at $>99.2\%$ combined probability: **Gaia DR4 5223559089623567616** ($M_2 = 2.607^{+0.388}_{-0.340}\,\mathrm{stat}\,^{+0.062}_{-0.063}\,\mathrm{sys}\,M_\odot$, $P = 79.81\text{ d}$, $e = 0.001$), **Gaia DR4 2244790053399892608** ($M_2 = 1.938^{+0.216}_{-0.201}\,\mathrm{stat}\,^{+0.052}_{-0.054}\,\mathrm{sys}\,M_\odot$, $P = 67.45\text{ d}$, $e = 0.197$), and **Gaia DR4 5400670862165771008** ($M_2 = 1.895^{+0.254}_{-0.215}\,\mathrm{stat}\,^{+0.048}_{-0.049}\,\mathrm{sys}\,M_\odot$, $P = 422.77\text{ d}$, $e = 0.361$).
+**Status: HOLD — `UNVERIFIED_EPOCH_CANDIDATE (Pending Gaia DataLink Bootstrap & LOTO)`.** From a Wave 2 scan of 640 previously unaudited Gaia DR4 astrometric binaries fused with NASA SPHEREx DR1 spectrophotometry, GALEX/SkyMapper UV-blue photometry, live `gaiadr4.all_source_rvs` forensics, MAST TESS light curves, and archival $36'' \times 36''$ optical cutouts, three strictly novel Gaia DR4-only Super-Chandrasekhar candidates ($M_2 = 1.90\text{--}2.61\,M_\odot$, all $>1.40\,M_\odot$ at $>99.2\%$ combined probability, 0/49,736 Skydex hits) pass SPHEREx+UV dark-companion screening and `astro_scanangle_sig35 = 0.0` / `ipd_frac_multi_peak = 0` catalog checks. However, because **ESA Gaia DataLink `EPOCH_ASTROMETRY` remains offline (`HTTP 500`; Gaia@AIP `HTTP 503`)**, none of the three have passed epoch-level transit-block bootstrap or LOTO jackknife, and our Wave 2B live RVS audit revealed that faint-star RVS scatter on **2244790053399892608** is photon-noise unconstrained (`rv_chisq_pvalue = NaN`) while **5223559089623567616** suffers elevated astrometric goodness-of-fit (`astrometric_gof_al = 7.925`) and `14/34` clipped low-S/N CCF outlier spikes. We therefore explicitly withhold confirmed-discovery claims until epoch astrometry and ground-based RVs are verified.
 
 ## Methods
-We screened 480 Super-Chandrasekhar main-sequence (`Track 1`) and 160 remaining black-hole (`Track 2`) binaries, promoting 36 high-significance dark-confirmed candidates to a 16-worker multi-physics critic. Because raw uncorrected Gaia DR4 `a0/parallax` masses overestimate `gaiadr4.nss_masses` by 5%-20% without the $+0.054\text{--}0.062\text{ mas}$ parallax zero-point offset, we sample 20,000 correlated multivariate-normal draws from Gaia DR4's exact 12-parameter `correlations` covariance matrix after zero-point reconciliation (matching `gaiadr4.nss_masses` to $\le 0.004\,M_\odot$) and propagate $\max(7\%\,M_1, \sigma_{M_1})$ systematics into $M_2$. Each candidate faces CCM89 UV+SPHEREx+2MASS+AllWISE luminous-companion and hierarchical-triple BIC vetoes capped by IRSA SFD $A_{V,\mathrm{max}}$, a Gate 4 Gaia RVS velocity-wobble check ($\mathrm{rms}_{\mathrm{obs}} / \mathrm{rms}_{\mathrm{exp}} \ge 0.25$ when $\mathrm{rms}_{\mathrm{exp}} > 15\text{ km/s}$), $15''$ Gaia optical blend cones, ZTF/Gaia variability screening, and full 49,736-path recursive Skydex deduplication. Note that ESA Gaia DataLink `EPOCH_ASTROMETRY` experienced a live outage (`0/36` recovered), and SPHEREx-to-2MASS carries a $\sim 10\text{--}15\%$ cross-calibration offset that does not alter the $\Delta\mathrm{BIC} > +84$ dark-companion verdicts.
+We screened 480 Super-Chandrasekhar main-sequence (`Track 1`) and 160 remaining black-hole (`Track 2`) binaries, promoting 36 dark-confirmed targets to a multi-physics critic and running Wave 2B forensic checks across `gaiadr4.gaia_source`, `gaiadr4.all_source_rvs`, `gaiadr4.nss_two_body_orbit`, `gaiadr4.nss_masses`, and `gaiadr4.rvs_two_body_orbit`. Correlated 20,000-draw multivariate-normal posteriors use Gaia DR4's 12-parameter `correlations` matrix after parallax zero-point reconciliation ($+0.054\text{--}0.062\text{ mas}$, matching `nss_masses` to $\le 0.004\,M_\odot$) plus $\pm 7\%$ $M_1$ systematics. Wave 2B adds strict faint-star RVS photon-noise and CCF-outlier gates (`critic.py`: requiring `rv_chisq_pvalue < 0.01` or `rv_renormalised_gof > 3.0`, `<25%` clipped RVS transits, and rejecting low-S/N outlier inflation), real $36'' \times 36''$ optical cutouts (SkyMapper, Pan-STARRS DR1, DESI Legacy Survey DR10), and MAST TESS light-curve analysis (`TASOC` and `GSFC-ELEANOR-LITE`). Note that SPHEREx-to-2MASS carries a $\sim 10\text{--}15\%$ cross-calibration offset that does not alter $\Delta\mathrm{BIC} > +84$ verdicts.
 
 ## Results
-1. **Gaia DR4 5223559089623567616** ($G = 14.57$, $M_G = 4.38$, $d = 1023.7\text{ pc}$, $M_1 = 0.917\,M_\odot$): Circular lower-mass-gap binary ($P = 79.81\text{ d}$, $e = 0.001$, $i = 147.1^\circ$, significance $13.9$, $\mathrm{TUWE} = 0.96$, 589 good AL observations) with $M_2 = 2.607^{+0.388}_{-0.340}\,(\mathrm{stat})\,^{+0.062}_{-0.063}\,(\mathrm{sys})\,M_\odot$ ($M_{2,5\%,\mathrm{comb}} = 2.051\,M_\odot$, $P(>1.40\,M_\odot) = 99.985\%$, $P(>2.00\,M_\odot) = 96.48\%$, $P(>2.20\,M_\odot) = 88.0\%$). Confirmed by Gaia RVS scatter ($15.1\text{ km/s}$ across 34 transits vs. $21.2\text{ km/s}$ expected), quiet Gaia photometry ($0.0041\text{ mag}$ over 656 epochs), 12 SPHEREx DR1 bands ($\Delta\mathrm{BIC}_{\mathrm{IR+SPHEREx}} = +84.7$, $\Delta\mathrm{BIC}_{\mathrm{UV+IR,cons}} = +97.6$, $A_{V,\mathrm{SFD}} = 0.330\text{ mag}$), and zero X-ray detections.
-2. **Gaia DR4 2244790053399892608** ($G = 15.23$, $M_G = 5.41$, $d = 873.6\text{ pc}$, $M_1 = 0.922\,M_\odot$): Eccentric heavy neutron-star binary ($P = 67.45\text{ d}$, $e = 0.197$, $i = 43.2^\circ$, significance $17.1$, $\mathrm{TUWE} = 1.06$) with $M_2 = 1.938^{+0.216}_{-0.201}\,(\mathrm{stat})\,^{+0.052}_{-0.054}\,(\mathrm{sys})\,M_\odot$ ($M_{2,5\%,\mathrm{comb}} = 1.606\,M_\odot$, $P(>1.40\,M_\odot) = 99.67\%$). Independently confirmed by Gaia RVS ($26.4\text{ km/s}$ over 49 transits vs. $24.7\text{ km/s}$ expected), 1,345-epoch IRSA ZTF `PHOT_CLEAN` ($g_{\mathrm{rms}} = 0.0132\text{ mag}$, 0 dips), Gaia DR4 `SOLARLIKE` classification ($p_{\mathrm{ecl}} = 0.00011$), 11 SPHEREx bands, and quiet GALEX $\mathrm{NUV} = 21.331\text{ AB}$ ($+0.15\sigma$, $\Delta\mathrm{BIC}_{\mathrm{UV+IR,cons}} = +376.0$).
-3. **Gaia DR4 5400670862165771008** ($G = 16.31$, $M_G = 5.74$, $d = 1212.2\text{ pc}$, $M_1 = 0.759\,M_\odot$): Wide heavy neutron-star binary ($P = 422.77\text{ d}$, $e = 0.361$, $i = 58.7^\circ$, significance $18.1$, $\mathrm{TUWE} = 1.01$) with $M_2 = 1.895^{+0.254}_{-0.215}\,(\mathrm{stat})\,^{+0.048}_{-0.049}\,(\mathrm{sys})\,M_\odot$ ($M_{2,5\%,\mathrm{comb}} = 1.549\,M_\odot$, $P(>1.40\,M_\odot) = 99.25\%$), quiet Gaia photometry ($0.0093\text{ mag}$ over 810 epochs), 12 SPHEREx bands, and clean SkyMapper $u,v,g$ photometry ($-0.33\sigma$, $\Delta\mathrm{BIC}_{\mathrm{UV+IR,cons}} = +360.6$).
+1. **Gaia DR4 5400670862165771008 (`UNVERIFIED_EPOCH_CANDIDATE` — Cleanest Orbital Period)** ($G = 16.31$, $d = 1212.2\text{ pc}$, $M_1 = 0.759\,M_\odot$, $P = 422.77\text{ d}$, $e = 0.361$, $i = 58.7^\circ$, $\mathrm{sig} = 18.1$, $\mathrm{TUWE} = 1.01$): $M_2 = 1.895^{+0.254}_{-0.215}\,(\mathrm{stat})\,^{+0.048}_{-0.049}\,(\mathrm{sys})\,M_\odot$ ($M_{2,5\%,\mathrm{comb}} = 1.549\,M_\odot$, $P(>1.40) = 99.25\%$). Passes catalog astrometry cleanly (`astrometric_gof_al = -1.132`, `astro_scanangle_sig35 = 0.0`, `ipd_frac_multi_peak = 0`). Edge-trimmed MAST TESS `GSFC-ELEANOR-LITE` Sector 9 (`TIC 151639110`, $N = 864$ cadences) is flat to $\mathrm{MAD} = 0.375\%$ ($\mathrm{RMS} = 0.373\%$, matching Gaia `NON_VARIABLE` $0.0093\text{ mag}$ over 810 epochs). DESI DR10 resolves a faint red neighbor $5.05''$ North ($\Delta G = +3.26\text{ mag}$), explaining why SPHEREx's $6.2''$ pixels sit slightly above Gaia `RP` while still yielding $\Delta\mathrm{BIC}_{\mathrm{IR+SPHEREx}} = +366.9$ and $\Delta\mathrm{BIC}_{\mathrm{UV+IR,cons}} = +360.6$ (`SMSS u,v = -0.33\sigma`). Too faint for Gaia RVS (`G_RVS = 15.51`, `S/N = 1.61`, `rv_invalid_reason = 8388608`).
+2. **Gaia DR4 2244790053399892608 (`UNVERIFIED_EPOCH_CANDIDATE` — Cleanest SED, Precession-Zone Warning)** ($G = 15.23$, $d = 873.6\text{ pc}$, $M_1 = 0.922\,M_\odot$, $P = 67.45\text{ d}$, $e = 0.197$, $i = 43.2^\circ$, $\mathrm{sig} = 17.1$, $\mathrm{TUWE} = 1.06$): $M_2 = 1.938^{+0.216}_{-0.201}\,(\mathrm{stat})\,^{+0.052}_{-0.054}\,(\mathrm{sys})\,M_\odot$ ($M_{2,5\%,\mathrm{comb}} = 1.606\,M_\odot$, $P(>1.40) = 99.67\%$). Exhibits Wave 2's cleanest SED ($\Delta\mathrm{BIC}_{\mathrm{UV+IR,cons}} = +376.0$, GALEX $\mathrm{NUV} = 21.331\text{ AB}$ at $+0.15\sigma$), isolated Pan-STARRS DR1 cutout (`min_sep = 14.6"`), `astrometric_gof_al = 0.919`, `astro_scanangle_sig35 = 0.0`, and `ipd_frac_multi_peak = 0`. **Wave 2B Caveats:** (a) $P = 67.45\text{ d}$ sits only $4.3\text{ d}$ from Gaia's $63.1\text{ d}$ precession period, making epoch bootstrap mandatory; (b) `G_RVS = 14.43` (`S/N = 5.05`) has `rv_chisq_pvalue = NaN` -> reclassified **`RV_PHOTON_NOISE_UNCONSTRAINED`** (not `CONFIRMED_RV_WOBBLE`); (c) MAST TESS `TASOC` Sector 15 (`TIC 236886939`, $\mathrm{MAD} = 3.02\%$) detects $P = 2.795\text{ d}$, $1.89\%$ starspot modulation matching Gaia DR4 `VARIABLE / SOLARLIKE` (`score = 0.9920`), while 1,345 ZTF epochs (`g_rms = 0.0132 mag`, max dip `0.0032 mag`) rule out inner eclipses.
+3. **Gaia DR4 5223559089623567616 (`HIGH_RISK_UNVERIFIED_EPOCH_CANDIDATE`)** ($G = 14.57$, $d = 1023.7\text{ pc}$, $M_1 = 0.917\,M_\odot$, $P = 79.81\text{ d}$, $e = 0.001$, $i = 147.1^\circ$, $\mathrm{sig} = 13.9$, $M_2 = 2.607^{+0.388}_{-0.340}\,\mathrm{stat}\,^{+0.062}_{-0.063}\,\mathrm{sys}\,M_\odot$): Although SkyMapper/DSS2 cutouts are isolated (`0` neighbors $<15''$), `astro_scanangle_sig35 = 0.0`, `ipd_frac_multi_peak = 0`, and TESS `TASOC` Sector 2 (`TIC 301925005`, $\mathrm{MAD} = 1.37\%$) shows no eclipses, Wave 2B uncovered **four major red flags**: (1) elevated **`astrometric_gof_al = 7.925`**; (2) live `gaiadr4.all_source_rvs` (`G_RVS = 13.83`, `S/N = 5.94`, `rv_mean_ccf_max = 0.066`) shows **`14/34` (41%) transits clipped as `-731..+989 km/s` CCF noise spikes** (`rv_std_dev_robust = 68.1 km/s` >> `21.2 km/s` predicted, `scan_angle_signal_amplitude = 94.3 km/s`) -> reclassified **`RV_LOW_SNR_OUTLIER_CORRUPTED`**; (3) circular $e = 0.001$ at $P = 79.81\text{ d}$ with modest $\mathrm{sig} = 13.9$; and (4) $+3.96\sigma$ GALEX NUV excess ($\mathrm{NUV} = 19.502\text{ AB}$).
 
 ## Discussion
-While **2244790053399892608** and **5400670862165771008** exhibit zero UV excess and strongly favor heavy neutron-star companions ($1.90\text{--}1.94\,M_\odot$), **5223559089623567616** shows a moderate $+3.96\sigma$ GALEX NUV residual ($\mathrm{NUV} = 19.502 \pm 0.115\text{ AB}$, warm $15\text{--}20\text{ kK}$ WD $\Delta\mathrm{BIC}_{\mathrm{cons}} = -0.56\text{ to }-1.55$), leaving open either a single $2.61\,M_\odot$ lower-mass-gap black hole or massive NS with chromospheric NUV emission, or an unresolved warm double white dwarf. Multi-epoch optical RVs, deep UV spectroscopy, and Gaia epoch-astrometry refits (once DataLink returns) will resolve the companion nature across all three systems.
+Honest forensic auditing demonstrates why catalog covariance checks and faint-star RVS error formulas cannot substitute for `gaiadr4.all_source_rvs` quality flags and epoch-astrometry bootstrap. **5400670862165771008** (cleanest period, flat TESS light curve) and **2244790053399892608** (cleanest SED, precession-zone risk) are top priority targets for immediate Gaia DataLink epoch bootstrap once ESA restores service and for ground-based multi-epoch optical RVs, whereas **5223559089623567616** should be treated with high skepticism until its `GOF = 7.925` orbit is proven real at the epoch level.

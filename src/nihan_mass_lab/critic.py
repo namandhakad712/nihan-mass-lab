@@ -375,18 +375,17 @@ def run_campbell_mcmc(
                 sin_i = abs(math.sin(inc_s))
                 k1_s = K1_CONV_KMS * (a0_s / plx_s) * sin_i / max(1e-6, P_s * math.sqrt(max(1e-6, 1.0 - e_s * e_s)))
 
-                # Break 180-deg (omega, Omega) degeneracy using epoch RVs when available
-                rv_draw_w = 1.0
+                # Break 180-deg (omega, Omega) degeneracy using epoch RVs when available.
+                # Note: chi2_rv (both K1 and epoch RVs) is already inside _log_posterior,
+                # so MCMC draws are already distributed according to the joint posterior;
+                # do NOT reweight draws a second time by the RV likelihood.
                 if has_rv_epochs:
-                    c2_ep_s, flipped = _profiled_rv_chi2(rv_t, rv_v, rv_e, t_mean, P_s, e_s, th[2], k1_s, om_s)
+                    _, flipped = _profiled_rv_chi2(rv_t, rv_v, rv_e, t_mean, P_s, e_s, th[2], k1_s, om_s)
                     if flipped:
                         om_s = (om_s + math.pi) % (2.0 * math.pi)
                         Om_s = (Om_s + math.pi) % (2.0 * math.pi)
-                    rv_draw_w *= math.exp(-0.5 * min(50.0, max(0.0, c2_ep_s / max(1, len(rv_t)))))
-                if has_rv_k1:
-                    rv_draw_w *= math.exp(-0.5 * min(50.0, ((k1_s - k1_obs_val) / k1_obs_sig) ** 2))
 
-                # Exact Thiele-Innes -> (a0, cos i, omega, Omega) Jacobian weight
+                # Exact Thiele-Innes -> (a0, cos i, omega, Omega) Jacobian weight (separate diagnostic)
                 iso_w = 1.0 / (max(a0_s, 0.05) ** 3 * max(sin_i * sin_i, 0.02))
 
                 samples_p.append(P_s)
@@ -400,8 +399,8 @@ def run_campbell_mcmc(
                 samples_m2.append(m2_s)
                 samples_k1.append(k1_s)
                 samples_jit.append(jit_s)
-                samples_iso_w.append(iso_w * rv_draw_w)
-                samples_rv_w.append(rv_draw_w)
+                samples_iso_w.append(iso_w)
+                samples_rv_w.append(1.0)
                 ch_logp.append(th[0])
                 ch_m2.append(m2_s)
 
@@ -411,15 +410,8 @@ def run_campbell_mcmc(
     if len(samples_m2) < 20:
         return {"ok": False, "reason": "insufficient_mcmc_samples", "acceptance_rate": acc_total / max(1, prop_total)}
 
-    w_rv = np.asarray(samples_rv_w, dtype=np.float64)
-    use_rv_weights = joint_rv_active and float(np.sum(w_rv)) > 1e-12
-    if use_rv_weights:
-        w_rv = w_rv / float(np.sum(w_rv))
-
     def _q(arr: List[float]) -> Dict[str, float]:
         a = np.asarray(arr, dtype=np.float64)
-        if use_rv_weights:
-            return _weighted_quantile(a, w_rv, [5.0, 16.0, 50.0, 84.0, 95.0])
         p05, p16, p50, p84, p95 = np.percentile(a, [5.0, 16.0, 50.0, 84.0, 95.0])
         return {"p05": float(p05), "p16": float(p16), "median": float(p50), "p84": float(p84), "p95": float(p95)}
 
@@ -446,7 +438,7 @@ def run_campbell_mcmc(
     rng_sys = np.random.default_rng(seed + 9091)
     m1_draws = np.maximum(0.25, rng_sys.normal(m1_base, m1_base * float(m1_sys_frac), size=len(fm_arr)))
     m2_comb = np.array([solve_m2_from_mass_function(float(f), float(m1d)) for f, m1d in zip(fm_arr, m1_draws)], dtype=np.float64)
-    m2_comb_q = _weighted_quantile(m2_comb, w_rv, [5.0, 16.0, 50.0, 84.0, 95.0]) if use_rv_weights else {
+    m2_comb_q = {
         lab: float(v) for lab, v in zip(["p05", "p16", "median", "p84", "p95"], np.percentile(m2_comb, [5.0, 16.0, 50.0, 84.0, 95.0]))
     }
     m2_p05_combined = float(m2_comb_q["p05"])
@@ -486,9 +478,9 @@ def run_campbell_mcmc(
         "ess_iso_cosi": ess_iso,
         "K1_pred_kms": _q(samples_k1),
         "sigma_jit_mas": _q(samples_jit),
-        "prob_m2_gt_1_2": float(np.sum(w_rv[m2_arr >= 1.2])) if use_rv_weights else float(np.mean(m2_arr >= 1.2)),
-        "prob_m2_gt_1_40_combined": float(np.sum(w_rv[m2_comb >= 1.40])) if use_rv_weights else float(np.mean(m2_comb >= 1.40)),
-        "prob_m2_gt_3_0": float(np.sum(w_rv[m2_arr >= 3.0])) if use_rv_weights else float(np.mean(m2_arr >= 3.0)),
+        "prob_m2_gt_1_2": float(np.mean(m2_arr >= 1.2)),
+        "prob_m2_gt_1_40_combined": float(np.mean(m2_comb >= 1.40)),
+        "prob_m2_gt_3_0": float(np.mean(m2_arr >= 3.0)),
         "prob_m2_gt_1_2_iso": float(np.sum(w_iso[m2_arr >= 1.2])),
         "prob_m2_gt_3_0_iso": float(np.sum(w_iso[m2_arr >= 3.0])),
     }
@@ -502,8 +494,21 @@ def evaluate_rv_gate(
     rv_renormalised_gof: float = np.nan,
     rv_assumed_sb2: Any = False,
     rv_orbit_entry: Optional[Dict[str, Any]] = None,
+    rv_chisq_pvalue: float = np.nan,
+    phot_g_mean_mag: float = np.nan,
+    rv_nb_stat_transits: float = np.nan,
+    rv_nb_stat_transits_robust: float = np.nan,
+    rv_std_dev_robust: float = np.nan,
 ) -> Dict[str, Any]:
-    """Gate 2: Gaia DR4 RV consistency check comparing astrometric K1_pred to observed RVs."""
+    """Gate 2: Gaia DR4 RV consistency check comparing astrometric K1_pred to observed RVs.
+
+    On faint stars (G > 13.5), Gaia RVS single-transit photon noise reaches ~10-30 km/s, so
+    radial_velocity_error * sqrt(N) / 1.253 alone cannot confirm orbital wobble unless
+    rv_chisq_pvalue < 0.01 or rv_renormalised_gof > 3.0 demonstrates true excess variance
+    AND the transit set is not corrupted by low-S/N CCF outlier spikes (>25% clipped transits).
+    By contrast, a flat RVS signal well below predicted K1 remains a valid refutation because
+    photon noise can only inflate, never suppress, observed velocity scatter.
+    """
     if not mcmc.get("ok"):
         return {"rv_verdict": "RV_UNAVAILABLE", "rv_pass": True, "reason": "mcmc_failed"}
 
@@ -561,7 +566,7 @@ def evaluate_rv_gate(
                 "reason": "Gaia DR4 orbital RV solution contradicts astrometric K1/period at >5 sigma",
             }
 
-    # Fallback: Gaia DR4 gaia_source systemic RV scatter & rv_renormalised_gof
+    # Fallback: Gaia DR4 gaia_source / all_source_rvs systemic RV scatter, rv_renormalised_gof, & rv_chisq_pvalue
     has_rv = (
         np.isfinite(radial_velocity)
         and np.isfinite(radial_velocity_error)
@@ -583,13 +588,20 @@ def evaluate_rv_gate(
     n_rv = float(rv_nb_transits)
     rv_err = float(radial_velocity_error)
     rv_gof = float(rv_renormalised_gof) if np.isfinite(rv_renormalised_gof) else np.nan
+    rv_pval = float(rv_chisq_pvalue) if np.isfinite(rv_chisq_pvalue) else np.nan
+    g_mag = float(phot_g_mean_mag) if np.isfinite(phot_g_mean_mag) else np.nan
+    n_stat = float(rv_nb_stat_transits) if np.isfinite(rv_nb_stat_transits) else np.nan
+    n_stat_rob = float(rv_nb_stat_transits_robust) if np.isfinite(rv_nb_stat_transits_robust) else np.nan
+    std_rob = float(rv_std_dev_robust) if np.isfinite(rv_std_dev_robust) else np.nan
     sigma_rv_obs = math.sqrt(max(0.0, (2.0 * n_rv / math.pi) * max(0.0, rv_err * rv_err - 0.11 * 0.11)))
 
     # Hard kill: massive predicted RV wobble over a fully sampled orbit (P < 2000 d), yet flat Gaia RVs
+    # Photon noise can only inflate sigma_rv_obs, so a flat RVS signal is a valid refutation even when rv_gof is NaN.
+    gof_compatible_with_flat = (not np.isfinite(rv_gof)) or (rv_gof < 2.2)
     if (
         p_med < 2000.0
         and sigma_rv_pred_p05 > 8.0
-        and (np.isfinite(rv_gof) and rv_gof < 2.2)
+        and gof_compatible_with_flat
         and sigma_rv_obs < 0.22 * sigma_rv_pred_p05
     ):
         return {
@@ -601,17 +613,57 @@ def evaluate_rv_gate(
             "sigma_rv_obs_kms": sigma_rv_obs,
             "rv_nb_transits": int(n_rv),
             "rv_renormalised_gof": rv_gof,
+            "rv_chisq_pvalue": rv_pval,
             "reason": (
                 f"Predicted orbital RV scatter {sigma_rv_pred:.1f} km/s (p05 {sigma_rv_pred_p05:.1f} km/s) "
                 f"absent in {int(n_rv)} Gaia RVS transits (sigma_obs={sigma_rv_obs:.1f} km/s, GoF={rv_gof:.2f})"
             ),
         }
 
-    # Check positive RV confirmation via elevated rv_renormalised_gof matching predicted scatter
+    # Check statistical RV variability significance & low-S/N CCF outlier corruption
     ratio = sigma_rv_obs / max(0.5, sigma_rv_pred)
-    if np.isfinite(rv_gof) and rv_gof >= 4.0 and (0.20 <= ratio <= 4.0):
-        verdict = "RV_CONSISTENT"
-        reason = f"Elevated Gaia RVS scatter (sigma_obs={sigma_rv_obs:.1f} km/s, GoF={rv_gof:.1f}) matches predicted {sigma_rv_pred:.1f} km/s"
+    stat_sig_wobble = (
+        (np.isfinite(rv_pval) and rv_pval < 0.01)
+        or (np.isfinite(rv_gof) and rv_gof > 3.0)
+    )
+    is_faint_rvs = np.isfinite(g_mag) and (g_mag > 13.5)
+    outlier_corrupted = bool(
+        np.isfinite(n_stat)
+        and np.isfinite(n_stat_rob)
+        and n_stat >= 6.0
+        and (n_stat_rob / n_stat) < 0.75
+    ) or bool(
+        is_faint_rvs
+        and np.isfinite(std_rob)
+        and (std_rob > max(50.0, 2.8 * sigma_rv_pred))
+    )
+
+    if outlier_corrupted:
+        verdict = "RV_LOW_SNR_OUTLIER_CORRUPTED"
+        reason = (
+            f"Faint RVS transit set corrupted by extreme CCF outliers "
+            f"(robust={n_stat_rob:.0f}/{n_stat:.0f}, std_rob={std_rob:.1f} km/s vs pred={sigma_rv_pred:.1f} km/s)"
+        )
+    elif stat_sig_wobble and (0.20 <= ratio <= 4.0):
+        verdict = "RV_CONFIRMED_WOBBLE"
+        reason = (
+            f"Statistically significant Gaia RVS excess (sigma_obs={sigma_rv_obs:.1f} km/s, "
+            f"GoF={rv_gof:.2f}, pval={rv_pval:.2e}) matches predicted {sigma_rv_pred:.1f} km/s"
+        )
+    elif is_faint_rvs and not stat_sig_wobble:
+        # Faint star (G > 13.5) without proven excess above photon noise: compatible, NOT confirmed!
+        if ratio < 0.22 and sigma_rv_pred >= 5.0 and p_med < 2000.0:
+            verdict = "RV_TENSION_WEAK_SIGNAL"
+            reason = (
+                f"Observed Gaia RVS scatter ({sigma_rv_obs:.1f} km/s) below predicted ({sigma_rv_pred:.1f} km/s) "
+                f"on faint star (G={g_mag:.2f})"
+            )
+        else:
+            verdict = "RV_PHOTON_NOISE_UNCONSTRAINED"
+            reason = (
+                f"Faint star (G={g_mag:.2f}) RVS scatter ({sigma_rv_obs:.1f} km/s) lacks proven excess above "
+                f"single-transit photon noise (GoF={rv_gof}, pval={rv_pval}); compatible but unconfirmed"
+            )
     elif sigma_rv_pred < 5.0 or p_med >= 2000.0:
         verdict = "RV_CONSISTENT"
         reason = f"Low predicted RV scatter ({sigma_rv_pred:.1f} km/s) or long period ({p_med:.0f} d) compatible with Gaia RVS"
@@ -634,6 +686,7 @@ def evaluate_rv_gate(
         "sigma_rv_obs_kms": sigma_rv_obs,
         "rv_nb_transits": int(n_rv),
         "rv_renormalised_gof": rv_gof,
+        "rv_chisq_pvalue": rv_pval,
         "reason": reason,
     }
 

@@ -468,6 +468,8 @@ def compute_uv_ir_veto(
     # Classification strictly obeying the Wave 2 Hard Scientific Rule
     if has_uv_data and (uv_excess_sigma >= 5.0) and (dbic_nom < -10.0):
         status = "REFUTED_HOT_UV_COMPANION"
+    elif has_uv_data and (uv_excess_sigma >= 5.0):
+        status = "UV_EXCESS_FLAGGED"
     elif (dbic_nom < -10.0) and (min_dbic_cons < -10.0) and (ir_chi2_red > 2.0):
         status = "REFUTED_LUMINOUS_IR_EXCESS"
     elif (dbic_nom > 10.0) and (min_dbic_cons > 10.0) and (has_uv_data or not cmd["is_giant"]):
