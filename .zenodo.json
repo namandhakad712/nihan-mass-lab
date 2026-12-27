@@ -9,9 +9,7 @@
     }
   ],
   "upload_type": "software",
-  "publication_date": "2026-12-27",
   "language": "eng",
-  "version": "v2.0-wave2c",
   "keywords": [
     "Gaia DR4",
     "SPHEREx",
@@ -52,7 +50,6 @@
       "scheme": "url"
     }
   ],
-  "commits": "v2.0-wave2c",
   "grants": [],
   "notes": "Falsification-first discovery engine. All archive queries, harness locks, and standalone analyzers are reproducible from the tagged commit."
 }
