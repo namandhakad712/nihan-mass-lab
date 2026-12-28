@@ -3,6 +3,8 @@
 **Program Title:** *Rapid Two-Epoch Radial-Velocity Confirmation and SB2 Veto of Gaia DR4 + SPHEREx DR1 Super-Chandrasekhar Dark-Companion Binaries*  
 **Archival Spectroscopy Pre-Check:** `20 / 20` public spectroscopic archives queried within `5"` (`LAMOST DR9/DR10`, `DESI DR1`, `SDSS-V / APOGEE / BOSS`, `GALAH DR4`, `RAVE DR6`, `ESO Phase 3 TAP`, `Keck KOA`, plus `VizieR` spectroscopic catalogs) returned **0 archival spectra** for all five Wave 1 & Wave 2C targets (`data/wave3_archival_rv_hunt.csv`). Ground-based radial velocities are therefore the single decisive physical measurement needed to move these astrometric+IR discoveries from **7-Gate GOLD Candidates** to **Spectroscopically Confirmed Compact Objects**.
 
+**Prior-art cross-designations (correction pass, 2026-12-28):** `2244790053399892608` = **ELG-6** and `5400670862165771008` = **ELG-7** in F. Elghamry's AI-agent swarm catalog (`github.com/pharaouk/elg-discoveries`, Dec 10, 2026; ELG-6 subsequently withdrawn). Our contribution is independent live epoch-astrometry verification (74/86 transits) plus the exact 2027 quadrature ephemerides below. Varun Mathur's independent Dec 13, 2026 recheck (doi:[10.5281/zenodo.25157475](https://doi.org/10.5281/zenodo.25157475)) reports a period-free 3σ mass floor ≤ $1.38\,M_\odot$ for the ELG compact-object set — the 2027 RV swing measurements requested here are the decisive test of that tension. `5923703183421288064` has **0 prior hits** and remains a genuine first identification.
+
 ---
 
 ## 1. Scientific Rationale & Decisive Observable Tests

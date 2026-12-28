@@ -16928,7 +16928,7 @@
       },
       {
         "stage": "wave3_strict_novel_finalists",
-        "description": "Strictly novel finalists after DR3/Skydex/arXiv/bh_two_body_orbit dedup",
+        "description": "Strictly novel finalists after DR3/Skydex/arXiv/bh_two_body_orbit dedup. Correction-pass note (2026-12-28): Skydex ELG-* entries are coordinate-named, so filename dedup missed them; coordinate-cone audit attributed ELG-6 (2244790053399892608, withdrawn), ELG-7 (5400670862165771008), ELG-8 (5382685703794320768), ELG-9 (3715719801411960320), ELG-29 (5486406346493956096), ELG-30 (441882251351598336) to F. Elghamry's swarm, with independent audit by V. Mathur (doi:10.5281/zenodo.25157475). 5923703183421288064 remains first-identified (0 prior hits).",
         "count": 14
       },
       {
