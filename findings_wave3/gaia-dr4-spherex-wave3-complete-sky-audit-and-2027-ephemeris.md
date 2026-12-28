@@ -127,3 +127,15 @@ Live queries across `20` public spectroscopic archives (`DESI DR1`, `LAMOST`, `S
 | `5400670862165771008` | Wave 2C GOLD #2 | `16.314` | `0.759` / `1.797` | `423.100` | `24.24 ± 2.54` | `45.71` | `Q- 2027-06-17 ± 18.1 d` (VLT `am=1.02`) + late Nov/Dec post-`Q+`; **orient slit `PA = 90°` E–W** to exclude `+3.26 mag` red neighbor `5.05"` N |
 | `5923703183421288064` | Wave 1 GOLD | `13.839` | `0.807` / `1.225` | `1435.72` | `4.03 ± 0.40` | `4.52` | Smooth `~3.0 km/s` ramp Feb–Sep 2027 (VLT ESPRESSO/UVES/Magellan MIKE) |
 | `6012744383779376640` | Wave 1 (*Stahl 2026*) | `13.037` | `0.634` / `1.225` | `344.893` | `20.63 ± 0.21` | `41.22` | `Q- 2027-04-05 ± 2.1 d` (VLT `am=1.02`, Keck `am=1.82`) |
+
+---
+
+## 5. Prior Art & Independent Audit Disclosure (added 2026-12-28)
+
+This bundle's automated novelty checks returned three external records that must be credited honestly:
+
+1. **`2244790053399892608` (Wave 2C GOLD #1) was previously listed as "ELG-6"** by F. Elghamry's autonomous AI-agent swarm (Skydex ELG-1…ELG-35, early December 2026; `github.com/pharaouk/elg-discoveries`) with near-identical parameters ($P = 67.45$ d, $m_2 = 1.94\,[1.74, 2.15]\,M_\odot$). Elghamry subsequently **WITHDREW** ELG-6. Our Wave 2C contribution is therefore an **independent re-identification with live epoch-astrometry verification (74 transits, 7 gates)**, not a first-ever listing.
+2. **Varun Mathur's independent recheck of all 35 ELG objects** ("Rechecking 35 AI-swarm sky discoveries", 2026-12-13; Skydex `elg-swarm-35-discoveries-audit`; doi:`10.5281/zenodo.25157475`) confirms only ELG-18 and ELG-21, rates ELG-6 among the "overstated" set, and reports that **with the period free, none of the 17 compact-object candidates requires a companion above $1.38\,M_\odot$ at 3σ** (highest 3σ floor $1.23$–$1.34\,M_\odot$). This is an **open scientific tension** with our catalogue-period-constrained Wave 2C masses ($M_2 \approx 1.95$ / $1.80\,M_\odot$): our epoch-MCMC posteriors hold $P$ tight from 74/86 live transits, while Mathur's refit frees the period. Resolution requires the 2027 RV quadratures below — a confirmed $\pm K_1$ swing at our predicted phase would validate the catalogue-anchored period; a null or shifted swing would falsify it. We state this explicitly rather than suppress it.
+3. **`5486406346493956096` (our Wave 3 SILVER Watchlist #1) is ELG-29**, which Mathur **refuted** (a $476$ d orbit with a $0.36\,M_\odot$ companion is preferred, $\Delta\chi^2 = 17\text{–}21$). Our own 7-gate audit had already refused to promote it (LOTO $27.72\%$ > $25\%$ GOLD threshold; parallax-orbit scan leverage), so our conservative non-claim is **consistent with, and independently anticipates,** the external refutation.
+
+No claim in this bundle depends on these records being absent; the audit's $0/427$ GOLD result and the SILVER non-promotions stand unchanged.
