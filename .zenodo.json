@@ -1,5 +1,5 @@
 {
-  "title": "nihan-mass-lab: falsification-first Gaia DR4 + SPHEREx DR1 engine for dormant compact objects (v2.0-wave2c)",
+  "title": "nihan-mass-lab: falsification-first Gaia DR4 + SPHEREx DR1 engine for dormant compact objects (complete-sky census, Super-Chandrasekhar NS candidates, and 2027 RV ephemerides)",
   "description": "<p>Software and data pipeline that identifies dormant stellar-mass black holes and neutron stars in wide binary systems by fusing ESA Gaia DR4 epoch astrometry, radial velocities and epoch photometry with NASA IRSA SPHEREx DR1, 2MASS, AllWISE, GALEX AIS, SkyMapper DR4 and eROSITA eRASS1 archival data. Candidates must pass a 7-gate adversarial falsification audit (4-chain Campbell MCMC, live Gaia RVS consistency, epoch-photometry eclipse veto, 200-draw bootstrap + 20-fold LOTO + split-half stability, 19-band SPHEREx/2MASS/AllWISE infrared dark-companion test, 15 matched field-star controls, multi-archive novelty triage) on a SHA-256-locked zero-leakage benchmark. This release accompanies two Super-Chandrasekhar neutron-star candidate discoveries (Gaia DR4 2244790053399892608 and 5400670862165771008), an independent multi-physics confirmation of Gaia DR4 6012744383779376640 (first reported by Stahl 2026, Zenodo 24910217), the first identification of Gaia DR4 5923703183421288064, and a 29-target Channel 0 falsification audit. Public ledger records: macrogrants/skydex PRs 4298, 4299 (merged), 4390, 4391 (open).</p>",
   "creators": [
     {
@@ -36,6 +36,26 @@
     },
     {
       "identifier": "https://github.com/macrogrants/skydex/pull/4299",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/macrogrants/skydex/pull/4390",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/macrogrants/skydex/pull/4391",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/macrogrants/skydex/pull/4695",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/macrogrants/skydex/pull/4710",
       "relation": "isDocumentedBy",
       "scheme": "url"
     },
