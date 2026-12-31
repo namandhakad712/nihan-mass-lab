@@ -1,0 +1,76 @@
+% AASTeX v6.3.1 local fallback (compiled with pdflatex + bibtex);
+% for AASTeX v7 submission environments replace aastex631 -> aastex7
+% and aasjournal -> aasjournalv7 (no \linenumbers for RNAAS).
+\documentclass[RNAAS]{aastex631}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\shorttitle{Gaia DR4 + SPHEREx DR1 Dark-Companion Audit}
+\shortauthors{Dhakad}
+
+\begin{document}
+
+\title{A Complete-Sky Gaia DR4 + SPHEREx DR1 Falsification Audit of Dormant Compact-Object Binaries: Two Epoch-Validated Super-Chandrasekhar Candidates and 2027 Spectroscopic Ephemerides}
+
+\author[0009-0006-8490-6169]{Naman Dhakad}
+\affiliation{Independent Researcher, Jhansi, India}
+\email{135541641+namandhakad712@users.noreply.github.com} % Replace with preferred contact email before msubmit.net upload
+
+\begin{abstract}
+We present a complete-sky falsification audit of dormant compact-object binaries in ESA Gaia DR4 paired with NASA SPHEREx DR1 spectrophotometry, GALEX/SkyMapper/2MASS/AllWISE photometry, and live Gaia DR4 DataLink epoch astrometry and photometry. Across \texttt{nss\_masses}, 487 clean main-sequence binaries meet $M_2\ge 1.40\,M_\odot$, $M_1\le 1.25\,M_\odot$, $M_G>3.2$, $\mathrm{fluxratio}<0.05$ (or \texttt{NULL}), and $\mathrm{gof}<5.0$. Seven-gate vetting of all 487/487 systems yields two epoch-validated Super-Chandrasekhar candidates---2244790053399892608 ($1.954\,M_\odot$, $67.43\,$d; ELG-6, withdrawn) and 5400670862165771008 ($1.797\,M_\odot$, $423.10\,$d; ELG-7)---first-identified sub-Chandrasekhar companion 5923703183421288064 ($1.225\,M_\odot$, $1435.72\,$d), and confirmation of 6012744383779376640 ($1.225\,M_\odot$; \citealt{Stahl2026}). All lack spectra across 20 archives. We deliver 2027 RV quadrature ephemerides, quantify an $M_1\le 1.15\,M_\odot$ SPHEREx veto ceiling, and assess isotropic $\cos i$ and double white dwarf caveats.
+\end{abstract}
+
+\keywords{Astrometric binary stars --- Compact objects --- Neutron stars --- White dwarf stars}
+
+\section{Benchmark Validation and Seven-Gate Pipeline}
+
+Astrometric compact-object searches face severe contamination from luminous inner binaries, scan-angle aliasing, optical blending, and single-epoch outliers. Before sweeping Gaia DR4, we locked a SHA-256 benchmark of 162 labeled binaries split 60\% optimization ($n=97$) and 40\% sealed holdout ($n=65$; 28 positives, 37 impostors). Across 349 evolutionary evaluations and physics repair, the composite score rose from $S=0.6537$ ($\mathrm{FPR}=0.3519$, $\mathrm{recall}=0.6744$) to $S=0.8664$ ($\mathrm{FPR}=0.0741$, $\mathrm{recall}=0.7209$) on optimization, and from $S=0.7091$ ($\mathrm{FPR}=0.3243$) to $S=0.9851$ ($\mathrm{FPR}=0.0000$, 0/37 impostors; $\mathrm{recall}=0.9643$; $\mathrm{PR\text{-}AUC}=0.9860$; $F_{0.5}=0.9926$) on the sealed holdout.
+
+Promotion to GOLD requires seven gates: (1) converged 4-chain collapsed block-Gibbs Campbell MCMC ($\hat{R}_{\max} < 1.05$) fit directly to live Gaia DR4 DataLink \texttt{EPOCH\_ASTROMETRY} with conservative parallax zero-point offsets and $\pm 7\%$ primary-mass systematic propagation via $M_2^3/(M_1+M_2)^2 = f_M$; (2) 200-draw bootstrap, split-half, and 20-fold leave-one-transit-out (LOTO) jackknife stability ($\max \Delta M_2 \le 25\%$); (3) 15 nearby $G$/color-matched Gaia DR4 single-star controls ($\Delta\chi^2_{\mathrm{scan}} > 2\times\max\text{ control}$); (4) \citet{Cardelli1989} Tobit UV--MIR SED modeling fusing GALEX, SkyMapper, Gaia, NASA SPHEREx DR1 ($\sim 10$--15\% cross-calibration floor), 2MASS, and AllWISE under IRSA SFD $E(B-V)$ ceilings ($\Delta\mathrm{BIC}_{\mathrm{UV+IR}} > +50$); (5) clean Gaia DR4 \texttt{EPOCH\_PHOTOMETRY} and TESS light curves (0 eclipses); (6) $36''$ optical cutouts and $15''$ Gaia neighbor audits; and (7) multi-archive novelty deduplication against Gaia DR3 NSS, \texttt{gaiadr4.bh\_two\_body\_orbit}, Skydex, and 2026 catalogs.
+
+\section{Complete-Sky Audit (487/487) and Photometric Ceiling}
+
+Joining live Gaia DR4 \texttt{nss\_masses} to \texttt{nss\_two\_body\_orbit} yields 24,876 orbits with $M_2 \ge 1.40\,M_\odot$, narrowing to 5,839 ($M_1 \le 1.25\,M_\odot$), 2,917 ($M_G > 3.2$), 530 ($\mathrm{fluxratio}<0.05$ or \texttt{NULL}), and 487 clean ($\mathrm{gof}<5.0$) main-sequence binaries. Waves~1--2 audited 368 targets plus evolved-giant and black-hole channels (0/100 giants unlocked via UV/IR; 26/29 CL2 BH candidates refuted, blindly recovering Gaia-BHOI-059 at $8.56^{+0.48}_{-0.45}\,M_\odot$). Wave~3 harvested all 119 remaining DR4-only binaries alongside 32 early-F ($1.25<M_1\le 1.45\,M_\odot$, $G\le 14.5$) and 276 intermediate-flux-ratio systems (427 total).
+
+All four bright early-F systems ($M_1=1.35$--$1.44\,M_\odot$, $G=11.83$--$13.73$) returned \texttt{SED\_UNCONSTRAINED} ($\Delta\mathrm{BIC}_{\mathrm{IR}} \in [-0.99,+0.43]$), quantifying an astrophysical ceiling at $M_1 \le 1.15\,M_\odot$: an equal-mass twin inner binary contributes only $\sim 5$--8\% of optical--IR flux against an F star, below the 10\% SPHEREx floor, requiring optical SB2 spectroscopy.
+
+Six Wave~3 finalists entered full epoch verification with 0 new GOLD promotions: three fell below $1.40\,M_\odot$ ($M_{2,p05,\mathrm{comb}}=1.189$--$1.270\,M_\odot$), one failed MCMC convergence ($\hat{R}=1.377$, LOTO 208\%), and two faint K-dwarfs---5486406346493956096 (ELG-29; $G=16.57$, $P=79.86\,$d, $M_2=2.015\,M_\odot$, LOTO 27.72\%) and 441882251351598336 (ELG-30; $G=17.77$, $P=1024.48\,$d, $M_2=1.860\,M_\odot$, $M_{2,p05,\mathrm{iso}}=1.492\,M_\odot$, LOTO 27.44\%)---narrowly exceeded our pre-registered 25\% LOTO gate due to faint-star parallax-orbit scan leverage, despite $10.94\times$ and $19.13\times$ control dominance and zero transit outliers ($\max|z|\le 2.40\sigma$). Locking the 25\% threshold preserves 441882251351598336 as a prime Gaia DR5 watchlist target.
+
+\section{Gold Sample, Prior Art, Caveats, and 2027 Ephemerides}
+
+Table~\ref{tab:gold} summarizes our four GOLD systems. Both Wave~2C Super-Chandrasekhar binaries show flat residuals ($\sigma_{\mathrm{jit}}=0.0182$ and $0.0135\,$mas), converged MCMC ($\hat{R}=1.0055$ and $1.0057$), 12.81\% and 20.63\% LOTO stability, $\Delta\mathrm{BIC}_{\mathrm{UV+IR}}=+376.0$ and $+360.6$, and $8.1\times$ ($372.71/45.99$) and $55.2\times$ ($608.51/11.02$) dominance over 15 matched single-star controls.
+
+\begin{deluxetable*}{lcccccl}
+\tabletypesize{\scriptsize}
+\tablewidth{0pt}
+\setlength{\tabcolsep}{3.5pt}
+\tablecaption{Epoch-Validated Gaia DR4 + SPHEREx DR1 Dark-Companion Gold Sample and 2027 RV Ephemerides\label{tab:gold}}
+\tablehead{
+\colhead{Gaia DR4 \texttt{source\_id}} & \colhead{Tier / Credit} & \colhead{$G$ / $M_1$} & \colhead{$M_2$ (Stat / Sys)} & \colhead{$M_{2,p05}$ (Comb/Iso)} & \colhead{$P$ / $K_1$ / Swing} & \colhead{2027 Quadratures (UTC) \& Notes} \\
+\colhead{} & \colhead{} & \colhead{(mag / $M_\odot$)} & \colhead{($M_\odot$)} & \colhead{($M_\odot$)} & \colhead{(d / km\,s$^{-1}$)} & \colhead{}
+}
+\startdata
+2244790053399892608 & W2C (ELG-6\tablenotemark{a}) & 15.23 / 0.922 & $1.954^{+0.208/+0.053}_{-0.181/-0.054}$ & 1.646 / 1.599 & 67.43 / $35.5\pm5.3$ / 65.2 & Q+ May 24, Q$-$ Jun 27, Q+ Jul 31 \\
+5400670862165771008 & W2C (ELG-7\tablenotemark{a}) & 16.31 / 0.759 & $1.797^{+0.272/+0.046}_{-0.238/-0.047}$ & 1.416 / 1.381 & 423.10 / $24.2\pm2.5$ / 45.7 & Q$-$ Jun 17$\pm$18\,d; slit $\mathrm{PA}=90^\circ$ \\
+5923703183421288064 & W1 (First-ID) & 13.84 / 0.807 & $1.225^{+0.011/+0.037}_{-0.012/-0.038}$ & 1.159 / \nodata & 1435.7 / $4.0\pm0.4$ / 4.5 & Smooth 3.0\,km\,s$^{-1}$ ramp Feb--Sep \\
+6012744383779376640 & W1 (\citealt{Stahl2026}) & 13.04 / 0.634 & $1.225^{+0.010/+0.034}_{-0.011/-0.035}$ & 1.165 / \nodata & 344.89 / $20.6\pm0.2$ / 41.2 & Q$-$ Apr 5$\pm$2.1\,d (VLT/Keck) \\
+\enddata
+\tablenotetext{a}{Prior coordinate-based Skydex listings by \citet{Elghamry2026}; ELG-6 was subsequently withdrawn.}
+\tablecomments{All visual proof plates, epoch MCMC chains, and full CSV ephemerides are archived on Zenodo \citep{Dhakad2026mass} (DOI: \texttt{10.5281/zenodo.25803370}).}
+\end{deluxetable*}
+
+\textbf{Prior-art attribution.} Coordinate-cone deduplication credits \citet{Elghamry2026} for prior listings of 2244790053399892608 (ELG-6, withdrawn) and 5400670862165771008 (ELG-7), and \citet{Stahl2026} for 6012744383779376640. Using the same seven-gate pipeline, we independently declined to promote ELG-8 (5382685703794320768; $\hat{R}=1.16$--1.43), ELG-9 (3715719801411960320; LOTO 41.0\%), ELG-29 (5486406346493956096; externally refuted by \citealt{Mathur2026elg} with a 476\,d / $0.36\,M_\odot$ alternative), and ELG-30 (441882251351598336). \citet{Mathur2026elg} found that leaving period free removes $3\sigma$ Super-Chandrasekhar requirements across ELG objects; our epoch-MCMC posteriors anchor the period tightly to live transits, making the 2027 quadratures a decisive falsification test. Target 5923703183421288064 remains first-identified (0 prior hits).
+
+\textbf{Caveats and acquisition.} (1) Applying the isotropic Thiele--Innes Jacobian weight $w_{\mathrm{iso}}=(a_0^3\sin^2 i)^{-1}$ keeps 2244790053399892608 Super-Chandrasekhar ($M_{2,p05,\mathrm{iso}}=1.599\,M_\odot$), while shifting 5400670862165771008 to $1.381\,M_\odot$ under our conservative $+0.0575\,$mas parallax zero-point ($\sim 1.95\,M_\odot$ at $+0.020\,$mas). (2) Optical--IR SEDs exclude luminous MS stars and hot ONe WDs ($T_{\mathrm{eff}}>15{,}000\,$K), but not a cool inner WD+WD pair ($\sim 0.95+0.95\,M_\odot$); forming such a triple inside 2244790053399892608's 67.4\,d (0.46\,au) orbit is extreme, favoring a neutron star. (3) Target 2244790053399892608 exhibits a 2.795\,d TESS modulation against flat Gaia $G$ photometry ($\mathrm{rms}=0.0067\,$mag); pairing spectra separated by $\sim 1.4\,$d tests for blends or RS~CVn triples. For 5400670862165771008, the spectrograph slit must be aligned East--West ($\mathrm{PA}=90^\circ$) to exclude a $+3.26\,$mag red star $5.05''$ due North. Live queries of 20 spectroscopic archives returned 0 spectra within $5''$. All code, proof plates, and CSV ephemerides are archived on Zenodo \citep{Dhakad2026mass}.
+
+\section*{Acknowledgments}
+This work uses ESA Gaia DR4, NASA SPHEREx DR1, TESS, GALEX, SkyMapper, 2MASS, and AllWISE archival data. \textit{AI/LLM Disclosure (AAS September 2026 Policy):} Large language models assisted with pipeline code structuring, literature cross-checking, and LaTeX manuscript formatting; no AI system is listed as an author, all astrometric, photometric, and statistical computations were executed deterministically on primary archival data, and the author verified and takes full responsibility for all scientific content, tables, text, and references.
+
+\facilities{Gaia, SPHEREx, TESS, GALEX, 2MASS, WISE}
+\software{Astropy \citep{Astropy2022}, NumPy \citep{Harris2020}, SciPy \citep{Virtanen2020}, Gaia DR4, SPHEREx DR1}
+
+\bibliography{refs}{}
+\bibliographystyle{aasjournal}
+
+\end{document}
