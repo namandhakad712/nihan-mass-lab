@@ -80,7 +80,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); overflow-x: clip; }
     body {
       font-family: var(--font-sans);
       font-size: 14.5px;
@@ -216,6 +216,7 @@
     }
     .hero-meta-row .accent { color: var(--gold); }
 
+    .hero-top > *, .orbit-lab-grid > *, .split-2 > *, .sky-grid > *, .footer-grid > * { min-width: 0; }
     .hero-top {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -452,7 +453,8 @@
     }
 
     /* Telemetry & Monograph Panels */
-    .telemetry-panel, .panel {
+    .telemetry-panel, .panel, .telemetry-panel, .viewport-card { max-width: 100%; min-width: 0; }
+    .panel {
       border: 1px solid var(--border);
       background: var(--bg-panel);
       border-radius: var(--radius);
@@ -857,11 +859,17 @@
     .lb-body img { max-width: 96vw; max-height: 84vh; object-fit: contain; border: 1px solid rgba(235, 228, 214, 0.16); }
 
     @media (max-width: 1080px) {
-      .hero-top, .orbit-lab-grid, .split-2, .sky-grid, .footer-grid { grid-template-columns: 1fr; }
+      .hero-top, .orbit-lab-grid, .split-2, .sky-grid, .footer-grid { grid-template-columns: minmax(0, 1fr); }
       .proof-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
-      .masthead-inner { padding: 0.65rem 1rem; flex-wrap: wrap; }
+      .masthead-inner { padding: 0.65rem 1rem; flex-wrap: wrap; gap: 0.5rem; }
+      .brand { white-space: normal; flex-wrap: wrap; gap: 0.35rem; max-width: 100%; }
+      .brand-tag { font-size: 0.6rem; }
+      .code-box { max-width: 100%; }
+      .ledger-input { min-width: 0; width: 100%; }
+      .orbit-lab-grid { grid-template-columns: minmax(0, 1fr); }
+      .sky-grid { grid-template-columns: minmax(0, 1fr); }
       nav.nav-links { display: none; }
       .container, .footer-grid, .footer-colophon { padding-left: 1rem; padding-right: 1rem; }
       .proof-gallery { grid-template-columns: 1fr; }
@@ -995,7 +1003,7 @@
           <div class="panel-title">Benchmark Generalization (60% Opt vs. Sealed 40% Holdout)</div>
           <div class="panel-sub">Verbatim metrics from <span class="mono">data/holdout_comparison.json</span> and the 349-evaluation log</div>
 
-          <table class="bench-table">
+          <div class="table-scroll" style="margin-bottom:1.1rem;max-height:none;max-width:100%;"><table class="bench-table" style="margin-bottom:0;">
             <thead>
               <tr>
                 <th>Detector Version</th>
@@ -1008,7 +1016,7 @@
               </tr>
             </thead>
             <tbody id="benchTableBody"></tbody>
-          </table>
+          </table></div>
 
           <div id="evoPlot" style="width:100%;height:275px;"></div>
         </div>
