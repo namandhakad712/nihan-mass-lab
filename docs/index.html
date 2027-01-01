@@ -1,988 +1,930 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>nihan-mass-lab — Gaia DR4 × SPHEREx DR1 Dark Compact-Object Observatory</title>
-  <meta name="description" content="Autonomous falsification-first discovery observatory auditing 568 Gaia DR4 astrometric binaries with NASA SPHEREx DR1, GALEX AIS, SkyMapper DR4, and eROSITA eRASS1." />
+  <title>nihan-mass-lab — Gaia DR4 × SPHEREx DR1 Dormant Compact-Object Observatory</title>
+  <meta name="description" content="Complete-sky Gaia DR4 + SPHEREx DR1 falsification audit of 487 dormant compact-object binaries, 7-gate epoch MCMC validation, and 2027 radial-velocity ephemerides." />
+
+  <!-- Editorial Monograph Typography: Cormorant Garamond + IBM Plex Sans + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Visualization Stack -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+
   <style>
     :root {
-      --bg: #05070B;
-      --surface: #0D1117;
-      --surface-elev: #111620;
-      --border: #1E2633;
-      --border-hi: #2D384B;
-      --text: #E6EDF3;
-      --muted: #8B949E;
-      --cyan: #38BDF8;
-      --amber: #F59E0B;
-      --emerald: #10B981;
-      --crimson: #F43F5E;
-      --slate: #64748B;
-      --font-head: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --bg: #08080a;
+      --bg-elev: #101115;
+      --bg-panel: #14151a;
+      --bg-subtle: rgba(235, 228, 214, 0.035);
+      --border: rgba(235, 228, 214, 0.12);
+      --border-strong: rgba(235, 228, 214, 0.24);
+      --ink: #efece6;
+      --ink-muted: #a29c91;
+      --ink-faint: #6f6a61;
+      --gold: #d4a359;
+      --gold-soft: rgba(212, 163, 89, 0.14);
+      --blue: #6fa8d6;
+      --blue-soft: rgba(111, 168, 214, 0.14);
+      --green: #5fa683;
+      --green-soft: rgba(95, 166, 131, 0.14);
+      --amber: #d9823b;
+      --amber-soft: rgba(217, 130, 59, 0.15);
+      --red: #c85a4b;
+      --red-soft: rgba(200, 90, 75, 0.15);
+      --violet: #9a86c8;
+      --text: var(--ink);
+      --muted: var(--ink-muted);
+      --cyan: var(--blue);
+      --emerald: var(--green);
+      --crimson: var(--red);
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius: 2px;
+      --max-w: 1380px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f3ec;
+      --bg-elev: #fdfbf7;
+      --bg-panel: #ffffff;
+      --bg-subtle: rgba(24, 22, 18, 0.035);
+      --border: rgba(24, 22, 18, 0.13);
+      --border-strong: rgba(24, 22, 18, 0.28);
+      --ink: #161513;
+      --ink-muted: #555048;
+      --ink-faint: #847e73;
+      --gold: #9a6922;
+      --gold-soft: rgba(154, 105, 34, 0.11);
+      --blue: #235d8a;
+      --blue-soft: rgba(35, 93, 138, 0.11);
+      --green: #226b4a;
+      --green-soft: rgba(34, 107, 74, 0.11);
+      --amber: #b35916;
+      --amber-soft: rgba(179, 89, 22, 0.11);
+      --red: #a33326;
+      --red-soft: rgba(163, 51, 38, 0.11);
+      --violet: #5e4894;
+      --text: var(--ink);
+      --muted: var(--ink-muted);
+      --cyan: var(--blue);
+      --emerald: var(--green);
+      --crimson: var(--red);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      -webkit-font-smoothing: antialiased;
-    }
-
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
     body {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.62;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    a { color: var(--gold); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s ease, color 0.2s ease; }
+    a:hover { border-bottom-color: var(--gold); }
 
-    a { color: var(--cyan); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* Top Observatory Nav */
-    header.topbar {
+    /* Top Architectural Masthead */
+    header.masthead {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(5, 7, 11, 0.92);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-
-    .topbar-inner {
-      max-width: 1420px;
+    .masthead-inner {
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0.72rem 1.25rem;
+      padding: 0.72rem 1.75rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
+      gap: 1.25rem;
     }
-
     .brand {
       display: flex;
-      align-items: center;
-      gap: 0.7rem;
+      align-items: baseline;
+      gap: 0.75rem;
+      white-space: nowrap;
     }
-
-    .brand-mark {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--emerald);
-      border: 2px solid var(--cyan);
-      flex-shrink: 0;
-    }
-
     .brand-title {
-      font-family: var(--font-head);
-      font-size: 1.02rem;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text);
+      letter-spacing: 0.03em;
+      color: var(--ink);
     }
-
-    .brand-sub {
+    .brand-tag {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      border-left: 1px solid var(--border);
-      padding-left: 0.7rem;
+      font-size: 0.67rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border-strong);
+      padding: 0.12rem 0.48rem;
+      border-radius: var(--radius);
     }
-
-    nav.navlinks {
+    nav.nav-links {
       display: flex;
       align-items: center;
-      gap: 1.15rem;
+      gap: 1.2rem;
       flex-wrap: wrap;
-      font-size: 0.82rem;
+    }
+    nav.nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: none;
+    }
+    nav.nav-links a:hover { color: var(--ink); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .btn-ghost, .ctrl-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      padding: 0.34rem 0.68rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .btn-ghost:hover, .ctrl-btn:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+    .ctrl-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
       font-weight: 500;
     }
 
-    nav.navlinks a {
-      color: var(--muted);
-      transition: color 0.15s ease;
-    }
-
-    nav.navlinks a:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .btn-repo {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text);
-      border: 1px solid var(--border-hi);
-      background: var(--surface);
-      padding: 0.34rem 0.7rem;
-      border-radius: 4px;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .btn-repo:hover {
-      border-color: var(--cyan);
-      background: var(--surface-elev);
-      text-decoration: none;
-    }
-
-    /* Section Containers */
-    section.band {
-      border-bottom: 1px solid var(--border);
-      padding: 3.4rem 1.25rem;
-    }
-
+    /* Container & Editorial Rhythm */
     .container {
-      max-width: 1420px;
+      max-width: var(--max-w);
       margin: 0 auto;
+      padding: 0 1.75rem;
     }
-
-    .sec-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--cyan);
-      margin-bottom: 0.45rem;
-    }
-
-    .sec-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-      line-height: 1.2;
-    }
-
-    .sec-lead {
-      color: var(--muted);
-      max-width: 78ch;
-      font-size: 0.94rem;
-      margin-bottom: 1.6rem;
-    }
-
-    /* Section 1: Hero 3D Binary Orbit Lab */
     section.hero {
-      padding: 1.6rem 1.25rem 2.8rem;
+      padding: 2.35rem 0 3.6rem;
       border-bottom: 1px solid var(--border);
-      background: radial-gradient(ellipse at 70% 10%, rgba(56, 189, 248, 0.05), transparent 55%), var(--bg);
     }
-
-    .hero-header {
+    section.band {
+      padding: 4.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-meta-row {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.2rem;
-    }
-
-    .hero-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.12;
-      max-width: 24ch;
-    }
-
-    .hero-meta-strip {
-      display: flex;
+      align-items: center;
       gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .kpi-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.48rem 0.78rem;
-      min-width: 138px;
-    }
-
-    .kpi-pill .k {
-      display: block;
+      padding-bottom: 1.05rem;
+      margin-bottom: 1.65rem;
+      border-bottom: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.67rem;
+      font-size: 0.71rem;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+      color: var(--ink-muted);
     }
+    .hero-meta-row .accent { color: var(--gold); }
 
-    .kpi-pill .v {
-      font-family: var(--font-mono);
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .kpi-pill .v.emerald { color: var(--emerald); }
-    .kpi-pill .v.cyan { color: var(--cyan); }
-    .kpi-pill .v.amber { color: var(--amber); }
-    .kpi-pill .v.crimson { color: var(--crimson); }
-
-    /* Orbit Target Selector Tabs */
-    .orbit-tabs {
+    .hero-top {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.6rem;
-      margin-bottom: 0.9rem;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: end;
+      margin-bottom: 1.75rem;
     }
-
-    @media (max-width: 980px) {
-      .orbit-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 3.8vw, 3.45rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--ink);
     }
-    @media (max-width: 560px) {
-      .orbit-tabs { grid-template-columns: 1fr; }
+    .hero-h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold);
     }
-
-    .orbit-tab {
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 0.65rem 0.8rem;
-      cursor: pointer;
-      color: var(--text);
-      transition: border-color 0.15s ease, background 0.15s ease;
+    .hero-lead {
+      margin-top: 0.85rem;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      max-width: 68ch;
+      line-height: 1.65;
     }
-
-    .orbit-tab:hover {
-      border-color: var(--border-hi);
-      background: var(--surface-elev);
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
     }
-
-    .orbit-tab.active {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.07);
+    .kpi-cell {
+      padding: 0.85rem 0.95rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
     }
-
-    .orbit-tab .t-badge {
-      display: inline-block;
+    .kpi-val {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-val.gold { color: var(--gold); }
+    .kpi-val.green { color: var(--green); }
+    .kpi-val.blue { color: var(--blue); }
+    .kpi-val.red { color: var(--red); }
+    .kpi-lbl {
       font-family: var(--font-mono);
       font-size: 0.65rem;
-      font-weight: 600;
-      padding: 0.12rem 0.4rem;
-      border-radius: 3px;
-      margin-bottom: 0.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-top: 0.3rem;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.45rem 1.4rem;
+      align-items: baseline;
+      margin-bottom: 2.1rem;
+    }
+    .section-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--gold);
       letter-spacing: 0.04em;
     }
-
-    .badge-new { background: rgba(16, 185, 129, 0.16); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.4); }
-    .badge-rec { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.4); }
-    .badge-cav { background: rgba(245, 158, 11, 0.15); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.4); }
-    .badge-ref { background: rgba(244, 63, 94, 0.15); color: var(--crimson); border: 1px solid rgba(244, 63, 94, 0.4); }
-    .badge-unc { background: rgba(100, 116, 139, 0.18); color: #CBD5E1; border: 1px solid rgba(100, 116, 139, 0.4); }
-
-    .orbit-tab .t-id {
-      display: block;
+    .sec-kicker {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 0.25rem;
+    }
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
       font-weight: 600;
-      color: var(--text);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .sec-lead {
+      grid-column: 2;
+      max-width: 82ch;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      margin-top: 0.45rem;
     }
 
-    .orbit-tab .t-meta {
-      display: block;
+    /* Orbit Tabs */
+    .orbit-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
+    }
+    .orbit-tab {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 0.12rem;
+      letter-spacing: 0.03em;
+      padding: 0.48rem 0.78rem;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.16s ease;
     }
+    .orbit-tab:hover { border-color: var(--border-strong); color: var(--ink); }
+    .orbit-tab.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .tab-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 
-    /* Hero 3D Viewport + Telemetry Grid */
+    /* 3D Optical Stage & Telemetry Grid */
     .orbit-lab-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
-      gap: 1rem;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
+      gap: 1.35rem;
       align-items: stretch;
     }
-
-    @media (max-width: 1080px) {
-      .orbit-lab-grid { grid-template-columns: 1fr; }
-    }
-
     .viewport-card {
-      position: relative;
-      background: #06090F;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      min-height: 520px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
       display: flex;
       flex-direction: column;
+      border-radius: var(--radius);
+      overflow: hidden;
     }
-
-    .canvas-wrap {
+    .canvas-wrap, .sky-canvas-box {
       position: relative;
+      background: #08080a;
+      color: #efece6;
+      min-height: 455px;
       flex: 1;
-      min-height: 445px;
-      width: 100%;
       cursor: grab;
+      overflow: hidden;
     }
-
-    .canvas-wrap:active { cursor: grabbing; }
+    .sky-canvas-box {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      min-height: 500px;
+    }
+    .canvas-wrap:active, .sky-canvas-box:active { cursor: grabbing; }
+    .canvas-wrap canvas, .sky-canvas-box canvas { display: block; width: 100%; height: 100%; }
 
     .canvas-overlay-top {
       position: absolute;
-      top: 0.75rem;
+      top: 0.85rem;
       left: 0.85rem;
       right: 0.85rem;
+      z-index: 5;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      gap: 0.6rem;
       pointer-events: none;
-      gap: 0.75rem;
-      z-index: 4;
+      flex-wrap: wrap;
     }
-
     .hud-chip {
-      background: rgba(5, 7, 11, 0.84);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.42rem 0.65rem;
+      background: rgba(8, 8, 10, 0.82);
+      border: 1px solid rgba(235, 228, 214, 0.18);
+      padding: 0.48rem 0.72rem;
+      border-radius: var(--radius);
+      backdrop-filter: blur(6px);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text);
-      line-height: 1.45;
-      pointer-events: auto;
+      font-size: 0.7rem;
+      color: #efece6;
     }
-
     .legend-inline {
       display: flex;
-      gap: 0.8rem;
       flex-wrap: wrap;
-      align-items: center;
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-right: 0.3rem;
-      vertical-align: middle;
-    }
-
-    .scrubber-bar {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 0.72rem 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-    }
-
-    .ctrl-btn {
-      background: var(--surface-elev);
-      border: 1px solid var(--border-hi);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      padding: 0.36rem 0.7rem;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    .ctrl-btn:hover { border-color: var(--cyan); }
-    .ctrl-btn.active { border-color: var(--emerald); color: var(--emerald); }
-
-    input[type="range"].phase-slider {
-      flex: 1;
-      min-width: 140px;
-      accent-color: var(--cyan);
-      cursor: pointer;
-    }
-
-    .live-phase-readout {
-      display: flex;
-      gap: 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text);
-      flex-wrap: wrap;
-    }
-
-    /* Telemetry HUD Panel */
-    .telemetry-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1rem 1.05rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-    }
-
-    .tel-header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.7rem;
-    }
-
-    .tel-title {
-      font-family: var(--font-head);
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 0.2rem;
-    }
-
-    .tel-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
-    }
-
-    .tel-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.55rem;
-    }
-
-    .tel-cell {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.5rem 0.62rem;
-    }
-
-    .tel-cell.wide { grid-column: 1 / -1; }
-
-    .tel-cell .lbl {
-      display: block;
-      font-family: var(--font-mono);
+      gap: 0.65rem;
       font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
+      color: #b7b1a6;
     }
-
-    .tel-cell .val {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-top: 0.12rem;
-    }
-
-    .tel-cell .sub {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-top: 0.08rem;
-    }
-
-    .tel-note {
-      background: rgba(245, 158, 11, 0.07);
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      border-radius: 4px;
-      padding: 0.6rem 0.72rem;
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      color: #FCD34D;
-      line-height: 1.45;
-    }
-
-    /* Section 2: Benchmark + 7-Gate Funnel */
-    .split-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.2rem;
-    }
-
-    @media (max-width: 980px) {
-      .split-2 { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.15rem 1.2rem;
-    }
-
-    .panel-title {
-      font-family: var(--font-head);
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .panel-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-
-    .bench-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .bench-table th, .bench-table td {
-      padding: 0.5rem 0.55rem;
-      border-bottom: 1px solid var(--border);
-      text-align: right;
-    }
-
-    .bench-table th:first-child, .bench-table td:first-child { text-align: left; }
-    .bench-table th { color: var(--muted); font-weight: 500; font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .bench-table tr.hi td { background: rgba(16, 185, 129, 0.07); color: var(--text); font-weight: 600; }
-
-    .funnel-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
-    .funnel-step {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 0.72rem 0.85rem;
-    }
-
-    .funnel-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.8rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .funnel-name {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .funnel-count {
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .funnel-bar-bg {
-      height: 7px;
-      background: #141A24;
-      border-radius: 3px;
-      overflow: hidden;
-      margin-bottom: 0.32rem;
-    }
-
-    .funnel-bar-fill {
-      height: 100%;
-      border-radius: 3px;
-      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .funnel-desc {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    /* Section 3: 3D All-Sky Celestial Sphere */
-    .sky-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr);
-      gap: 1rem;
-    }
-
-    @media (max-width: 1024px) {
-      .sky-grid { grid-template-columns: 1fr; }
-    }
-
-    .sky-canvas-box {
-      position: relative;
-      background: #06090F;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      min-height: 500px;
-    }
-
-    .focus-btns {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.45rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .focus-btn {
-      text-align: left;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.48rem 0.6rem;
-      cursor: pointer;
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      transition: border-color 0.15s ease;
-    }
-
-    .focus-btn:hover, .focus-btn.active {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.08);
-    }
-
-    .focus-btn .f-sub {
-      display: block;
-      color: var(--muted);
-      font-size: 0.65rem;
-      margin-top: 0.1rem;
-    }
-
-    /* Section 4: Interactive SED + Proof Gallery */
-    .sed-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem 1.15rem;
-      align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 0.65rem 0.85rem;
-      margin-bottom: 0.85rem;
-      font-size: 0.78rem;
-    }
-
-    .sed-controls label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .sed-controls input[type="checkbox"] {
-      accent-color: var(--amber);
-      cursor: pointer;
-    }
-
-    .stress-banner {
-      display: none;
-      margin-bottom: 0.75rem;
-      padding: 0.55rem 0.8rem;
-      background: rgba(16, 185, 129, 0.09);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--emerald);
-    }
-
-    .stress-banner.show { display: block; }
-
-    .proof-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .proof-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.15s ease;
-    }
-
-    .proof-card:hover { border-color: var(--border-hi); }
-
-    .proof-thumb-btn {
-      border: 0;
-      padding: 0;
-      background: #05070B;
-      cursor: zoom-in;
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-    }
-
-    .proof-thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-
-    .proof-card:hover .proof-thumb-btn img { transform: scale(1.015); }
-
-    .proof-body {
-      padding: 0.85rem 0.95rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.65rem;
-    }
-
-    .proof-body h3 {
-      font-family: var(--font-head);
-      font-size: 0.94rem;
-      font-weight: 700;
-      margin-bottom: 0.22rem;
-    }
-
-    .proof-body p {
-      font-size: 0.79rem;
-      color: var(--muted);
-    }
-
-    .proof-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      padding-top: 0.45rem;
-      border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-    }
-
-    /* Section 5: 262-Target Filterable Audit Ledger */
-    .ledger-toolbar {
-      display: flex;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 0.85rem;
-    }
-
-    .ledger-input, .ledger-select {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      padding: 0.46rem 0.7rem;
-      border-radius: 4px;
-    }
-
-    .ledger-input { flex: 1; min-width: 220px; }
-    .ledger-input:focus, .ledger-select:focus { outline: none; border-color: var(--cyan); }
-
-    .table-scroll {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow-x: auto;
-      max-height: 540px;
-      overflow-y: auto;
-    }
-
-    table.ledger-tbl {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      white-space: nowrap;
-    }
-
-    table.ledger-tbl thead th {
-      position: sticky;
-      top: 0;
-      background: #0A0E14;
-      color: var(--muted);
-      font-weight: 600;
-      text-align: left;
-      padding: 0.58rem 0.65rem;
-      border-bottom: 1px solid var(--border-hi);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    table.ledger-tbl thead th:hover { color: var(--text); }
-
-    table.ledger-tbl tbody td {
-      padding: 0.48rem 0.65rem;
-      border-bottom: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    table.ledger-tbl tbody tr:hover td { background: rgba(56, 189, 248, 0.05); }
-
-    .kill-cell {
-      max-width: 280px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: var(--muted);
-    }
-
-    /* Footer */
-    footer.obs-footer {
-      padding: 2.5rem 1.25rem 3.2rem;
-      background: #04060A;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .footer-grid {
-      max-width: 1420px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .footer-box h4 {
-      font-family: var(--font-head);
-      color: var(--text);
-      font-size: 0.92rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .code-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.65rem 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--text);
-      overflow-x: auto;
-      white-space: pre;
-      line-height: 1.5;
-    }
-
-    .footer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-    }
-
-    /* Lightbox Modal */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(3, 5, 8, 0.94);
-      display: none;
-      flex-direction: column;
-      padding: 1rem;
-    }
-
-    .lightbox.open { display: flex; }
-
-    .lb-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding-bottom: 0.7rem;
-      border-bottom: 1px solid var(--border);
-      max-width: 1520px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .lb-body {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: auto;
-      padding: 0.9rem 0;
-    }
-
-    .lb-body img {
-      max-width: 96vw;
-      max-height: 82vh;
-      object-fit: contain;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-    }
+    .legend-inline span { display: inline-flex; align-items: center; gap: 0.32rem; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 
     .webgl-fallback {
       position: absolute;
       inset: 0;
       display: none;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
-      gap: 0.6rem;
-      padding: 1.5rem;
       text-align: center;
-      background: #06090F;
-      color: var(--muted);
+      padding: 2rem;
+      gap: 0.45rem;
+      background: #08080a;
+      color: #a29c91;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+    }
+
+    .scrubber-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.7rem 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+    .phase-slider {
+      flex: 1;
+      min-width: 120px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .live-phase-readout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Telemetry & Monograph Panels */
+    .telemetry-panel, .panel {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .telemetry-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+    .tel-header {
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tel-title {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 0.4rem;
+      line-height: 1.15;
+    }
+    .tel-sub {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+    .tel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .tel-cell {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 0.55rem 0.68rem;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 0.14rem;
+    }
+    .tel-cell.wide { grid-column: 1 / -1; }
+    .tel-cell .lbl {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .tel-cell .val {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .tel-cell .sub {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+    }
+    .tel-note {
+      border-left: 2px solid var(--gold);
+      background: var(--bg-subtle);
+      padding: 0.68rem 0.85rem;
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+    .panel-sub {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Badges */
+    .t-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.48rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .badge-new { color: var(--green); border-color: var(--green); background: var(--green-soft); }
+    .badge-rec { color: var(--blue); border-color: var(--blue); background: var(--blue-soft); }
+    .badge-cav { color: var(--amber); border-color: var(--amber); background: var(--amber-soft); }
+    .badge-ref { color: var(--red); border-color: var(--red); background: var(--red-soft); }
+    .badge-unc { color: var(--ink-muted); border-color: var(--border-strong); background: var(--bg-subtle); }
+
+    /* Split Grids */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+      align-items: start;
+    }
+    .sky-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.9fr);
+      gap: 1.35rem;
+      align-items: stretch;
+    }
+
+    /* Benchmark Table & Funnel */
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .bench-table th, .bench-table td {
+      padding: 0.5rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .bench-table th {
+      font-size: 0.64rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      background: var(--bg-elev);
+    }
+    .bench-table tr.hi { background: var(--gold-soft); font-weight: 600; }
+
+    .funnel-list { display: flex; flex-direction: column; gap: 0.85rem; }
+    .funnel-step { padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+    .funnel-step:last-child { border-bottom: none; padding-bottom: 0; }
+    .funnel-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.32rem; }
+    .funnel-name { font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+    .funnel-count { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .funnel-bar-bg { height: 5px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 0.35rem; }
+    .funnel-bar-fill { height: 100%; }
+    .funnel-desc { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.5; }
+
+    /* Focus Buttons */
+    .focus-btns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+    .focus-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.46rem 0.68rem;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .focus-btn:hover { border-color: var(--border-strong); }
+    .focus-btn.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+    .focus-btn .f-sub { color: var(--ink-muted); font-size: 0.65rem; }
+
+    /* SED Controls */
+    .sed-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.15rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .sed-controls label { display: inline-flex; align-items: center; gap: 0.38rem; cursor: pointer; }
+    .sed-controls input { accent-color: var(--gold); cursor: pointer; }
+    .stress-banner {
+      display: none;
+      margin-bottom: 0.9rem;
+      padding: 0.65rem 0.9rem;
+      border-left: 2px solid var(--amber);
+      background: var(--amber-soft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink);
+    }
+    .stress-banner.show { display: block; }
+
+    /* Proof Gallery */
+    .proof-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-top: 0.9rem;
+    }
+    .proof-card {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .proof-thumb-btn {
+      border: none;
+      background: #08080a;
+      padding: 0;
+      cursor: zoom-in;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .proof-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .proof-thumb-btn:hover img { transform: scale(1.02); }
+    .proof-body {
+      padding: 0.95rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .proof-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+    .proof-body p { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.5; }
+    .proof-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    /* Audit Ledger & Ephemeris Tables */
+    .ledger-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .ledger-input, .ledger-select {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.46rem 0.72rem;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel);
+      color: var(--ink);
+      border-radius: var(--radius);
+    }
+    .ledger-input { flex: 1; min-width: 240px; }
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      border-radius: var(--radius);
+      max-height: 540px;
+    }
+    .ledger-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .ledger-tbl th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--bg-elev);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      padding: 0.62rem 0.65rem;
+      border-bottom: 1px solid var(--border-strong);
+      text-align: left;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .ledger-tbl td {
+      padding: 0.56rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      vertical-align: top;
+    }
+    .ledger-tbl tbody tr:hover { background: var(--bg-subtle); }
+    .kill-cell { max-width: 260px; font-family: var(--font-mono); font-size: 0.69rem; color: var(--ink-muted); }
+
+    /* Footer */
+    footer.obs-footer {
+      padding: 3.5rem 0 2.75rem;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+    }
+    .footer-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .footer-box h4 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.65rem;
+    }
+    .footer-box p { font-size: 0.83rem; color: var(--ink-muted); line-height: 1.58; }
+    .code-box {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.55;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius);
+      color: var(--ink-muted);
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+    }
+    .footer-colophon {
+      max-width: var(--max-w);
+      margin: 2.25rem auto 0;
+      padding: 1.25rem 1.75rem 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(8, 8, 10, 0.94);
+      display: none;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lb-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.35rem;
+      border-bottom: 1px solid rgba(235, 228, 214, 0.16);
+      color: #efece6;
+    }
+    .lb-top .ctrl-btn { color: #efece6; border-color: rgba(235, 228, 214, 0.28); }
+    .lb-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow: auto;
+    }
+    .lb-body img { max-width: 96vw; max-height: 84vh; object-fit: contain; border: 1px solid rgba(235, 228, 214, 0.16); }
+
+    @media (max-width: 1080px) {
+      .hero-top, .orbit-lab-grid, .split-2, .sky-grid, .footer-grid { grid-template-columns: 1fr; }
+      .proof-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .masthead-inner { padding: 0.65rem 1rem; flex-wrap: wrap; }
+      nav.nav-links { display: none; }
+      .container, .footer-grid, .footer-colophon { padding-left: 1rem; padding-right: 1rem; }
+      .proof-gallery { grid-template-columns: 1fr; }
+      .section-head { grid-template-columns: 1fr; }
+      .sec-lead { grid-column: 1; }
+      .canvas-wrap, .sky-canvas-box { min-height: 350px; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
+  <header class="masthead">
+    <div class="masthead-inner">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-title">nihan-mass-lab</span>
-        <span class="brand-sub">GAIA DR4 × SPHEREx DR1 OBSERVATORY</span>
+        <span class="brand-tag">GAIA DR4 × SPHEREx DR1 · v3.1</span>
       </div>
-      <nav class="navlinks" aria-label="Primary sections">
-        <a href="#orbit-lab">3D Orbit Lab</a>
-        <a href="#breakthrough">Holdout &amp; Funnel</a>
-        <a href="#celestial-sphere">570-Star 3D Sky</a>
-        <a href="#proof-explorer">SED &amp; Proof Atlas</a>
-        <a href="#audit-ledger">264-Target Ledger</a>
-        <a class="btn-repo" href="https://github.com/namandhakad712/nihan-mass-lab" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#orbit-lab">Orbit Lab</a>
+        <a href="#benchmark-funnel">Benchmark &amp; Funnel</a>
+        <a href="#celestial-sphere">3D Sky</a>
+        <a href="#proof-explorer">SED &amp; Plates</a>
+        <a href="#audit-ledger">Audit Ledger</a>
+        <a href="#wave3-ephemeris">2027 Ephemeris</a>
       </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-ghost" type="button" aria-label="Toggle dark and light archival theme">Light Mode</button>
+        <a class="btn-ghost" href="https://github.com/namandhakad712/nihan-mass-lab" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
     </div>
   </header>
 
-  <!-- SECTION 1: HERO 3D BINARY ORBIT LAB -->
+  <!-- SECTION I: HERO & 3D CAMPBELL ORBIT LAB -->
   <section id="orbit-lab" class="hero">
     <div class="container">
-      <div class="hero-header">
+      <div class="hero-meta-row">
+        <span>Naman Dhakad · Independent Researcher, India · ORCID <span class="accent">0009-0006-8490-6169</span></span>
+        <span>Zenodo <a href="https://doi.org/10.5281/zenodo.25803370" target="_blank" rel="noopener">10.5281/zenodo.25803370</a> · Harness Lock <span class="accent">5/5 SHA-256</span></span>
+      </div>
+
+      <div class="hero-top">
         <div>
-          <div class="sec-kicker">Section 01 · Real-Time Campbell MCMC 3D Astrometric Orbit Lab</div>
-          <h1 class="hero-title">Dormant Compact-Object Discovery &amp; Multi-Wavelength Falsification</h1>
+          <h1 class="hero-h1">Complete-Sky <em>Gaia DR4</em> &amp; <em>SPHEREx DR1</em> Compact-Object Audit</h1>
+          <p class="hero-lead">
+            A falsification-first astrometric, photometric, and spectrophotometric audit of all 487 clean Gaia DR4 main-sequence dark-companion binaries, combining live DataLink epoch astrometry, 15 matched single-star controls, and 19-band GALEX–AllWISE–SPHEREx SEDs with 2027 radial-velocity quadrature ephemerides.
+          </p>
         </div>
-        <div class="hero-meta-strip">
-          <div class="kpi-pill"><span class="k">Sealed 40% Holdout S</span><span class="v emerald">0.9851</span></div>
-          <div class="kpi-pill"><span class="k">Holdout Impostor FPR</span><span class="v emerald">0 / 37 (0.0%)</span></div>
-          <div class="kpi-pill"><span class="k">7-Gate Dark Survivors</span><span class="v cyan">7 (4 New · 2 &gt;1.4 M☉)</span></div>
-          <div class="kpi-pill"><span class="k">CL2 BH Refuted</span><span class="v crimson">26 / 29 (89.7%)</span></div>
+        <div class="kpi-grid">
+          <div class="kpi-cell">
+            <div class="kpi-val green">0.9851</div>
+            <div class="kpi-lbl">Sealed 40% Holdout S</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-val green">0 / 37</div>
+            <div class="kpi-lbl">Holdout Impostor FPR (0.0%)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-val gold">487 / 487</div>
+            <div class="kpi-lbl">Clean MS Sky Audited (4 GOLD)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-val red">26 / 29</div>
+            <div class="kpi-lbl">CL2 BH Candidates Refuted</div>
+          </div>
         </div>
       </div>
 
@@ -993,30 +935,30 @@
           <div id="orbitCanvasWrap" class="canvas-wrap">
             <div class="canvas-overlay-top">
               <div class="hud-chip">
-                <div style="color:var(--cyan);font-weight:600;" id="hudOrbitName">Loading Campbell MCMC orbit...</div>
+                <div style="color:#d4a359;font-weight:600;" id="hudOrbitName">Loading Campbell MCMC orbit...</div>
                 <div class="legend-inline" style="margin-top:0.25rem;">
                   <span><i class="dot" style="background:#FDE68A;"></i>Luminous Primary (M1)</span>
-                  <span><i class="dot" style="background:#10B981;border:1px solid #38BDF8;"></i>Dark Companion (M2)</span>
-                  <span><i class="dot" style="background:#38BDF8;"></i>Gaia Sky-Plane Wobble</span>
+                  <span><i class="dot" style="background:#5fa683;border:1px solid #6fa8d6;"></i>Dark Companion (M2)</span>
+                  <span><i class="dot" style="background:#6fa8d6;"></i>Gaia Sky-Plane Wobble</span>
                 </div>
               </div>
-              <div class="hud-chip" style="color:var(--muted);">Drag to orbit · Scroll to zoom</div>
+              <div class="hud-chip" style="color:#a29c91;">Drag to orbit · Scroll to zoom</div>
             </div>
             <div id="orbitFallback" class="webgl-fallback">
               <div>WebGL context unavailable on this device.</div>
-              <div>All Campbell MCMC orbital parameters remain live in the telemetry HUD and Proof Atlas below.</div>
+              <div>All Campbell MCMC orbital parameters remain live in the telemetry panel and Proof Atlas below.</div>
             </div>
           </div>
 
           <div class="scrubber-bar">
             <button id="btnPlayPause" class="ctrl-btn active" type="button">Pause</button>
             <button id="btnResetCam" class="ctrl-btn" type="button">Reset View</button>
-            <label for="phaseSlider" class="mono" style="font-size:0.73rem;color:var(--muted);">Phase φ</label>
+            <label for="phaseSlider" class="mono" style="font-size:0.72rem;color:var(--ink-muted);">Phase φ</label>
             <input id="phaseSlider" class="phase-slider" type="range" min="0" max="1" step="0.001" value="0.0" />
             <div class="live-phase-readout">
-              <span>φ = <strong id="valPhase" style="color:var(--text);">0.000</strong></span>
-              <span>Δv_r(t) = <strong id="valVr" style="color:var(--emerald);">+0.00 km/s</strong></span>
-              <span>Sky Offset ρ = <strong id="valRho" style="color:var(--cyan);">0.00 mas</strong></span>
+              <span>φ = <strong id="valPhase" style="color:var(--ink);">0.000</strong></span>
+              <span>Δv_r(t) = <strong id="valVr" style="color:var(--green);">+0.00 km/s</strong></span>
+              <span>Sky Offset ρ = <strong id="valRho" style="color:var(--blue);">0.00 mas</strong></span>
             </div>
           </div>
         </div>
@@ -1027,28 +969,31 @@
             <div id="telTitle" class="tel-title">—</div>
             <div id="telDesc" class="tel-sub">—</div>
           </div>
-
           <div id="telGrid" class="tel-grid"></div>
-
           <div id="telNote" class="tel-note">Loading multi-wavelength constraints...</div>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 2: GSAP SCROLLTRIGGER SCIENTIFIC NARRATIVE -->
-  <section id="breakthrough" class="band">
+  <!-- SECTION II: BENCHMARK GENERALIZATION & 7-GATE FUNNEL -->
+  <section id="benchmark-funnel" class="band">
     <div class="container">
-      <div class="sec-kicker">Section 02 · Zero-Leakage Generalization &amp; 7-Gate Falsification Architecture</div>
-      <h2 class="sec-title">Physics-First Evolution Outperforms on Sealed Holdout, Then Cuts 568 Targets Down to 5</h2>
-      <p class="sec-lead">
-        All scoring scripts and ground-truth labels remained frozen under SHA-256 lock (<span class="mono">314ea512...1919</span>). After 349 evolutionary evaluations on the 60% optimization split (<span class="mono">N = 97</span>) and deterministic physics repair of the scan-angle prior, <span class="mono">v2_physics_clean</span> achieved <span class="mono">S = 0.9851</span> with <span class="mono">0 / 37</span> impostor false positives on the sealed 40% holdout (<span class="mono">N = 65</span>) at <span class="mono">8.0×</span> lower runtime.
-      </p>
+      <div class="section-head">
+        <span class="section-num">II.</span>
+        <div>
+          <div class="sec-kicker">Zero-Leakage Generalization &amp; Seven-Gate Falsification Architecture</div>
+          <h2 class="sec-title">Sealed Holdout Validation and Multi-Wavelength Attrition</h2>
+        </div>
+        <p class="sec-lead">
+          All scoring scripts and ground-truth labels remained frozen under SHA-256 lock (<span class="mono">314ea512...1919</span>). After 349 evaluations on the 60% optimization split (<span class="mono">N = 97</span>) and deterministic physics repair of the scan-angle prior, <span class="mono">v2_physics_clean</span> achieved <span class="mono">S = 0.9851</span> with <span class="mono">0 / 37</span> impostor false positives on the sealed 40% holdout (<span class="mono">N = 65</span>) at <span class="mono">8.0×</span> lower runtime.
+        </p>
+      </div>
 
       <div class="split-2">
         <div class="panel gsap-reveal">
           <div class="panel-title">Benchmark Generalization (60% Opt vs. Sealed 40% Holdout)</div>
-          <div class="panel-sub">Exact side-by-side metrics from <span class="mono">data/holdout_comparison.json</span> and 349-evaluation search log</div>
+          <div class="panel-sub">Verbatim metrics from <span class="mono">data/holdout_comparison.json</span> and the 349-evaluation log</div>
 
           <table class="bench-table">
             <thead>
@@ -1065,57 +1010,61 @@
             <tbody id="benchTableBody"></tbody>
           </table>
 
-          <div id="evoPlot" style="width:100%;height:265px;"></div>
+          <div id="evoPlot" style="width:100%;height:275px;"></div>
         </div>
 
         <div class="panel gsap-reveal">
           <div class="panel-title">All-Sky 7-Gate Falsification Funnel</div>
-          <div class="panel-sub">Every surviving target must clear Campbell MCMC, live Gaia RVS, epoch photometry, 20-fold LOTO + 200-bootstrap, SPHEREx DR1 + 2MASS + AllWISE SED, 15&quot; blend cone, and 15 matched field-star controls.</div>
-
+          <div class="panel-sub">Every promoted target clears Campbell MCMC, live Gaia RVS, epoch photometry, 20-fold LOTO + 200-draw bootstrap, SPHEREx DR1 + 2MASS + AllWISE SED, 15&quot; neighbor cones, and 15 matched field-star controls.</div>
           <div id="funnelList" class="funnel-list"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 3: INTERACTIVE 3D ALL-SKY CELESTIAL SPHERE -->
+  <!-- SECTION III: INTERACTIVE 3D ALL-SKY CELESTIAL SPHERE -->
   <section id="celestial-sphere" class="band">
     <div class="container">
-      <div class="sec-kicker">Section 03 · Real 3D ICRS Celestial Sphere (N = 570 Wave 1 + Wave 2C Gaia DR4 Targets)</div>
-      <h2 class="sec-title">All-Sky Distribution of Screened, Refuted &amp; Undefeated Dark Systems</h2>
-      <p class="sec-lead">
-        All 568 scanned Gaia DR4 binaries plotted at their exact J2000 <span class="mono">(RA, Dec)</span> coordinates with the Galactic plane (<span class="mono">b = 0°</span>) overlaid. Click or hover any star to inspect its audit record, or use the quick-focus buttons to slew directly to the Top 6 Finalists.
-      </p>
+      <div class="section-head">
+        <span class="section-num">III.</span>
+        <div>
+          <div class="sec-kicker">ICRS Celestial Sphere (N = 570 Gaia DR4 Screened &amp; Audited Targets)</div>
+          <h2 class="sec-title">All-Sky Distribution of Screened, Refuted, and Surviving Systems</h2>
+        </div>
+        <p class="sec-lead">
+          All scanned Gaia DR4 binaries plotted at their exact J2000 <span class="mono">(RA, Dec)</span> coordinates with the Galactic plane (<span class="mono">b = 0°</span>) overlaid. Click any star to inspect its audit record, or slew directly to the eight featured systems below.
+        </p>
+      </div>
 
       <div class="sky-grid">
         <div id="skyCanvasWrap" class="sky-canvas-box">
           <div class="canvas-overlay-top">
             <div class="hud-chip">
               <div class="legend-inline">
-                <span><i class="dot" style="background:#10B981;"></i>New DR4-Only (4 · incl. 2 Wave 2C &gt;1.4 M☉)</span>
-                <span><i class="dot" style="background:#38BDF8;"></i>Blind Recovery (3)</span>
-                <span><i class="dot" style="background:#F59E0B;"></i>RV-Tension Caveat (1)</span>
-                <span><i class="dot" style="background:#64748B;"></i>SED Unconstrained (169)</span>
-                <span><i class="dot" style="background:#F43F5E;"></i>Refuted (87)</span>
-                <span><i class="dot" style="background:#334155;"></i>Screened Out (306)</span>
+                <span><i class="dot" style="background:#5fa683;"></i>GOLD Dark Survivors (4)</span>
+                <span><i class="dot" style="background:#6fa8d6;"></i>Blind Recovery (3)</span>
+                <span><i class="dot" style="background:#d9823b;"></i>RV-Tension Caveat (1)</span>
+                <span><i class="dot" style="background:#7c766c;"></i>SED Unconstrained (169)</span>
+                <span><i class="dot" style="background:#c85a4b;"></i>Refuted (87)</span>
+                <span><i class="dot" style="background:#3e424d;"></i>Screened Out (306)</span>
               </div>
             </div>
-            <div class="hud-chip" style="color:var(--muted);">Galactic Plane b = 0° (amber ring)</div>
+            <div class="hud-chip" style="color:#a29c91;">Galactic Plane b = 0° (gold ring)</div>
           </div>
           <div id="skyFallback" class="webgl-fallback">
-            <div>3D Celestial Sphere requires WebGL. Use the 262-target audit ledger below to inspect all stars.</div>
+            <div>3D Celestial Sphere requires WebGL. Use the 264-target audit ledger below to inspect all stars.</div>
           </div>
         </div>
 
         <aside class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.9rem;">
           <div>
-            <div class="panel-title">Top 8 Finalists — Quick Camera Focus</div>
+            <div class="panel-title">Featured Systems — Camera Focus</div>
             <div class="panel-sub">Slew the 3D celestial camera directly to any finalist</div>
             <div id="skyFocusBtns" class="focus-btns"></div>
           </div>
 
-          <div style="border-top:1px solid var(--border);padding-top:0.8rem;">
-            <div class="sec-kicker" style="margin-bottom:0.3rem;">Selected Sky Target Telemetry</div>
+          <div style="border-top:1px solid var(--border);padding-top:0.85rem;">
+            <div class="sec-kicker" style="margin-bottom:0.35rem;">Selected Sky Target Telemetry</div>
             <div id="skyInspector" class="tel-grid"></div>
           </div>
         </aside>
@@ -1123,21 +1072,26 @@
     </div>
   </section>
 
-  <!-- SECTION 4: INTERACTIVE 19-BAND SED + GALEX UV EXPLORER & 5-PLATE PROOF GALLERY -->
+  <!-- SECTION IV: INTERACTIVE 19-BAND SED + GALEX UV EXPLORER & 13-PLATE PROOF GALLERY -->
   <section id="proof-explorer" class="band">
     <div class="container">
-      <div class="sec-kicker">Section 04 · Interactive Multi-Wavelength SED Explorer &amp; Visual Proof Atlas</div>
-      <h2 class="sec-title">Gaia DR4 6012744383779376640 — 19-Band Optical–MIR SED + GALEX AIS UV Constraint</h2>
-      <p class="sec-lead">
-        Toggle competing physical companion models and apply the <span class="mono">+12%</span> SPHEREx-to-2MASS cross-calibration stress test directly on the measured flux densities. Below the interactive plot, inspect all five high-DPI dark-observatory proof plates in full-screen lightbox resolution.
-      </p>
+      <div class="section-head">
+        <span class="section-num">IV.</span>
+        <div>
+          <div class="sec-kicker">Multi-Wavelength SED Explorer &amp; Visual Proof Atlas</div>
+          <h2 class="sec-title">Gaia DR4 6012744383779376640 — 19-Band UV–MIR SED and 13 Proof Plates</h2>
+        </div>
+        <p class="sec-lead">
+          Toggle competing companion models and apply the <span class="mono">+12%</span> SPHEREx-to-2MASS cross-calibration stress test directly on measured flux densities. Below the SED plot, inspect all 13 high-resolution proof plates in the full-screen lightbox.
+        </p>
+      </div>
 
       <div class="panel gsap-reveal">
         <div class="sed-controls">
           <label><input type="checkbox" id="chkH0" checked /> Dark Companion H0 (Single K-Dwarf)</label>
           <label><input type="checkbox" id="chkH1MS" checked /> Rejected 1.225 Msun MS (H1)</label>
           <label><input type="checkbox" id="chkH1Twin" checked /> Rejected 0.61+0.61 Twin MS</label>
-          <label><input type="checkbox" id="chkWDHot" checked /> Ruled-Out Hot ONe WD (15 kK / 18 kK)</label>
+          <label><input type="checkbox" id="chkWDHot" checked /> Ruled-Out Hot ONe WD (15 / 18 kK)</label>
           <label><input type="checkbox" id="chkWDCool" checked /> Allowed Cool WD (10 kK)</label>
           <label style="color:var(--amber);font-weight:600;"><input type="checkbox" id="chkSpx12" /> Apply +12% SPHEREx Offset Stress Test</label>
         </div>
@@ -1149,21 +1103,26 @@
         <div id="sedPlot" style="width:100%;height:420px;"></div>
       </div>
 
-      <div style="margin-top:2.2rem;">
-        <div class="sec-kicker">Publication-Grade Visual Proof Plates (100% Real Data · Click to Expand)</div>
+      <div style="margin-top:2.4rem;">
+        <div class="sec-kicker">Visual Proof Plates (Archival Data · Click Any Plate to Expand)</div>
         <div id="proofGallery" class="proof-gallery"></div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 5: FILTERABLE 262-TARGET AUDIT LEDGER -->
+  <!-- SECTION V: FILTERABLE AUDIT LEDGER -->
   <section id="audit-ledger" class="band">
     <div class="container">
-      <div class="sec-kicker">Section 05 · Complete Machine-Audited 262-Target Ledger</div>
-      <h2 class="sec-title">Searchable 7-Gate Audit Registry</h2>
-      <p class="sec-lead">
-        Filter all 262 deeply audited Gaia DR4 binaries by source ID, channel, verdict tier, or kill gate. Every numeric column is rendered verbatim from <span class="mono">data/critic_audit_summary.csv</span>.
-      </p>
+      <div class="section-head">
+        <span class="section-num">V.</span>
+        <div>
+          <div class="sec-kicker">Machine-Audited Registry</div>
+          <h2 class="sec-title">Searchable 7-Gate Audit Ledger</h2>
+        </div>
+        <p class="sec-lead">
+          Filter all deeply audited Gaia DR4 binaries by source ID, channel, verdict tier, or kill gate. Every numeric column is rendered verbatim from <span class="mono">data/critic_audit_summary.csv</span> and Wave 2C epoch verification records.
+        </p>
+      </div>
 
       <div class="ledger-toolbar">
         <input id="ledgerSearch" class="ledger-input" type="search" placeholder="Filter by Gaia source_id, tier, RV status, or kill gate..." aria-label="Search audit ledger" />
@@ -1174,15 +1133,15 @@
           <option value="channel_b_ns">Channel B (DR4 NS/WD)</option>
         </select>
         <select id="ledgerBadge" class="ledger-select" aria-label="Filter by verdict">
-          <option value="ALL">All Verdicts (262)</option>
-          <option value="NEW_DR4_ONLY">New DR4-Only (2)</option>
-          <option value="BLIND_RECOVERY">Blind Recovery (3)</option>
-          <option value="RV_TENSION_CAVEAT">RV-Tension Caveat (1)</option>
-          <option value="SED_UNCONSTRAINED">SED-Unconstrained (169)</option>
-          <option value="REFUTED">Refuted (87)</option>
+          <option value="ALL">All Verdicts</option>
+          <option value="NEW_DR4_ONLY">GOLD Dark Survivors</option>
+          <option value="BLIND_RECOVERY">Blind Recovery</option>
+          <option value="RV_TENSION_CAVEAT">RV-Tension Caveat</option>
+          <option value="SED_UNCONSTRAINED">SED-Unconstrained</option>
+          <option value="REFUTED">Refuted</option>
         </select>
         <button id="btnExportCsv" class="ctrl-btn" type="button">Export Filtered CSV</button>
-        <span id="ledgerCount" class="mono" style="font-size:0.76rem;color:var(--muted);">Showing 264 / 264</span>
+        <span id="ledgerCount" class="mono" style="font-size:0.74rem;color:var(--ink-muted);">Showing 264 / 264</span>
       </div>
 
       <div class="table-scroll">
@@ -1208,25 +1167,30 @@
     </div>
   </section>
 
-  <!-- SECTION 6: WAVE 3 COMPLETE-SKY AUDIT (487/487) & 2027 FOLLOW-UP EPHEMERIS -->
+  <!-- SECTION VI: COMPLETE-SKY AUDIT & 2027 EPHEMERIS -->
   <section id="wave3-ephemeris" class="band">
     <div class="container">
-      <div class="sec-kicker">Section 06 · Release v3.0-complete-sky · 100% Gaia DR4 Main-Sequence Sky Audit &amp; 2027 Follow-Up</div>
-      <h2 class="sec-title">2027 Follow-Up Ephemeris &amp; Complete-Sky Audit (487 / 487 Screened)</h2>
-      <p class="sec-lead">
-        Exhaustive screening of <span class="mono">100%</span> (<span class="mono">487 / 487</span>) of the clean Gaia DR4 main-sequence dark-companion sky (<span class="mono">24,876 → 5,839 → 2,917 → 530 → 487</span>; <span class="mono">427</span> unscanned targets harvested in Wave 3) yields <span class="mono">0</span> new 7-gate GOLD discoveries above <span class="mono">1.40 Msun</span>, establishes an <span class="mono">M1 ≤ 1.15 Msun</span> SPHEREx IR photometric ceiling (<span class="mono">4 / 4</span> early-F stars unconstrained), confirms <span class="mono">0 / 20</span> archival spectra within <span class="mono">5"</span>, and delivers exact 2027 multi-observatory RV ephemerides.
-      </p>
+      <div class="section-head">
+        <span class="section-num">VI.</span>
+        <div>
+          <div class="sec-kicker">Complete-Sky Audit (487 / 487) &amp; 2027 Follow-Up Ephemeris</div>
+          <h2 class="sec-title">2027 Radial-Velocity Quadratures and Wave 3 Silver Watchlist</h2>
+        </div>
+        <p class="sec-lead">
+          Exhaustive screening of <span class="mono">100%</span> (<span class="mono">487 / 487</span>) of clean Gaia DR4 main-sequence dark-companion binaries (<span class="mono">24,876 → 5,839 → 2,917 → 530 → 487</span>) yields <span class="mono">0</span> additional 7-gate promotions above <span class="mono">1.40 Msun</span>, establishes an empirical <span class="mono">M1 ≤ 1.15 Msun</span> SPHEREx IR veto ceiling, confirms <span class="mono">0 / 20</span> archival spectra within <span class="mono">5"</span>, and delivers 2027 multi-observatory quadrature ephemerides.
+        </p>
+      </div>
 
-      <div class="panel gsap-reveal" style="margin-bottom:1.5rem;">
-        <div class="mono" style="font-size:0.78rem;color:var(--cyan);margin-bottom:0.7rem;font-weight:600;">
-          2027 CANONICAL FOLLOW-UP EPHEMERIS TABLE (PROPAGATED FROM 2,800 GAIA DR4 EPOCH-MCMC DRAWS)
+      <div class="panel gsap-reveal" style="margin-bottom:1.4rem;">
+        <div class="sec-kicker" style="color:var(--gold);margin-bottom:0.65rem;">
+          2027 Canonical Follow-Up Ephemeris Table (Propagated from 2,800 Gaia DR4 Epoch-MCMC Draws)
         </div>
         <div class="table-scroll">
           <table class="ledger-tbl">
             <thead>
               <tr>
                 <th>Gaia DR4 source_id</th>
-                <th>Discovery Tier</th>
+                <th>Tier &amp; Prior Art</th>
                 <th>G (mag)</th>
                 <th>M1 / M2 (Msun)</th>
                 <th>P (d)</th>
@@ -1238,43 +1202,43 @@
             <tbody>
               <tr>
                 <td class="mono">2244790053399892608</td>
-                <td><span class="t-badge badge-new">WAVE 2C GOLD #1</span></td>
+                <td><span class="t-badge badge-new">W2C GOLD · ELG-6</span></td>
                 <td class="mono">15.230</td>
                 <td class="mono">0.922 / 1.954</td>
                 <td class="mono">67.427</td>
                 <td class="mono">35.53 ± 5.32</td>
-                <td class="mono" style="color:var(--emerald);font-weight:600;">65.17</td>
-                <td>9 dark-time quadratures Mar–Dec (Q+ 2027-05-24, Q- 2027-06-27, Q+ 2027-07-31, Q- 2027-09-03; DOT/HCT/Palomar/Keck); pair ~1.4 d apart for 2.795 d TESS check</td>
+                <td class="mono" style="color:var(--green);font-weight:600;">65.17</td>
+                <td>Q+ 2027-05-24 ± 3.7 d, Q− 2027-06-27 ± 5.1 d, Q+ 2027-07-31 ± 3.7 d (DOT/HCT/Palomar/Keck); pair ~1.4 d apart for 2.795 d TESS check. Prior listing: Elghamry (2026, ELG-6, withdrawn).</td>
               </tr>
               <tr>
                 <td class="mono">5400670862165771008</td>
-                <td><span class="t-badge badge-new">WAVE 2C GOLD #2</span></td>
+                <td><span class="t-badge badge-new">W2C GOLD · ELG-7</span></td>
                 <td class="mono">16.314</td>
                 <td class="mono">0.759 / 1.797</td>
                 <td class="mono">423.100</td>
                 <td class="mono">24.24 ± 2.54</td>
-                <td class="mono" style="color:var(--emerald);font-weight:600;">45.71</td>
-                <td>Q- 2027-06-17 ± 18.1 d + late Nov/Dec (VLT am=1.02 / Magellan); <strong>orient slit PA=90° E–W</strong> to exclude +3.26 mag star 5.05" N</td>
+                <td class="mono" style="color:var(--green);font-weight:600;">45.71</td>
+                <td>Q− 2027-06-17 ± 18.1 d (VLT am=1.02 / Magellan); <strong>orient slit PA=90° E–W</strong> to exclude ΔG=+3.26 mag red star 5.05" N. Prior listing: Elghamry (2026, ELG-7).</td>
               </tr>
               <tr>
                 <td class="mono">5923703183421288064</td>
-                <td><span class="t-badge badge-new">WAVE 1 GOLD</span></td>
+                <td><span class="t-badge badge-new">W1 GOLD · FIRST-ID</span></td>
                 <td class="mono">13.839</td>
                 <td class="mono">0.807 / 1.225</td>
                 <td class="mono">1435.72</td>
                 <td class="mono">4.03 ± 0.40</td>
                 <td class="mono">4.52</td>
-                <td>Smooth ~3.0 km/s monotonic acceleration Feb–Sep 2027 (ESO VLT ESPRESSO/UVES or Magellan MIKE, am=1.15)</td>
+                <td>Smooth ~3.0 km/s monotonic acceleration Feb–Sep 2027 (ESO VLT ESPRESSO/UVES or Magellan MIKE, am=1.15); first-identified (0 prior archive hits).</td>
               </tr>
               <tr>
                 <td class="mono">6012744383779376640</td>
-                <td><span class="t-badge badge-rec">WAVE 1 (STAHL 2026)</span></td>
+                <td><span class="t-badge badge-rec">W1 · STAHL 2026</span></td>
                 <td class="mono">13.037</td>
                 <td class="mono">0.634 / 1.225</td>
                 <td class="mono">344.893</td>
                 <td class="mono">20.63 ± 0.21</td>
                 <td class="mono">41.22</td>
-                <td>Q- 2027-04-05 ± 2.1 d observable from ESO VLT (am=1.02) and Keck 10m (am=1.82); independently identified by Stahl (2026, Zenodo 24910217)</td>
+                <td>Q− 2027-04-05 ± 2.1 d observable from ESO VLT (am=1.02) and Keck 10m (am=1.82); prior discovery by Stahl (2026, Zenodo 10.5281/zenodo.24910217).</td>
               </tr>
             </tbody>
           </table>
@@ -1282,8 +1246,8 @@
       </div>
 
       <div class="panel gsap-reveal">
-        <div class="mono" style="font-size:0.78rem;color:var(--amber);margin-bottom:0.7rem;font-weight:600;">
-          WAVE 3 SILVER WATCHLIST FORENSICS (25% LOTO GATE STRICTLY LOCKED · 0 NEW WAVE 3 GOLD)
+        <div class="sec-kicker" style="color:var(--amber);margin-bottom:0.65rem;">
+          Wave 3 Silver Watchlist Forensics (25% LOTO Gate Strictly Locked · 0 New Wave 3 Promotions)
         </div>
         <div class="table-scroll">
           <table class="ledger-tbl">
@@ -1298,7 +1262,7 @@
                 <th>ΔBIC_IR</th>
                 <th>LOTO ΔM2</th>
                 <th>15 Controls</th>
-                <th>Forensic Diagnosis &amp; 36" Cutout</th>
+                <th>Forensic Diagnosis &amp; Prior Art</th>
               </tr>
             </thead>
             <tbody>
@@ -1311,8 +1275,8 @@
                 <td class="mono">0.0672</td>
                 <td class="mono">+2285.5</td>
                 <td class="mono" style="color:var(--amber);">27.72%</td>
-                <td class="mono" style="color:var(--emerald);">10.94× PASS</td>
-                <td>0 glitch transits (max|z|=2.40σ), DSS2 clean (0 bright neighbors &lt;15"); fold #2 eccentricity/scan leverage</td>
+                <td class="mono" style="color:var(--green);">10.94× PASS</td>
+                <td>ELG-29 (Elghamry 2026). Excluded from DR5 watchlist due to period-aliasing degeneracy (Mathur 2026 476 d / 0.36 Msun alternative); 0 glitch transits (max|z|=2.40σ).</td>
               </tr>
               <tr>
                 <td class="mono">441882251351598336</td>
@@ -1323,8 +1287,8 @@
                 <td class="mono">0.0184</td>
                 <td class="mono">+1284.3</td>
                 <td class="mono" style="color:var(--amber);">27.44%</td>
-                <td class="mono" style="color:var(--emerald);">19.13× PASS</td>
-                <td>0 glitch transits (max|z|=2.16σ), PS1_i clean circular PSF; fold #4 -8.9% parallax-orbit leverage (Gaia DR5 watchlist)</td>
+                <td class="mono" style="color:var(--green);">19.13× PASS</td>
+                <td>ELG-30 (Elghamry 2026). Retained for Gaia DR5 watchlist: 0 glitch transits (max|z|=2.16σ), PS1_i clean PSF, fold #4 −8.9% parallax-orbit leverage.</td>
               </tr>
             </tbody>
           </table>
@@ -1333,53 +1297,54 @@
     </div>
   </section>
 
-  <!-- REPRODUCIBILITY & PROVENANCE FOOTER -->
+  <!-- REPRODUCIBILITY & SCHOLARLY COLOPHON FOOTER -->
   <footer class="obs-footer">
     <div class="footer-grid">
       <div class="footer-box">
         <h4>Deterministic Reproducibility</h4>
-        <p style="margin-bottom:0.6rem;">Re-run all standalone Skydex finding bundles and verify the SHA-256 harness lock locally:</p>
+        <p style="margin-bottom:0.65rem;">Verify the SHA-256 harness lock, unit tests, and standalone audit scripts locally:</p>
         <div class="code-box">git clone https://github.com/namandhakad712/nihan-mass-lab.git
 cd nihan-mass-lab
-sha256sum -c harness/harness_lock.sha256
+(cd harness &amp;&amp; sha256sum -c harness_lock.sha256)
 pytest -v
-python3 findings/code/gaia-dr4-spherex-6012744383779376640-compact-binaries/analyze.py
-python3 findings/code/gaia-dr4-spherex-channel0-cl2-falsification-audit/analyze.py
-python3 findings_wave2/code/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes/analyze.py
-python3 findings_wave2/code/gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations/analyze.py
 python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-ephemeris/analyze.py</div>
       </div>
 
       <div class="footer-box">
-        <h4>Validated Skydex Bundles &amp; Publication Kit</h4>
+        <h4>Archived Findings &amp; Manuscript</h4>
         <ul class="footer-links">
-          <li><a href="https://skydex.org/gaia-dr4-spherex-6012744383779376640-compact-binaries" target="_blank" rel="noopener">Published Wave 1 (PR #4298): Two Gaia DR4-Only Compact Binaries (skydex.org) ↗</a></li>
-          <li><a href="https://skydex.org/gaia-dr4-spherex-channel0-cl2-falsification-audit" target="_blank" rel="noopener">Published Wave 1 (PR #4299): Channel 0 CL2 Falsification Audit (skydex.org) ↗</a></li>
-          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings_wave2/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes.md" target="_blank" rel="noopener">Wave 2C GOLD (PR #4): Two 7-Gate Epoch-Confirmed Super-Chandrasekhar NS (.md) ↗</a></li>
-          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings_wave2/gaia-dr4-wave2-uv-giant-audit-and-rvs-refutations.md" target="_blank" rel="noopener">Wave 2B Audit (PR #3): 100-Giant UV Audit &amp; Bright RVS Refutations (.md) ↗</a></li>
-          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings_wave3/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-ephemeris.md" target="_blank" rel="noopener">Wave 3 Complete-Sky Audit &amp; 2027 Ephemeris (PR #5, .md) ↗</a></li>
-          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/paper/RNAAS_MANUSCRIPT_DRAFT.md" target="_blank" rel="noopener">RNAAS Manuscript Draft (1,500-word AAS Research Note) ↗</a></li>
-          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/observing/OBSERVING_PROPOSAL_BRIEF.md" target="_blank" rel="noopener">2027 Spectroscopic Observing Package &amp; Ephemeris CSV ↗</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.25803370" target="_blank" rel="noopener">Zenodo Release Archive (DOI: 10.5281/zenodo.25803370) ↗</a></li>
+          <li><a href="https://skydex.org/gaia-dr4-spherex-6012744383779376640-compact-binaries" target="_blank" rel="noopener">Wave 1 Bundle: Two Gaia DR4-Only Compact Binaries (skydex.org) ↗</a></li>
+          <li><a href="https://skydex.org/gaia-dr4-spherex-channel0-cl2-falsification-audit" target="_blank" rel="noopener">Wave 1 Bundle: Channel 0 CL2 Falsification Audit (skydex.org) ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings_wave2/gaia-dr4-spherex-wave2-super-chandrasekhar-heroes.md" target="_blank" rel="noopener">Wave 2C GOLD: Two Epoch-Validated Super-Chandrasekhar Candidates ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/findings_wave3/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-ephemeris.md" target="_blank" rel="noopener">Wave 3 Complete-Sky Audit &amp; 2027 Ephemeris Bundle ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/paper/rnaas_submission/ms.pdf" target="_blank" rel="noopener">RNAAS Manuscript PDF (AASTeX) ↗</a></li>
+          <li><a href="https://github.com/namandhakad712/nihan-mass-lab/blob/main/observing/OBSERVING_PROPOSAL_BRIEF.md" target="_blank" rel="noopener">2027 Spectroscopic Observing Brief &amp; Ephemeris CSV ↗</a></li>
         </ul>
       </div>
 
       <div class="footer-box">
         <h4>Provenance &amp; Data Sources</h4>
-        <p style="margin-bottom:0.55rem;">
-          Built strictly from real ESA Gaia DR4 epoch astrometry, live Gaia RVS solutions, NASA IRSA SPHEREx DR1 cutouts, 2MASS, AllWISE, GALEX AIS (<span class="mono">II/335/galex_ais</span>), SkyMapper DR4 (<span class="mono">II/379/smssdr4</span>), Pan-STARRS DR1, eROSITA eRASS1 (<span class="mono">J/A+A/682/A34</span>), and 20 public spectroscopic archives.
+        <p style="margin-bottom:0.6rem;">
+          Constructed exclusively from archival ESA Gaia DR4 epoch astrometry and RVS solutions, NASA IRSA SPHEREx DR1 spectrophotometry, 2MASS, AllWISE, GALEX AIS (<span class="mono">II/335/galex_ais</span>), SkyMapper DR4 (<span class="mono">II/379/smssdr4</span>), Pan-STARRS DR1, eROSITA eRASS1 (<span class="mono">J/A+A/682/A34</span>), and 20 public spectroscopic archives.
         </p>
-        <div class="mono" style="font-size:0.7rem;color:var(--amber);word-break:break-all;">
+        <div class="mono" style="font-size:0.69rem;color:var(--gold);word-break:break-all;">
           HARNESS SHA-256: 314ea5126216be4a4059f5c09c740644db7914dfdcbc6463cc896df44c771919
         </div>
       </div>
+    </div>
+
+    <div class="footer-colophon">
+      <span>Naman Dhakad · Independent Researcher, India · ORCID 0009-0006-8490-6169 · Zenodo 10.5281/zenodo.25803370</span>
+      <span>MIT License · Open Archival Science</span>
     </div>
   </footer>
 
   <!-- LIGHTBOX MODAL -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Full-resolution proof plate viewer">
     <div class="lb-top">
-      <div id="lbTitle" class="mono" style="font-size:0.84rem;color:var(--text);font-weight:600;"></div>
-      <div style="display:flex;gap:0.55rem;align-items:center;">
+      <div id="lbTitle" class="mono" style="font-size:0.82rem;color:#efece6;font-weight:500;"></div>
+      <div style="display:flex;gap:0.5rem;align-items:center;">
         <button id="lbPrev" class="ctrl-btn" type="button">← Prev</button>
         <button id="lbNext" class="ctrl-btn" type="button">Next →</button>
         <a id="lbDownload" class="ctrl-btn" download>Download PNG</a>
@@ -1395,98 +1360,143 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
   (function () {
     "use strict";
 
+    // ==================== THEME ENGINE (OBSIDIAN DARKROOM <-> ARCHIVAL LIGHT) ====================
+    function getThemeColors() {
+      const light = document.documentElement.dataset.theme === "light";
+      return {
+        light,
+        plotBg: light ? "#fdfbf7" : "#0b0c10",
+        grid: light ? "rgba(24,22,18,0.11)" : "rgba(235,228,214,0.10)",
+        font: light ? "#4c4841" : "#a29c91",
+        legendBg: light ? "rgba(253,251,247,0.92)" : "rgba(16,17,21,0.88)",
+        legendBorder: light ? "rgba(24,22,18,0.16)" : "rgba(235,228,214,0.14)",
+        gold: light ? "#9a6922" : "#d4a359",
+        blue: light ? "#235d8a" : "#6fa8d6",
+        green: light ? "#226b4a" : "#5fa683",
+        red: light ? "#a33326" : "#c85a4b",
+        amber: light ? "#b35916" : "#d9823b"
+      };
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem("nihan_mass_theme", theme); } catch (_) {}
+      const btn = document.getElementById("themeToggle");
+      if (btn) btn.textContent = theme === "light" ? "Darkroom" : "Light Mode";
+      rethemePlots();
+    }
+
+    function rethemePlots() {
+      if (!window.Plotly) return;
+      const t = getThemeColors();
+      const layoutUpdate = {
+        plot_bgcolor: t.plotBg,
+        "font.color": t.font,
+        "xaxis.gridcolor": t.grid,
+        "yaxis.gridcolor": t.grid,
+        "legend.bgcolor": t.legendBg,
+        "legend.bordercolor": t.legendBorder
+      };
+      ["evoPlot", "sedPlot"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.data) {
+          Plotly.relayout(el, layoutUpdate);
+        }
+      });
+    }
+
     const PROOFS = [
       {
         id: "wave3_ephem",
         file: "assets/proofs/wave3_2027_rv_ephemeris.png",
         title: "Wave 3 Plate 01 — 2027 Radial-Velocity Ephemerides & Multi-Observatory Windows",
-        desc: "Exact 2027 calendar-year RV curves (Branch A ω and Branch B ω+π) propagated from 2,800 Gaia DR4 epoch-MCMC draws with dark-time airmass < 2.0 windows for ARIES 3.6m DOT, IIA 2m HCT, Keck 10m, and ESO VLT 8.2m."
+        desc: "2027 calendar-year RV curves (Branch A ω and Branch B ω+π) propagated from 2,800 Gaia DR4 epoch-MCMC draws with dark-time airmass < 2.0 windows for ARIES 3.6m DOT, IIA 2m HCT, Keck 10m, and ESO VLT 8.2m."
       },
       {
         id: "wave3_funnel",
         file: "assets/proofs/wave3_sky_completeness_funnel.png",
         title: "Wave 3 Plate 02 — Complete-Sky Gaia DR4 Funnel (487 / 487) & Early-F IR Ceiling",
-        desc: "100% sky completeness across all 487 clean Gaia DR4 main-sequence dark-mass binaries (24,876 -> 487; 427 unscanned swept; 0 new GOLD; 2 SILVER watchlist) plus the M1 <= 1.15 Msun SPHEREx DR1 photometric veto ceiling."
+        desc: "100% completeness across all 487 clean Gaia DR4 main-sequence dark-mass binaries (24,876 -> 487; 427 unscanned swept; 0 new promotions; 2 SILVER watchlist) plus the M1 <= 1.15 Msun SPHEREx DR1 photometric veto ceiling."
       },
       {
         id: "wave3_finders",
         file: "assets/proofs/wave3_finder_charts_2027.png",
         title: "Wave 3 Plate 03 — 2' × 2' DSS2-Red Optical Finder Charts & Offset Guide Stars",
-        desc: "Observatory-ready 2'x2' DSS2-Red finder charts (North Up, East Left) with verified Gaia DR4 S1/S2 offset guide stars for 2244790053399892608, 5400670862165771008 (PA=90° E-W slit note), and 5923703183421288064."
+        desc: "2'×2' DSS2-Red finder charts (North Up, East Left) with verified Gaia DR4 S1/S2 offset guide stars for 2244790053399892608, 5400670862165771008 (PA=90° E–W slit), and 5923703183421288064."
       },
       {
         id: "wave2_proof_05",
         file: "assets/proofs/wave2_proof_05_epoch_astrometry_and_controls.png",
-        title: "Wave 2C Proof 05 — Live Gaia DR4 Epoch Astrometry, 20-Fold LOTO & 15 Controls",
-        desc: "6-panel live DataLink EPOCH_ASTROMETRY proof: GOLD 7-gate Super-Chandrasekhar discoveries 2244790053399892608 (1.954 Msun, P=67.43 d, jit=0.018 mas, 8.1x over 15 controls) and 5400670862165771008 (1.797 Msun, P=423.13 d, jit=0.014 mas, 55.3x over 15 controls), contrasted with excluded 5223559089623567616 (jit=0.092 mas, LOTO fail 28.9%)."
+        title: "Wave 2C Plate 05 — Live Gaia DR4 Epoch Astrometry, 20-Fold LOTO & 15 Controls",
+        desc: "6-panel live DataLink EPOCH_ASTROMETRY audit: W2C GOLD Super-Chandrasekhar candidates 2244790053399892608 (ELG-6; 1.954 Msun, P=67.43 d, jit=0.018 mas, 8.1× over 15 controls) and 5400670862165771008 (ELG-7; 1.797 Msun, P=423.10 d, jit=0.014 mas, 55.2× over 15 controls), contrasted with excluded 5223559089623567616."
       },
       {
         id: "wave2_proof_04",
         file: "assets/proofs/wave2_proof_04_hero_cutouts_and_tess.png",
-        title: "Wave 2B Proof 04 — Archival 36\" Cutouts & MAST TESS Light Curves",
-        desc: "Pan-STARRS DR1, DESI DR10, and SkyMapper DR4 36\" optical sky cutouts paired with MAST TESS TASOC/ELEANOR light curves for 2244790053399892608 (2.795 d spots), 5400670862165771008 (flat 0.26% raw MAD), and excluded 5223559089623567616."
+        title: "Wave 2B Plate 04 — Archival 36\" Cutouts & MAST TESS Light Curves",
+        desc: "Pan-STARRS DR1, DESI DR10, and SkyMapper DR4 36\" optical sky cutouts paired with MAST TESS TASOC/ELEANOR light curves for 2244790053399892608 (2.795 d modulation), 5400670862165771008 (flat 0.26% raw MAD), and excluded 5223559089623567616."
       },
       {
         id: "wave2_proof_01",
         file: "assets/proofs/wave2_proof_01_super_chandra_heroes.png",
-        title: "Wave 2 Proof 01 — Super-Chandrasekhar UV-to-MIR SPHEREx DR1 SEDs",
-        desc: "CCM89 Tobit UV-to-MIR SEDs fusing GALEX, SkyMapper, Gaia, SPHEREx DR1, 2MASS, and AllWISE under conservative SFD dust ceilings (ΔBIC_UV+IR > +360 for both GOLD Super-Chandrasekhar discoveries)."
+        title: "Wave 2 Plate 01 — Super-Chandrasekhar UV-to-MIR SPHEREx DR1 SEDs",
+        desc: "CCM89 Tobit UV-to-MIR SEDs fusing GALEX, SkyMapper, Gaia, SPHEREx DR1, 2MASS, and AllWISE under conservative SFD98 dust ceilings (ΔBIC_UV+IR > +360 for both W2C candidates)."
       },
       {
         id: "wave2_proof_02",
         file: "assets/proofs/wave2_proof_02_rvs_veto_and_mass_period.png",
-        title: "Wave 2B Proof 02 — Gate 4 Bright vs. Faint Gaia DR4 RVS Forensics",
-        desc: "Separating bright high-S/N RVS refutations (3432836796984616320 killed at p=0.722, 3.52 vs 84.3 km/s) and confirmations (3798169910636154368 SB1 + warm WD UV) from faint-star photon noise and low-S/N CCF outliers."
+        title: "Wave 2B Plate 02 — Gate 4 Bright vs. Faint Gaia DR4 RVS Forensics",
+        desc: "Separating bright high-S/N RVS refutations (3432836796984616320 killed at p=0.722, 3.52 vs 84.3 km/s) and confirmations (3798169910636154368 SB1 + warm WD UV) from faint-star photon noise."
       },
       {
         id: "wave2_proof_03",
         file: "assets/proofs/wave2_proof_03_uv_giant_unlock_and_funnel.png",
-        title: "Wave 2B Proof 03 — 100-Giant UV Audit & 740-Target Falsification Funnel",
-        desc: "Track 3 audit of 100 Wave 1 evolved giants (0/100 unlocked, 80 outside GALEX in dusty plane, 3 UV_EXCESS_FLAGGED >=7.2σ, 2 IR refuted, 2 eRASS1 X-ray) alongside the full Wave 2 falsification funnel."
+        title: "Wave 2B Plate 03 — 100-Giant UV Audit & Falsification Funnel",
+        desc: "Track 3 audit of 100 Wave 1 evolved giants (0/100 unlocked, 80 outside GALEX in dusty plane, 3 UV_EXCESS_FLAGGED >=7.2σ, 2 IR refuted, 2 eRASS1 X-ray) alongside the Wave 2 attrition funnel."
       },
       {
         id: "proof_01",
         file: "assets/proofs/proof_01_lead_6012744383779376640_dossier.png",
-        title: "Proof 01 — Lead Discovery: Gaia DR4 6012744383779376640",
-        desc: "6-panel dossier: SkyMapper DR4 36\" cutout + 15\" blend cone, real NASA SPHEREx DR1 D1–D6 cutouts, Gaia DR4 AL astrometry & 0.04 mas residuals, live Gaia RVS 1.1σ match, 19-band SED + GALEX NUV/FUV bound ruling out hot ONe WD (>15 kK), and 15/15 matched field controls."
+        title: "Plate 01 — Gaia DR4 6012744383779376640 (Stahl 2026 Confirmation)",
+        desc: "6-panel dossier: SkyMapper DR4 36\" cutout + 15\" cone, NASA SPHEREx DR1 D1–D6 cutouts, Gaia DR4 AL astrometry & 0.04 mas residuals, live Gaia RVS 1.1σ match, 19-band SED + GALEX NUV/FUV bound ruling out hot ONe WD (>14 kK), and 15/15 matched field controls."
       },
       {
         id: "proof_02",
         file: "assets/proofs/proof_02_second_5923703183421288064_dossier.png",
-        title: "Proof 02 — Second DR4-Only Discovery: Gaia DR4 5923703183421288064",
-        desc: "4-panel dossier: SkyMapper DR4 36\" cutout + 15\" cone, near-circular 1441.5 d Campbell orbit (e = 0.017, i = 163.7°), 19-band optical–MIR SED (ΔBIC_IR = +61.1), and 15/15 field controls towering by 27,174× with 80-epoch clean photometry."
+        title: "Plate 02 — First-Identified Sub-Chandrasekhar Companion: Gaia DR4 5923703183421288064",
+        desc: "4-panel dossier: SkyMapper DR4 36\" cutout + 15\" cone, near-circular 1435.7 d Campbell orbit (e = 0.017, i = 163.7°), 19-band optical–MIR SED (ΔBIC_IR = +61.1), and 15/15 field controls exceeding max control by 27,174× with 80-epoch clean photometry."
       },
       {
         id: "proof_03",
         file: "assets/proofs/proof_03_bhoi059_blind_recovery.png",
-        title: "Proof 03 — Blind Black Hole Recovery: Gaia-BHOI-059 (2232326539342829056)",
+        title: "Plate 03 — Blind Black Hole Recovery: Gaia-BHOI-059 (2232326539342829056)",
         desc: "4-panel validation: Pan-STARRS DR1 36\" cutout, blind astrometric mass recovery (8.56 Msun, i = 27.5°) matching published HERMES RV confirmation (8.4 Msun, i = 27.4°), 19-band dark BH SED (ΔBIC_IR = +302.4), and 85-epoch g-mode pulsation match (0.9267 d)."
       },
       {
         id: "proof_04",
         file: "assets/proofs/proof_04_channel0_cl2_falsification_atlas.png",
-        title: "Proof 04 — Channel 0 CL2 Falsification Atlas (26 / 29 Refuted)",
+        title: "Plate 04 — Channel 0 CL2 Falsification Atlas (26 / 29 Refuted)",
         desc: "Gate-by-gate audit of all 29 Gaia DR4 CL2 black-hole candidates: 16 SPHEREx/IR luminous excess (including 3 eclipsing triples), 9 LOTO/blend/MCMC failures, 1 optical flux-ratio 0.31 triple, 2 SED-unconstrained giants, and 1 confirmed dark BH (Gaia-BHOI-059)."
       },
       {
         id: "proof_05",
         file: "assets/proofs/proof_05_sealed_holdout_and_evolution.png",
-        title: "Proof 05 — 349-Candidate Evolution & Sealed 40% Holdout Leap",
+        title: "Plate 05 — 349-Candidate Benchmark Optimization & Sealed 40% Holdout",
         desc: "Evolutionary trajectory from 0.688 to 0.843 across 349 evaluations plus physics repair achieving S = 0.8664 (60% Opt) and S = 0.9851 (40% sealed holdout, 0/37 impostor FPR, 8.0× speedup) under SHA-256 harness lock."
       }
     ];
 
     const CAT_COLORS = {
-      NEW_DR4_ONLY: "#10B981",
-      BLIND_RECOVERY: "#38BDF8",
-      RV_TENSION_CAVEAT: "#F59E0B",
-      SED_UNCONSTRAINED: "#64748B",
-      REFUTED: "#F43F5E",
-      SCREENED_REJECTED: "#334155"
+      NEW_DR4_ONLY: "#5fa683",
+      BLIND_RECOVERY: "#6fa8d6",
+      RV_TENSION_CAVEAT: "#d9823b",
+      SED_UNCONSTRAINED: "#7c766c",
+      REFUTED: "#c85a4b",
+      SCREENED_REJECTED: "#3e424d"
     };
 
     function badgeHtml(tag) {
-      if (tag === "NEW_DR4_ONLY") return '<span class="t-badge badge-new">NEW DR4-ONLY</span>';
+      if (tag === "NEW_DR4_ONLY") return '<span class="t-badge badge-new">GOLD SURVIVOR</span>';
       if (tag === "BLIND_RECOVERY") return '<span class="t-badge badge-rec">BLIND RECOVERY</span>';
       if (tag === "RV_TENSION_CAVEAT") return '<span class="t-badge badge-cav">RV-TENSION CAVEAT</span>';
       if (tag === "REFUTED") return '<span class="t-badge badge-ref">REFUTED</span>';
@@ -1628,7 +1638,7 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
         grid.innerHTML = `
           <div class="tel-cell wide">
             <span class="lbl">Companion Mass M2 (stat / ±7% M1 sys)</span>
-            <span class="val" style="color:var(--emerald);font-size:0.98rem;">
+            <span class="val" style="color:var(--green);font-size:0.98rem;">
               ${o.m2_msun.toFixed(3)} (+${o.m2_stat_plus.toFixed(3)}/−${o.m2_stat_minus.toFixed(3)} stat) (+${o.m2_sys_plus.toFixed(3)}/−${o.m2_sys_minus.toFixed(3)} sys) Msun
             </span>
             <span class="sub">Primary M1 = ${o.m1_msun.toFixed(3)} Msun · 5th-pct M2(stat) = ${o.m2_p05_stat.toFixed(3)} Msun</span>
@@ -1650,7 +1660,7 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
           </div>
           <div class="tel-cell">
             <span class="lbl">RV Consistency Gate</span>
-            <span class="val" style="color:var(--cyan);">${rvTxt}</span>
+            <span class="val" style="color:var(--blue);">${rvTxt}</span>
             <span class="sub">${o.rv_verdict}</span>
           </div>
           <div class="tel-cell wide">
@@ -1810,7 +1820,7 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
 
       if (hasWebGL() && window.THREE) {
         scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x06090F);
+        scene.background = new THREE.Color(0x08080a);
         camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
         renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1888,8 +1898,9 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
       selectOrbit(0);
     }
 
+
     // ==================== 2. BENCHMARK & 7-GATE FUNNEL ====================
-    function initBreakthrough(payload) {
+    function initBenchmarkFunnel(payload) {
       const opt = payload.benchmark.opt_60;
       const ho = payload.benchmark.holdout_40;
       const rows = [
@@ -1902,64 +1913,65 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
         <tr class="${r.hi ? "hi" : ""}">
           <td>${r.name}</td>
           <td>${r.oS.toFixed(4)}</td>
-          <td style="color:${r.hi ? "var(--emerald)" : "inherit"};">${r.hS.toFixed(4)}</td>
+          <td style="color:${r.hi ? "var(--green)" : "inherit"};">${r.hS.toFixed(4)}</td>
           <td>${r.f05.toFixed(4)}</td>
           <td>${(r.rec * 100).toFixed(1)}%</td>
-          <td style="color:${r.fpr === 0 ? "var(--emerald)" : "var(--crimson)"};">${(r.fpr * 100).toFixed(2)}%</td>
+          <td style="color:${r.fpr === 0 ? "var(--green)" : "var(--red)"};">${(r.fpr * 100).toFixed(2)}%</td>
           <td>${r.cpu}</td>
         </tr>
       `).join("");
 
       if (window.Plotly && payload.benchmark.evolution_trajectory) {
         const ev = payload.benchmark.evolution_trajectory;
+        const t = getThemeColors();
         Plotly.newPlot("evoPlot", [
           {
             x: ev.map(d => d.eval),
             y: ev.map(d => d.score),
             mode: "markers",
             name: "Evaluated Candidates (N=349)",
-            marker: { color: "#64748B", size: 4, opacity: 0.55 }
+            marker: { color: "#7c766c", size: 4, opacity: 0.55 }
           },
           {
             x: ev.map(d => d.eval),
             y: ev.map(d => d.best),
             mode: "lines",
-            line: { shape: "hv", color: "#38BDF8", width: 2.2 },
-            name: "CD Best-So-Far (0.688 → 0.843)"
+            line: { shape: "hv", color: "#6fa8d6", width: 2.2 },
+            name: "Best-So-Far (0.688 → 0.843)"
           },
           {
             x: [1, 350],
             y: [opt.v2.S, opt.v2.S],
             mode: "lines",
-            line: { color: "#F59E0B", width: 1.5, dash: "dash" },
+            line: { color: "#d4a359", width: 1.6, dash: "dash" },
             name: `v2 60% Opt (${opt.v2.S.toFixed(4)})`
           },
           {
             x: [1, 350],
             y: [ho.v2.S, ho.v2.S],
             mode: "lines",
-            line: { color: "#10B981", width: 2.0 },
-            name: `v2 40% Sealed Holdout (${ho.v2.S.toFixed(4)})`
+            line: { color: "#5fa683", width: 2.1 },
+            name: `v2 40% Holdout (${ho.v2.S.toFixed(4)})`
           }
         ], {
           paper_bgcolor: "rgba(0,0,0,0)",
-          plot_bgcolor: "#05070B",
-          margin: { l: 46, r: 12, t: 10, b: 36 },
-          font: { family: "JetBrains Mono, monospace", size: 10, color: "#8B949E" },
-          xaxis: { title: "Evolutionary Evaluation #", gridcolor: "#1E2633", zeroline: false },
-          yaxis: { title: "Composite Score S", range: [0.55, 1.02], gridcolor: "#1E2633", zeroline: false },
-          legend: { orientation: "h", y: -0.28, x: 0, font: { size: 9.5 } }
+          plot_bgcolor: t.plotBg,
+          margin: { l: 48, r: 14, t: 10, b: 44 },
+          font: { family: "IBM Plex Mono, monospace", size: 10, color: t.font },
+          xaxis: { title: "Evaluation #", gridcolor: t.grid, zeroline: false },
+          yaxis: { title: "Composite Score S", range: [0.55, 1.02], gridcolor: t.grid, zeroline: false },
+          legend: { orientation: "h", y: -0.32, x: 0, bgcolor: t.legendBg, bordercolor: t.legendBorder, borderwidth: 1, font: { size: 9.5 } }
         }, { responsive: true, displayModeBar: false });
       }
 
       const m = payload.meta;
       const funnelSteps = [
-        { name: "1. Gaia DR4 All-Sky Candidates Screened", count: `${m.n_screened}`, pct: 100, col: "#38BDF8", desc: "29 CL2 BH candidates (Ch 0) + 271 DR4 BH candidates (Ch A) + 268 DR4 NS/WD candidates (Ch B)." },
-        { name: "2. Deep 7-Gate Multi-Physics Audited", count: `${m.n_audited}`, pct: (m.n_audited / m.n_screened) * 100, col: "#60A5FA", desc: "Full Campbell MCMC, live Gaia RVS, epoch photometry, 20-fold LOTO + 200-bootstrap, SPHEREx DR1 + 2MASS + AllWISE SED." },
-        { name: "3. Refuted as Impostors (Scan / IR / Eclipsing / Blend)", count: `${m.n_refuted}`, pct: (m.n_refuted / m.n_screened) * 100, col: "#F43F5E", desc: "Includes 26 / 29 (89.7%) of Channel 0 CL2 BH candidates killed by IR excess, eclipsing triples, LOTO, or optical flux ratio." },
-        { name: "4. Luminous Giant Primary (SED-Unconstrained)", count: `${m.n_sed_unconstrained}`, pct: (m.n_sed_unconstrained / m.n_screened) * 100, col: "#64748B", desc: "Primary star outshines any plausible MS companion; requires multi-epoch spectroscopy rather than IR photometry alone." },
-        { name: "5. Dark Survivor with RV-Tension Caveat", count: `${m.n_rv_caveat}`, pct: 4, col: "#F59E0B", desc: "Gaia DR4 5446310318525312768 passes IR & controls but shows weak RV-amplitude tension (kept transparently separated)." },
-        { name: "6. Undefeated 7-Gate Dark Compact Survivors", count: `${m.n_dark_survivors} (${m.n_new_dr4_only} New DR4-Only)`, pct: 9, col: "#10B981", desc: "3 blind literature recoveries (Gaia-BHOI-059, J2145+2837, 1581117310088807552) + 2 brand-new DR4-only systems (6012744383779376640 & 5923703183421288064)." }
+        { name: "1. Gaia DR4 All-Sky Candidates Screened", count: `${m.n_screened}`, pct: 100, col: "var(--blue)", desc: "29 CL2 BH candidates (Ch 0) + 271 DR4 BH candidates (Ch A) + 268 DR4 NS/WD candidates (Ch B); expanded to 487/487 clean MS sky in Wave 3." },
+        { name: "2. Deep 7-Gate Multi-Physics Audited", count: `${m.n_audited}`, pct: (m.n_audited / m.n_screened) * 100, col: "var(--gold)", desc: "Full Campbell MCMC, live Gaia RVS, epoch photometry, 20-fold LOTO + 200-bootstrap, SPHEREx DR1 + 2MASS + AllWISE SED." },
+        { name: "3. Refuted as Impostors (Scan / IR / Eclipsing / Blend)", count: `${m.n_refuted}`, pct: (m.n_refuted / m.n_screened) * 100, col: "var(--red)", desc: "Includes 26 / 29 (89.7%) of Channel 0 CL2 BH candidates killed by IR excess, eclipsing triples, LOTO, or optical flux ratio." },
+        { name: "4. Luminous Primary (SED-Unconstrained)", count: `${m.n_sed_unconstrained}`, pct: (m.n_sed_unconstrained / m.n_screened) * 100, col: "var(--ink-faint)", desc: "Primary star outshines plausible MS/twin companions above the M1 ≤ 1.15 Msun SPHEREx veto ceiling; requires optical spectroscopy." },
+        { name: "5. Dark Survivor with RV-Tension Caveat", count: `${m.n_rv_caveat}`, pct: 4, col: "var(--amber)", desc: "Gaia DR4 5446310318525312768 passes IR and control gates but shows RV-amplitude tension (kept separated)." },
+        { name: "6. Epoch-Validated 7-Gate Dark Compact Survivors", count: `${m.n_dark_survivors} (4 GOLD + 3 Recoveries)`, pct: 9, col: "var(--green)", desc: "Two W2C Super-Chandrasekhar systems (2244790053399892608 / ELG-6, 5400670862165771008 / ELG-7), first-ID 5923703183421288064, Stahl (2026) confirmation 6012744383779376640, plus 3 blind recoveries (incl. Gaia-BHOI-059)." }
       ];
 
       document.getElementById("funnelList").innerHTML = funnelSteps.map(s => `
@@ -1980,10 +1992,10 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
     function initCelestialSphere(stars) {
       const wrap = document.getElementById("skyCanvasWrap");
       const top6Ids = [
-        { id: "2244790053399892608", name: "W2C GOLD: 224479...2608", sub: "1.954 Msun · 67.4 d NS" },
-        { id: "5400670862165771008", name: "W2C GOLD: 540067...1008", sub: "1.797 Msun · 423.1 d NS" },
-        { id: "6012744383779376640", name: "NEW: 60127443...6640", sub: "1.225 Msun · GOLD RV" },
-        { id: "5923703183421288064", name: "NEW: 59237031...8064", sub: "1.225 Msun · 1441 d" },
+        { id: "2244790053399892608", name: "W2C GOLD: 224479...2608 (ELG-6)", sub: "1.954 Msun · 67.4 d NS" },
+        { id: "5400670862165771008", name: "W2C GOLD: 540067...1008 (ELG-7)", sub: "1.797 Msun · 423.1 d NS" },
+        { id: "6012744383779376640", name: "W1 GOLD: 60127443...6640", sub: "1.225 Msun · Stahl 2026" },
+        { id: "5923703183421288064", name: "First-ID: 59237031...8064", sub: "1.225 Msun · 1441 d" },
         { id: "2232326539342829056", name: "Gaia-BHOI-059", sub: "8.564 Msun Dark BH" },
         { id: "1801110822095134848", name: "J2145+2837", sub: "1.373 Msun · GOLD RV" },
         { id: "1581117310088807552", name: "15811173...7552", sub: "1.278 Msun Recovery" },
@@ -2062,7 +2074,7 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
 
       const R = 2.6;
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x06090F);
+      scene.background = new THREE.Color(0x08080a);
       const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
       const renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -2075,7 +2087,7 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
       // Celestial wireframe sphere
       const sphereWire = new THREE.Mesh(
         new THREE.SphereGeometry(R * 0.992, 24, 16),
-        new THREE.MeshBasicMaterial({ color: 0x162030, wireframe: true, transparent: true, opacity: 0.35 })
+        new THREE.MeshBasicMaterial({ color: 0x24262e, wireframe: true, transparent: true, opacity: 0.35 })
       );
       scene.add(sphereWire);
 
@@ -2094,7 +2106,7 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
       }
       scene.add(new THREE.Line(
         new THREE.BufferGeometry().setFromPoints(galPts),
-        new THREE.LineBasicMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.65 })
+        new THREE.LineBasicMaterial({ color: 0xd4a359, transparent: true, opacity: 0.65 })
       ));
 
       // Plot all 568 stars as real Points with per-vertex color + larger highlight spheres for Top 6
@@ -2140,7 +2152,7 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
       // Selection reticle ring
       const selRing = new THREE.Mesh(
         new THREE.RingGeometry(0.11, 0.155, 28),
-        new THREE.MeshBasicMaterial({ color: 0xE6EDF3, side: THREE.DoubleSide })
+        new THREE.MeshBasicMaterial({ color: 0xefece6, side: THREE.DoubleSide })
       );
       scene.add(selRing);
 
@@ -2207,6 +2219,7 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
       animateSky();
     }
 
+
     // ==================== 4. INTERACTIVE SED + LIGHTBOX GALLERY ====================
     function initSedExplorer(sed) {
       const chks = {
@@ -2220,6 +2233,7 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
 
       function redraw() {
         if (!window.Plotly) return;
+        const t = getThemeColors();
         const stress = chks.spx12.checked;
         document.getElementById("stressBanner").classList.toggle("show", stress);
 
@@ -2230,40 +2244,40 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
           traces.push({
             x: c.lam_um, y: c.h1_single_ms, mode: "lines",
             name: "Rejected 1.225 Msun MS (H1)",
-            line: { color: "#F43F5E", width: 1.6, dash: "dot" }
+            line: { color: "#c85a4b", width: 1.6, dash: "dot" }
           });
         }
         if (chks.tw.checked) {
           traces.push({
             x: c.lam_um, y: c.h1_twin_ms, mode: "lines",
             name: "Rejected 0.61+0.61 Twin MS",
-            line: { color: "#FB7185", width: 1.6, dash: "dash" }
+            line: { color: "#d9823b", width: 1.6, dash: "dash" }
           });
         }
         if (chks.wdHot.checked) {
           traces.push({
             x: c.lam_um, y: c.wd_18k, mode: "lines",
             name: "Ruled-Out Hot ONe WD (18 kK)",
-            line: { color: "#C084FC", width: 1.5, dash: "dashdot" }
+            line: { color: "#9a86c8", width: 1.5, dash: "dashdot" }
           });
           traces.push({
             x: c.lam_um, y: c.wd_15k, mode: "lines",
             name: "Ruled-Out Hot ONe WD (15 kK)",
-            line: { color: "#A855F7", width: 1.3, dash: "dot" }
+            line: { color: "#7b66ad", width: 1.3, dash: "dot" }
           });
         }
         if (chks.wdCool.checked) {
           traces.push({
             x: c.lam_um, y: c.wd_10k, mode: "lines",
             name: "Allowed Cool ONe WD (10 kK)",
-            line: { color: "#94A3B8", width: 1.4, dash: "longdash" }
+            line: { color: "#8c867c", width: 1.4, dash: "longdash" }
           });
         }
         if (chks.h0.checked) {
           traces.push({
             x: c.lam_um, y: c.h0_dark, mode: "lines",
             name: "Dark Companion H0 (ΔBIC_IR = +194.0)",
-            line: { color: "#10B981", width: 2.5 }
+            line: { color: "#5fa683", width: 2.4 }
           });
         }
 
@@ -2273,24 +2287,23 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
         traces.push({
           x: gaiaWis.map(d => d.lam),
           y: gaiaWis.map(d => d.flux),
-          error_y: { type: "data", array: gaiaWis.map(d => d.err), visible: true, color: "#38BDF8" },
+          error_y: { type: "data", array: gaiaWis.map(d => d.err), visible: true, color: "#6fa8d6" },
           text: gaiaWis.map(d => `${d.source} ${d.band}`),
           mode: "markers",
           name: "Gaia DR4 / 2MASS / AllWISE",
-          marker: { color: "#38BDF8", symbol: "square", size: 8 }
+          marker: { color: "#6fa8d6", symbol: "square", size: 8 }
         });
 
         traces.push({
           x: spx.map(d => d.lam),
           y: spx.map(d => stress ? d.flux_spx12 : d.flux),
-          error_y: { type: "data", array: spx.map(d => d.err), visible: true, color: "#F59E0B" },
+          error_y: { type: "data", array: spx.map(d => d.err), visible: true, color: "#d4a359" },
           text: spx.map(d => `${d.source} ${d.band}${stress ? " (+12% stress)" : ""}`),
           mode: "markers",
           name: stress ? "SPHEREx DR1 (+12% Stress Shifted)" : "SPHEREx DR1 (D1–D6)",
-          marker: { color: "#F59E0B", symbol: "circle", size: 8.5 }
+          marker: { color: "#d4a359", symbol: "circle", size: 8.5 }
         });
 
-        // SkyMapper u, v + GALEX NUV & FUV UL
         const g = sed.galex_uv;
         traces.push({
           x: [g.skymapper_u.lam, g.skymapper_v.lam],
@@ -2298,17 +2311,17 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
           text: [`SkyMapper u = ${g.skymapper_u.ab_mag} AB`, `SkyMapper v = ${g.skymapper_v.ab_mag} AB`],
           mode: "markers",
           name: "SkyMapper DR4 u, v",
-          marker: { color: "#60A5FA", symbol: "diamond", size: 8 }
+          marker: { color: "#4e8cc0", symbol: "diamond", size: 8 }
         });
 
         traces.push({
           x: [g.nuv.lam],
           y: [g.nuv.flux_mjy],
-          error_y: { type: "data", array: [g.nuv.err_mjy], visible: true, color: "#F59E0B" },
+          error_y: { type: "data", array: [g.nuv.err_mjy], visible: true, color: "#d4a359" },
           text: [`${g.nuv.name}: NUV = ${g.nuv.ab_mag} ± ${g.nuv.ab_err} AB`],
           mode: "markers",
           name: "GALEX AIS NUV (20.96 AB)",
-          marker: { color: "#F59E0B", symbol: "star", size: 12 }
+          marker: { color: "#d4a359", symbol: "star", size: 12 }
         });
 
         traces.push({
@@ -2317,29 +2330,29 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
           text: [`GALEX FUV 5σ Upper Limit: > ${g.fuv_ul.ab_mag_5sig} AB (${g.fuv_ul.exptime_s} s)`],
           mode: "markers",
           name: "GALEX FUV Upper Limit (>20.3 AB)",
-          marker: { color: "#F59E0B", symbol: "triangle-down", size: 11 }
+          marker: { color: "#d9823b", symbol: "triangle-down", size: 11 }
         });
 
         Plotly.react("sedPlot", traces, {
           paper_bgcolor: "rgba(0,0,0,0)",
-          plot_bgcolor: "#05070B",
+          plot_bgcolor: t.plotBg,
           margin: { l: 62, r: 20, t: 18, b: 50 },
-          font: { family: "JetBrains Mono, monospace", size: 11, color: "#8B949E" },
+          font: { family: "IBM Plex Mono, monospace", size: 10.5, color: t.font },
           xaxis: {
             type: "log",
             title: "Wavelength (μm)",
             range: [Math.log10(0.12), Math.log10(5.8)],
             tickvals: [0.15, 0.23, 0.35, 0.55, 1.0, 2.0, 3.5, 5.0],
             ticktext: ["0.15", "0.23", "0.35", "0.55", "1.0", "2.0", "3.5", "5.0"],
-            gridcolor: "#1E2633"
+            gridcolor: t.grid
           },
           yaxis: {
             type: "log",
             title: "Flux Density (mJy)",
             range: [Math.log10(0.004), Math.log10(520)],
-            gridcolor: "#1E2633"
+            gridcolor: t.grid
           },
-          legend: { bgcolor: "rgba(13,17,23,0.85)", bordercolor: "#1E2633", borderwidth: 1, font: { size: 10 } }
+          legend: { bgcolor: t.legendBg, bordercolor: t.legendBorder, borderwidth: 1, font: { size: 9.8 } }
         }, { responsive: true, displaylogo: false });
       }
 
@@ -2382,7 +2395,6 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
         lbDl.href = p.file;
         lb.classList.add("open");
       }
-
       function closeLb() { lb.classList.remove("open"); }
 
       gal.addEventListener("click", (e) => {
@@ -2402,7 +2414,7 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
       });
     }
 
-    // ==================== 5. 262-TARGET AUDIT LEDGER ====================
+    // ==================== 5. AUDIT LEDGER ====================
     function initLedger(rows) {
       let sortCol = "delta_bic_ir";
       let sortAsc = false;
@@ -2439,18 +2451,18 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
         countEl.textContent = `Showing ${list.length} / ${rows.length}`;
         tbody.innerHTML = list.map(r => `
           <tr>
-            <td style="color:${CAT_COLORS[r.badge] || "var(--text)"};font-weight:600;">${r.source_id}</td>
-            <td>${r.channel}</td>
+            <td class="mono" style="color:${CAT_COLORS[r.badge] || "var(--ink)"};font-weight:600;">${r.source_id}</td>
+            <td class="mono">${r.channel}</td>
             <td>${badgeHtml(r.badge)}</td>
-            <td>${r.g_mag !== null ? r.g_mag.toFixed(2) : "—"}</td>
-            <td>${r.period_d !== null ? r.period_d.toFixed(1) : "—"}</td>
-            <td>${r.ecc !== null ? r.ecc.toFixed(3) : "—"}</td>
-            <td>${r.m2 !== null ? r.m2.toFixed(3) : "—"}</td>
-            <td style="color:${r.delta_bic_ir > 10 ? "var(--emerald)" : (r.delta_bic_ir < -10 ? "var(--crimson)" : "var(--muted)")};">
+            <td class="mono">${r.g_mag !== null ? r.g_mag.toFixed(2) : "—"}</td>
+            <td class="mono">${r.period_d !== null ? r.period_d.toFixed(1) : "—"}</td>
+            <td class="mono">${r.ecc !== null ? r.ecc.toFixed(3) : "—"}</td>
+            <td class="mono">${r.m2 !== null ? r.m2.toFixed(3) : "—"}</td>
+            <td class="mono" style="color:${r.delta_bic_ir > 10 ? "var(--green)" : (r.delta_bic_ir < -10 ? "var(--red)" : "var(--ink-muted)")};">
               ${r.delta_bic_ir !== null ? (r.delta_bic_ir >= 0 ? "+" : "") + r.delta_bic_ir.toFixed(1) : "—"}
             </td>
-            <td>${r.rv_verdict || "—"}</td>
-            <td>${r.phot_verdict || "—"}</td>
+            <td class="mono">${r.rv_verdict || "—"}</td>
+            <td class="mono">${r.phot_verdict || "—"}</td>
             <td class="kill-cell" title="${r.kill_reasons || "NONE"}">${r.kill_reasons || "—"}</td>
           </tr>
         `).join("");
@@ -2483,25 +2495,30 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
       render();
     }
 
-    // ==================== GSAP SCROLL CHOREOGRAPHY ====================
     function initScrollMotion() {
       if (!window.gsap || !window.ScrollTrigger) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.registerPlugin(ScrollTrigger);
       gsap.utils.toArray(".gsap-reveal").forEach(el => {
         gsap.from(el, {
-          y: 22,
+          y: 18,
           opacity: 0,
-          duration: 0.65,
+          duration: 0.55,
           ease: "power2.out",
           clearProps: "transform,opacity",
-          scrollTrigger: { trigger: el, start: "top 86%", once: true }
+          scrollTrigger: { trigger: el, start: "top 88%", once: true }
         });
       });
     }
 
-    // ==================== BOOTSTRAP FROM REAL PAYLOAD ====================
     window.addEventListener("DOMContentLoaded", () => {
+      let savedTheme = "dark";
+      try { savedTheme = localStorage.getItem("nihan_mass_theme") || "dark"; } catch (_) {}
+      applyTheme(savedTheme);
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+      });
+
       initProofGallery();
       fetch("data/site_payload.json")
         .then(r => {
@@ -2510,7 +2527,7 @@ python3 findings_wave3/code/gaia-dr4-spherex-wave3-complete-sky-audit-and-2027-e
         })
         .then(payload => {
           initOrbitLab(payload.orbits_3d);
-          initBreakthrough(payload);
+          initBenchmarkFunnel(payload);
           initCelestialSphere(payload.sky_stars);
           initSedExplorer(payload.sed_explorer);
           initLedger(payload.ledger);
